@@ -571,6 +571,7 @@
   .ig-dlg-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
   .ig-apercu video,.ig-apercu img{width:100%;border-radius:12px;background:#0f0e1a;display:block}
   @media (max-width:700px){.ig-dlg-grid{grid-template-columns:1fr}}
+  #tkDlgEtat.err,#tkCompte .err{color:var(--danger)}
   #igDlgEtat.err{color:var(--danger)}
   .tt-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
   .tt-apercu canvas{width:100%;max-width:340px;aspect-ratio:9/16;height:auto;display:block;margin:0 auto 12px;border-radius:18px;background:#0f0e1a}
@@ -632,6 +633,27 @@
       <input class="inp" type="datetime-local" id="igDlgQuand">
       <p class="note" id="igDlgEtat"></p>
       <div class="li-row"><button type="button" class="b b-main" id="igDlgOk">Publier</button><button type="button" class="b b-out" id="igDlgFermer">Fermer</button></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="tkDlg" class="ig-dlg" aria-labelledby="tkDlgH">
+  <h2 id="tkDlgH">Publier sur TikTok</h2>
+  <p class="help" id="tkDlgCompte"></p>
+  <div class="ig-dlg-grid">
+    <div class="ig-apercu" id="tkDlgApercu"></div>
+    <div>
+      <label class="fl" for="tkDlgLegende">Légende (hashtags compris)</label>
+      <textarea class="inp" id="tkDlgLegende" rows="6" maxlength="2200"></textarea>
+      <label class="fl" for="tkDlgVis">Qui peut voir cette vidéo ?</label>
+      <select class="inp" id="tkDlgVis"></select>
+      <div class="li-row" style="flex-wrap:wrap;gap:14px;margin-top:10px">
+        <label class="swi"><input type="checkbox" id="tkDlgCom"><i></i><span>Commentaires</span></label>
+        <label class="swi"><input type="checkbox" id="tkDlgDuo"><i></i><span>Duo</span></label>
+        <label class="swi"><input type="checkbox" id="tkDlgCol"><i></i><span>Collage</span></label>
+      </div>
+      <p class="help">En publiant, vous acceptez la <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">déclaration d'utilisation de la musique</a> de TikTok.</p>
+      <p class="note" id="tkDlgEtat"></p>
+      <div class="li-row"><button type="button" class="b b-main" id="tkDlgOk">Publier sur TikTok</button><button type="button" class="b b-out" id="tkDlgFermer">Fermer</button></div>
     </div>
   </div>
 </dialog>
@@ -967,7 +989,8 @@
             <div class="card-h"><h2>Aperçu</h2></div>
             <div class="card-b">
               <canvas id="ttCanvas" width="1080" height="1920" aria-label="Aperçu de la vidéo TikTok"></canvas>
-              <div class="li-row"><button type="button" class="b b-out b-sm" id="ttLire">▶ Lire l'aperçu</button><button type="button" class="b b-main b-sm" id="ttTelecharger">Télécharger la vidéo (MP4)</button><button type="button" class="b b-out b-sm" id="ttInsta">Publier sur Instagram</button></div>
+              <div class="li-row"><button type="button" class="b b-out b-sm" id="ttLire">▶ Lire l'aperçu</button><button type="button" class="b b-main b-sm" id="ttTelecharger">Télécharger la vidéo (MP4)</button><button type="button" class="b b-out b-sm" id="ttInsta">Publier sur Instagram</button><button type="button" class="b b-out b-sm" id="ttTiktokPub">Publier sur TikTok</button></div>
+              <p class="help" id="tkCompte"></p>
               <p class="help">Dans l'appli TikTok : « + », importez le MP4, ajoutez une musique de la bibliothèque TikTok si vous voulez (volume bas, sous la voix), collez la légende, publiez.</p>
             </div>
           </div>
@@ -1781,7 +1804,7 @@ async function enterOnce(){
   try { localStorage.setItem("piloz-prospection-vu", "1"); } catch(e){}
   $("login").hidden = true;
   $("app").hidden = false;
-  if (!booted){ booted = true; startPolling(); loadNegoces(true); }
+  if (!booted){ booted = true; startPolling(); loadNegoces(true); TKPUB.retour(); }
 }
 
 async function boot(){
@@ -2538,6 +2561,7 @@ const TT = (() => {
   }
 
   function monter() {
+    TKPUB.charger();
     if (cv) { listeVideos(); return; }
     cv = $("ttCanvas"); g = cv.getContext("2d");
     g.fillStyle = C.fond; g.fillRect(0, 0, W, H);
@@ -2545,6 +2569,11 @@ const TT = (() => {
     $("ttCreer").addEventListener("click", creer);
     $("ttLire").addEventListener("click", lire);
     $("ttTelecharger").addEventListener("click", () => exporter(true));
+    $("ttTiktokPub").addEventListener("click", async () => {
+      if (!state.script) { toast("Créez ou rouvrez d'abord une vidéo."); return; }
+      const mp4 = await exporter(false);
+      if (mp4) TKPUB.ouvrir({ blob: mp4, legende: $("ttLegende").value, titre: state.script.titre, origine: "tiktok:" + (state.id || ""), duree: (state.script.duree || 0) + FIN });
+    });
     $("ttInsta").addEventListener("click", async () => {
       if (!state.script) { toast("Créez ou rouvrez d'abord une vidéo."); return; }
       const mp4 = await exporter(false);
@@ -2808,6 +2837,89 @@ const INSTA = (() => {
   return { ouvrir, monter, brancherFenetre };
 })();
 INSTA.brancherFenetre();
+
+// ——— Publication directe sur TikTok (29/11/2026) : connexion du compte (Login Kit) et publication (Content
+// Posting API, Direct Post). La fenêtre suit les règles de TikTok : compte affiché, visibilité choisie par
+// l'utilisateur (pas de valeur par défaut), commentaires / duo / collage, mention de la musique.
+const TKPUB = (() => {
+  let info = null, envoi = null;
+  const VISIBILITE = { PUBLIC_TO_EVERYONE: "Tout le monde", MUTUAL_FOLLOW_FRIENDS: "Amis", FOLLOWER_OF_CREATOR: "Abonnés", SELF_ONLY: "Moi seulement (privé)" };
+
+  async function charger() {
+    try { info = await api("tiktokpub.etat", {}); } catch (e) { info = { connecte: false, erreur: e?.message || String(e) }; }
+    const el = $("tkCompte"); if (!el) return info;
+    el.innerHTML = info.connecte
+      ? `Compte TikTok connecté : <b>${esc(info.createur?.creator_nickname || info.nom || "?")}</b>${info.erreur ? ` · <span class="err">${esc(info.erreur)}</span>` : ""}`
+      : `Compte TikTok non connecté. <button type="button" class="b b-out b-xs" id="tkConnecter">Connecter TikTok</button>`;
+    return info;
+  }
+
+  async function connecter() {
+    try { const r = await api("tiktokpub.lien", {}); location.href = r.url; }
+    catch (e) { toast(e?.message || String(e)); }
+  }
+
+  // Retour de TikTok après l'autorisation : ?code=…&state=… sur l'adresse de l'outil.
+  async function retour() {
+    const q = new URLSearchParams(location.search);
+    if (!q.get("code") || !q.get("state")) return;
+    history.replaceState(null, "", location.pathname);
+    try {
+      const r = await api("tiktokpub.connecter", { code: q.get("code"), state: q.get("state") });
+      toast("TikTok connecté" + (r.nom ? " : " + r.nom : "") + ".");
+      showView("tiktok");
+    } catch (e) { toast(e?.message || String(e), 9000); }
+  }
+
+  async function ouvrir(opts) {
+    const i = await charger();
+    if (!i.connecte) { toast("Connectez d'abord le compte TikTok (bouton « Connecter TikTok »)."); return; }
+    const c = i.createur;
+    if (!c) { toast("TikTok ne répond pas : " + (i.erreur || "réessayez dans un instant.")); return; }
+    if (c.max_video_post_duration_sec && opts.duree > c.max_video_post_duration_sec) { toast("Vidéo trop longue pour ce compte TikTok."); return; }
+    envoi = opts;
+    $("tkDlgCompte").textContent = "Publié sur le compte : " + (c.creator_nickname || i.nom || "");
+    $("tkDlgVis").innerHTML = `<option value="" selected disabled>Choisir…</option>` +
+      (c.privacy_level_options || []).map((v) => `<option value="${esc(v)}">${esc(VISIBILITE[v] || v)}</option>`).join("");
+    const coche = (id, interdit) => { $(id).checked = false; $(id).disabled = !!interdit; };
+    coche("tkDlgCom", c.comment_disabled); coche("tkDlgDuo", c.duet_disabled); coche("tkDlgCol", c.stitch_disabled);
+    $("tkDlgLegende").value = String(opts.legende || "").slice(0, 2200);
+    $("tkDlgEtat").textContent = (c.privacy_level_options || []).length === 1 && c.privacy_level_options[0] === "SELF_ONLY"
+      ? "App pas encore validée par TikTok : la vidéo sera publiée en privé (visible par vous seul)." : "";
+    $("tkDlgEtat").className = "note";
+    $("tkDlgOk").disabled = false;
+    const ap = $("tkDlgApercu"); ap.innerHTML = "";
+    const v = document.createElement("video"); v.src = URL.createObjectURL(opts.blob); v.muted = true; v.controls = true; ap.appendChild(v);
+    $("tkDlg").showModal();
+  }
+
+  async function publier() {
+    const vis = $("tkDlgVis").value;
+    const etat = (t, err) => { $("tkDlgEtat").textContent = t; $("tkDlgEtat").className = "note" + (err ? " err" : ""); };
+    if (!vis) { etat("Choisissez qui peut voir la vidéo.", true); return; }
+    $("tkDlgOk").disabled = true;
+    try {
+      etat("1/2 · Envoi de la vidéo (" + (envoi.blob.size / 1e6).toFixed(1) + " Mo)…");
+      const lien = await api("insta.envoi", { type: "REELS" });
+      const { error } = await sb.storage.from("instagram").uploadToSignedUrl(lien.fichier, lien.token, envoi.blob, { contentType: "video/mp4", upsert: false });
+      if (error) throw error;
+      etat("2/2 · TikTok reçoit et publie la vidéo (jusqu'à une minute)…");
+      const r = await api("tiktokpub.publier", { fichier: lien.fichier, confidentialite: vis, legende: $("tkDlgLegende").value,
+        titre: envoi.titre || "", origine: envoi.origine || "", commentaires: $("tkDlgCom").checked, duo: $("tkDlgDuo").checked, collage: $("tkDlgCol").checked });
+      if (r.statut === "publie") { etat("Publié sur TikTok ✔ (le contenu peut mettre quelques minutes à apparaître sur le profil)."); toast("Publié sur TikTok."); }
+      else if (r.statut === "en_traitement") etat("TikTok traite encore la vidéo : elle apparaîtra sur le profil dans quelques minutes.");
+      else { etat("Échec : " + (r.erreur || "erreur inconnue"), true); $("tkDlgOk").disabled = false; }
+    } catch (e) { etat("Échec : " + (e?.message || e), true); $("tkDlgOk").disabled = false; }
+  }
+
+  function brancher() {
+    $("tkDlgOk").addEventListener("click", publier);
+    $("tkDlgFermer").addEventListener("click", () => $("tkDlg").close());
+    document.addEventListener("click", (ev) => { if (ev.target.closest("#tkConnecter")) connecter(); });
+  }
+  return { charger, retour, ouvrir, brancher };
+})();
+TKPUB.brancher();
 
 const VIEWS = {
   auto:     { t:"Tableau de bord", s:"Recherche d'entreprises et envoi des e-mails de prospection, en continu et sans intervention." },
