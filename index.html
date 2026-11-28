@@ -2475,7 +2475,7 @@ const TT = (() => {
           video: { codec: "avc", width: W, height: H, frameRate: FPS }, audio: { codec: aac ? "aac" : "opus", numberOfChannels: 2, sampleRate: SR } });
         let erreur = null;
         const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: (e) => { erreur = e; } });
-        venc.configure({ codec: "avc1.640028", width: W, height: H, bitrate: 8_000_000, framerate: FPS, avc: { format: "avc" } });
+        venc.configure({ codec: "avc1.640028", width: W, height: H, bitrate: 5_000_000 /* 29/11 : ~20 Mo au lieu de ~32, envoi Instagram plus rapide ; TikTok et Instagram recompressent */, framerate: FPS, avc: { format: "avc" } });
         const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => { erreur = e; } });
         aenc.configure({ codec: aac ? "mp4a.40.2" : "opus", numberOfChannels: 2, sampleRate: SR, bitrate: 128000 });
         for (let i = 0; i < n; i++) {
