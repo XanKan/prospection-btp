@@ -553,6 +553,19 @@
   .opt-barre{height:10px;border-radius:99px;background:var(--line-2);overflow:hidden;min-width:80px}
   .opt-barre i{display:block;height:100%;background:var(--violet)}
   tr.opt-top td{background:var(--ok-soft);font-weight:700}
+  .ig-compte{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+  .ig-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover}
+  .ig-chiffre{display:flex;flex-direction:column;align-items:center}.ig-chiffre b{font-size:1.2rem}.ig-chiffre span{font-size:.78rem;color:var(--muted)}
+  .ig-medias{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .ig-media{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;font-size:.78rem}
+  .ig-media img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--line-2)}
+  .ig-dlg{margin:auto;max-height:calc(100vh - 32px);overflow:auto;border:0;border-radius:16px;padding:22px;max-width:860px;width:calc(100% - 32px);background:var(--panel);color:inherit}
+  .ig-dlg::backdrop{background:rgba(15,14,26,.55)}
+  .ig-dlg h2{margin:0 0 4px;font-size:1.1rem}
+  .ig-dlg-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+  .ig-apercu video,.ig-apercu img{width:100%;border-radius:12px;background:#0f0e1a;display:block}
+  @media (max-width:700px){.ig-dlg-grid{grid-template-columns:1fr}}
+  #igDlgEtat.err{color:var(--danger)}
   .tt-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
   .tt-apercu canvas{width:100%;max-width:340px;aspect-ratio:9/16;height:auto;display:block;margin:0 auto 12px;border-radius:18px;background:#0f0e1a}
   .tt-idees{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -601,6 +614,21 @@
 </div>
 
 <!-- ============================ APPLICATION ============================ -->
+<dialog id="igDlg" class="ig-dlg" aria-labelledby="igDlgH">
+  <h2 id="igDlgH">Publier sur Instagram <span class="tag" id="igDlgType"></span></h2>
+  <p class="help" id="igDlgTitre"></p>
+  <div class="ig-dlg-grid">
+    <div class="ig-apercu" id="igDlgApercu"></div>
+    <div>
+      <label class="fl" for="igDlgLegende">Légende (2 200 caractères au plus, hashtags compris)</label>
+      <textarea class="inp" id="igDlgLegende" rows="9" maxlength="2200"></textarea>
+      <label class="fl" for="igDlgQuand">Programmer (laisser vide pour publier tout de suite)</label>
+      <input class="inp" type="datetime-local" id="igDlgQuand">
+      <p class="note" id="igDlgEtat"></p>
+      <div class="li-row"><button type="button" class="b b-main" id="igDlgOk">Publier</button><button type="button" class="b b-out" id="igDlgFermer">Fermer</button></div>
+    </div>
+  </div>
+</dialog>
 <div id="app" hidden>
 
   <aside class="side">
@@ -618,6 +646,7 @@
       <button class="nav-b" data-view="rep"><span class="t">Réponses</span><span class="pill num hot" id="pillRep" hidden>0</span></button>
       <button class="nav-b" data-view="linkedin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span class="t">LinkedIn</span><span class="pill num" id="pillLinkedin" hidden>0</span></button>
       <button class="nav-b" data-view="tiktok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.5 5 5"/></svg><span class="t">TikTok</span></button>
+      <button class="nav-b" data-view="instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="t">Instagram</span></button>
       <button class="nav-b" data-view="tpl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><span class="t">Messages</span></button>
       <button class="nav-b" data-view="tests"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="t">Tests</span></button>
       <button class="nav-b" data-view="target"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="t">Ciblage</span></button>
@@ -892,7 +921,7 @@
                 <div class="li-textcol">
                   <label class="fl" for="liText">Texte du post</label>
                   <textarea class="inp" id="liText" rows="20"></textarea>
-                  <div class="li-row"><button type="button" class="b b-main b-sm" id="liCopyText">Copier le texte</button><button type="button" class="b b-out b-sm" id="liSave">Enregistrer</button><button type="button" class="b b-out b-sm" id="liDone">Marquer comme publié</button></div>
+                  <div class="li-row"><button type="button" class="b b-main b-sm" id="liCopyText">Copier le texte</button><button type="button" class="b b-out b-sm" id="liSave">Enregistrer</button><button type="button" class="b b-out b-sm" id="liDone">Marquer comme publié</button><button type="button" class="b b-out b-sm" id="liInsta">Publier sur Instagram</button></div>
                   <p class="help">Sur LinkedIn : « Commencer un post », collez le texte, puis collez le visuel (ou ajoutez l'image téléchargée). Les textes sont écrits par Claude : pour une nouvelle série, demandez « recharge les posts LinkedIn ».</p>
                 </div>
               </div>
@@ -932,7 +961,7 @@
             <div class="card-h"><h2>Aperçu</h2></div>
             <div class="card-b">
               <canvas id="ttCanvas" width="1080" height="1920" aria-label="Aperçu de la vidéo TikTok"></canvas>
-              <div class="li-row"><button type="button" class="b b-out b-sm" id="ttLire">▶ Lire l'aperçu</button><button type="button" class="b b-main b-sm" id="ttTelecharger">Télécharger la vidéo (MP4)</button></div>
+              <div class="li-row"><button type="button" class="b b-out b-sm" id="ttLire">▶ Lire l'aperçu</button><button type="button" class="b b-main b-sm" id="ttTelecharger">Télécharger la vidéo (MP4)</button><button type="button" class="b b-out b-sm" id="ttInsta">Publier sur Instagram</button></div>
               <p class="help">Dans l'appli TikTok : « + », importez le MP4, ajoutez une musique de la bibliothèque TikTok si vous voulez (volume bas, sous la voix), collez la légende, publiez.</p>
             </div>
           </div>
@@ -972,6 +1001,23 @@
         <div class="card">
           <div class="card-h"><h2>5 · Relances dans le même fil</h2><div class="right"><span class="badge sent">En place</span></div></div>
           <div class="card-b"><p id="optFil"></p></div>
+        </div>
+      </section>
+      <section class="view" id="v-instagram">
+        <div class="card">
+          <div class="card-h"><h2>Compte</h2><div class="right"><button type="button" class="b b-out b-sm" id="igRafraichir">Rafraîchir</button></div></div>
+          <div class="card-b"><div class="ig-compte" id="igCompte"></div><p class="note" id="igEtat"></p></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Publications (file et historique)</h2></div>
+          <div class="card-b">
+            <p class="help">Pour publier : onglet <b>TikTok</b>, bouton « Publier sur Instagram » sous l'aperçu (Reel), ou onglet <b>LinkedIn</b>, bouton « Publier sur Instagram » (post avec le visuel). Tout de suite ou à la date choisie.</p>
+            <div class="tscroll"><table><thead><tr><th style="width:60px">Type</th><th>Publication</th><th style="width:150px">Date</th><th style="width:110px">État</th><th style="width:90px"></th></tr></thead><tbody id="igFile"></tbody></table></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Dernières publications</h2></div>
+          <div class="card-b"><div class="ig-medias" id="igMedias"></div></div>
         </div>
       </section>
       <section class="view" id="v-target">
@@ -2096,6 +2142,12 @@ $("liDownload").addEventListener("click", async () => {
   a.download = "piloz-linkedin-" + String(p && p.theme || "post").normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase() + ".png";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 });
+$("liInsta").addEventListener("click", async () => {
+  const p = LI.posts[LI.idx]; if (!p) return;
+  const jpeg = await new Promise((resolve) => $("liCanvas").toBlob(resolve, "image/jpeg", 0.92));
+  if (!jpeg) { toast("Visuel indisponible."); return; }
+  INSTA.ouvrir({ type: "IMAGE", blob: jpeg, legende: $("liText").value, titre: String($("liText").value || "").split("\n")[0].slice(0, 120), origine: "linkedin:" + p.id });
+});
 $("liDone").addEventListener("click", async () => {
   const p = liCurrent(); if (!p) return;
   try { await api("reseau.draft.done", { id: p.id }); toast("Marqué comme publié."); await loadLinkedin(); }
@@ -2406,8 +2458,9 @@ const TT = (() => {
       s.onload = () => ok(); s.onerror = () => { muxerPret = null; ko(new Error("Module MP4 non chargé (connexion ?).")); }; document.head.appendChild(s);
     });
   }
-  async function exporter() {
-    if (!state.script || state.busy) return;
+  // telecharger=false : fabrique seulement le MP4 (publication Instagram) et le renvoie.
+  async function exporter(telecharger = true) {
+    if (!state.script || state.busy) return null;
     if (!("VideoEncoder" in window) || !("AudioEncoder" in window)) { toast("Ce navigateur ne sait pas fabriquer de MP4 : utilisez Chrome ou Edge à jour."); return; }
     state.busy = true; arreter(); $("ttTelecharger").disabled = true;
     try {
@@ -2417,14 +2470,14 @@ const TT = (() => {
         const off = new OfflineAudioContext(2, Math.ceil(total * SR), SR);
         const src = off.createBufferSource(); src.buffer = state.buffer; src.connect(off.destination); src.start(0);
         const son = await off.startRendering();
-        const aac = (await AudioEncoder.isConfigSupported({ codec: "mp4a.40.2", numberOfChannels: 2, sampleRate: SR, bitrate: 160000 })).supported;
+        const aac = (await AudioEncoder.isConfigSupported({ codec: "mp4a.40.2", numberOfChannels: 2, sampleRate: SR, bitrate: 128000 })).supported;
         const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), fastStart: "in-memory",
           video: { codec: "avc", width: W, height: H, frameRate: FPS }, audio: { codec: aac ? "aac" : "opus", numberOfChannels: 2, sampleRate: SR } });
         let erreur = null;
         const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: (e) => { erreur = e; } });
         venc.configure({ codec: "avc1.640028", width: W, height: H, bitrate: 8_000_000, framerate: FPS, avc: { format: "avc" } });
         const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => { erreur = e; } });
-        aenc.configure({ codec: aac ? "mp4a.40.2" : "opus", numberOfChannels: 2, sampleRate: SR, bitrate: 160000 });
+        aenc.configure({ codec: aac ? "mp4a.40.2" : "opus", numberOfChannels: 2, sampleRate: SR, bitrate: 128000 });
         for (let i = 0; i < n; i++) {
           if (erreur) throw erreur;
           dessiner(i / FPS);
@@ -2444,12 +2497,15 @@ const TT = (() => {
         state.mp4 = new Blob([muxer.target.buffer], { type: "video/mp4" });
         dessiner(0);
       }
+      if (telecharger !== true) { etape("MP4 prêt (" + (state.mp4.size / 1e6).toFixed(1) + " Mo).", true); return state.mp4; }
       const a = document.createElement("a"); a.href = URL.createObjectURL(state.mp4);
       a.download = "piloz-tiktok-" + String(state.script.titre || "video").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 50) + ".mp4";
       document.body.appendChild(a); a.click(); a.remove();
       etape("MP4 téléchargé (" + (state.mp4.size / 1e6).toFixed(1) + " Mo). Publiez-le dans l'appli TikTok et collez la légende.", true);
+      return state.mp4;
     } catch (e) {
       etape("Échec du MP4 : " + (e?.message || e), false);
+      return null;
     } finally { state.busy = false; $("ttTelecharger").disabled = false; }
   }
 
@@ -2474,7 +2530,12 @@ const TT = (() => {
     g.fillStyle = C.gris; g.font = "600 46px 'Segoe UI', Arial"; g.textAlign = "center"; g.fillText("L'aperçu apparaît ici", W / 2, H / 2);
     $("ttCreer").addEventListener("click", creer);
     $("ttLire").addEventListener("click", lire);
-    $("ttTelecharger").addEventListener("click", exporter);
+    $("ttTelecharger").addEventListener("click", () => exporter(true));
+    $("ttInsta").addEventListener("click", async () => {
+      if (!state.script) { toast("Créez ou rouvrez d'abord une vidéo."); return; }
+      const mp4 = await exporter(false);
+      if (mp4) INSTA.ouvrir({ type: "REELS", blob: mp4, legende: $("ttLegende").value, titre: state.script.titre, origine: "tiktok:" + (state.id || "") });
+    });
     $("ttIdees").addEventListener("click", idees);
     $("ttIdeesList").addEventListener("click", (ev) => { const b = ev.target.closest("[data-tt-idee]"); if (b) { $("ttTheme").value = b.dataset.ttIdee; $("ttTheme").focus(); } });
     $("ttCopier").addEventListener("click", async () => {
@@ -2611,12 +2672,116 @@ const OPT = (() => {
   return { monter };
 })();
 
+// ——— Instagram (29/11/2026) : publication des Reels (onglet TikTok) et des posts (onglet LinkedIn) sur
+// @piloz_btp par l'API Instagram, tout de suite ou à une date ; file des publications et statistiques.
+const INSTA = (() => {
+  let envoi = null, charge = false;
+  const STATUTS = { a_publier: ["queued", "Programmé"], en_traitement: ["sending", "En cours"], publie: ["sent", "Publié"], erreur: ["failed", "Erreur"], annule: ["", "Annulé"] };
+  const dateFr = (d) => d ? new Date(d).toLocaleString("fr-FR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }) : "";
+  const nb = (n) => Number(n || 0).toLocaleString("fr-FR");
+
+  // Fenêtre « Publier sur Instagram », ouverte depuis l'onglet TikTok (Reel) ou LinkedIn (post).
+  function ouvrir(opts) {
+    envoi = opts;
+    $("igDlgType").textContent = opts.type === "REELS" ? "Reel (vidéo verticale)" : "Post (image 4:5)";
+    $("igDlgTitre").textContent = opts.titre || "";
+    $("igDlgLegende").value = String(opts.legende || "").slice(0, 2200);
+    $("igDlgQuand").value = "";
+    $("igDlgEtat").textContent = ""; $("igDlgEtat").className = "note";
+    $("igDlgOk").disabled = false;
+    const apercu = $("igDlgApercu");
+    apercu.innerHTML = "";
+    const url = URL.createObjectURL(opts.blob);
+    const el = document.createElement(opts.type === "REELS" ? "video" : "img");
+    el.src = url; if (opts.type === "REELS") { el.muted = true; el.controls = true; }
+    apercu.appendChild(el);
+    $("igDlg").showModal();
+  }
+
+  async function publier() {
+    if (!envoi) return;
+    const quand = $("igDlgQuand").value ? new Date($("igDlgQuand").value) : null;
+    if (quand && quand.getTime() < Date.now() - 60_000) { $("igDlgEtat").textContent = "La date choisie est déjà passée."; return; }
+    const ok = $("igDlgOk"); ok.disabled = true;
+    const etat = (t, err) => { $("igDlgEtat").textContent = t; $("igDlgEtat").className = "note" + (err ? " err" : ""); };
+    try {
+      etat("1/2 · Envoi du fichier (" + (envoi.blob.size / 1e6).toFixed(1) + " Mo)…");
+      const lien = await api("insta.envoi", { type: envoi.type });
+      const { error } = await sb.storage.from("instagram").uploadToSignedUrl(lien.fichier, lien.token, envoi.blob,
+        { contentType: envoi.type === "REELS" ? "video/mp4" : "image/jpeg", upsert: false });
+      if (error) throw error;
+      etat(quand ? "2/2 · Programmation…" : envoi.type === "REELS" ? "2/2 · Instagram traite la vidéo (jusqu'à une minute)…" : "2/2 · Publication…");
+      const r = await api("insta.publier", { type: envoi.type, fichier: lien.fichier, legende: $("igDlgLegende").value,
+        titre: envoi.titre || "", origine: envoi.origine || "", publier_le: quand ? quand.toISOString() : null });
+      const p = r.publication || {};
+      if (p.statut === "publie") { etat("Publié sur Instagram ✔"); toast("Publié sur Instagram."); }
+      else if (p.statut === "a_publier") { etat("Programmé pour le " + dateFr(p.publier_le) + "."); toast("Publication programmée."); }
+      else if (p.statut === "en_traitement") { etat("Instagram traite encore la vidéo : elle sera publiée dans les 5 minutes, sans rien faire."); }
+      else { etat("Échec : " + (p.erreur || "erreur inconnue"), true); ok.disabled = false; return; }
+      setTimeout(() => { if ($("igDlg").open) $("igDlg").close(); }, 2500);
+      if (charge) charger();
+    } catch (e) {
+      etat("Échec : " + (e?.message || e), true); ok.disabled = false;
+    }
+  }
+
+  // Onglet Instagram : compte, file de publication, dernières publications avec leurs statistiques.
+  async function charger() {
+    $("igEtat").textContent = "Chargement…";
+    try {
+      const r = await api("insta.state", {});
+      const c = r.compte;
+      $("igEtat").textContent = r.erreur ? "Instagram indisponible : " + r.erreur : "";
+      $("igCompte").innerHTML = c ? `
+        ${c.profile_picture_url ? `<img src="${esc(c.profile_picture_url)}" alt="" class="ig-avatar">` : ""}
+        <div><b>@${esc(c.username)}</b><div class="help">${esc(c.name || "")}</div></div>
+        <div class="ig-chiffre"><b>${nb(c.followers_count)}</b><span>abonnés</span></div>
+        <div class="ig-chiffre"><b>${nb(c.media_count)}</b><span>publications</span></div>
+        <div class="ig-chiffre"><b>${nb(c.follows_count)}</b><span>abonnements</span></div>
+        ${r.quota ? `<div class="ig-chiffre"><b>${nb(r.quota.quota_usage)} / ${nb(r.quota.config?.quota_total)}</b><span>publications sur 24 h</span></div>` : ""}` : "";
+      const pubs = r.publications || [];
+      $("igFile").innerHTML = pubs.length ? pubs.map((p) => {
+        const [cls, lib] = STATUTS[p.statut] || ["", p.statut];
+        return `<tr><td>${p.type === "REELS" ? "Reel" : "Post"}</td><td><b>${esc(p.titre || String(p.legende || "").split("\n")[0].slice(0, 80))}</b>${p.erreur && p.statut === "erreur" ? `<div class="note err">${esc(p.erreur)}</div>` : ""}</td>
+          <td>${esc(dateFr(p.statut === "publie" ? p.publie_le : p.publier_le))}</td><td><span class="badge ${cls}">${lib}</span></td>
+          <td>${p.permalien ? `<a href="${esc(p.permalien)}" target="_blank" rel="noopener">Voir</a>` : p.statut === "a_publier" ? `<button type="button" class="b b-out b-xs" data-ig-annuler="${esc(p.id)}">Annuler</button>` : ""}</td></tr>`;
+      }).join("") : `<tr><td colspan="5" class="help">Rien pour l'instant. Publiez depuis l'onglet TikTok (bouton « Publier sur Instagram » sous l'aperçu) ou depuis l'onglet LinkedIn.</td></tr>`;
+      $("igMedias").innerHTML = (r.medias || []).map((m) => {
+        const img = m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url;
+        const s = m.stats || {};
+        return `<a class="ig-media" href="${esc(m.permalink)}" target="_blank" rel="noopener">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}
+          <span>${m.media_product_type === "REELS" ? "▶ " + nb(s.views) + " vues" : nb(s.reach) + " vus"} · ♥ ${nb(m.like_count)} · 💬 ${nb(m.comments_count)}</span></a>`;
+      }).join("") || `<p class="help">Pas encore de publication sur le compte.</p>`;
+    } catch (e) { $("igEtat").textContent = "Indisponible : " + (e?.message || e); }
+  }
+
+  function monter() {
+    if (!charge) {
+      charge = true;
+      $("igRafraichir").addEventListener("click", charger);
+      $("igFile").addEventListener("click", async (ev) => {
+        const b = ev.target.closest("[data-ig-annuler]"); if (!b) return;
+        try { await api("insta.annuler", { id: b.dataset.igAnnuler }); toast("Publication annulée."); charger(); }
+        catch (e) { toast(e?.message || String(e)); }
+      });
+    }
+    charger();
+  }
+  function brancherFenetre() {
+    $("igDlgOk").addEventListener("click", publier);
+    $("igDlgFermer").addEventListener("click", () => $("igDlg").close());
+  }
+  return { ouvrir, monter, brancherFenetre };
+})();
+INSTA.brancherFenetre();
+
 const VIEWS = {
   auto:     { t:"Tableau de bord", s:"Recherche d'entreprises et envoi des e-mails de prospection, en continu et sans intervention." },
   negoces:  { t:"Négoces", s:"Les négoces partenaires de l'offre comptoir : mail de proposition, flyers au comptoir et classement du petit-déjeuner." },
   boites:   { t:"Boîtes d'envoi", s:"Chaque boîte et chaque domaine : quotas, montée progressive, résultats et santé." },
   rep:      { t:"Réponses", s:"Les réponses des boîtes d'envoi, réunies et classées automatiquement." },
   linkedin: { t:"LinkedIn", s:"Posts prêts à publier : copiez le texte, copiez ou téléchargez le visuel, collez sur LinkedIn." },
+  instagram: { t:"Instagram", s:"Reels et posts publiés sur @piloz_btp par l'API : tout de suite ou programmés, avec leurs statistiques." },
   tiktok:   { t:"TikTok", s:"Vidéos verticales avec voix off : Claude écrit, Claire ou Sarah lit, la vidéo se monte ici. Téléchargez le MP4 et publiez-le vous-même." },
   target:   { t:"Ciblage",    s:"Les entreprises que l'automate va chercher et contacter." },
   revendeurs: { t:"Revendeurs", s:"Campagne de recrutement des revendeurs de logiciels de gestion : ciblage, messages et prospects en file." },
@@ -2646,6 +2811,7 @@ function showView(v){
   if (v === "linkedin") loadLinkedin();
   if (v === "tiktok") TT.monter(); else TT.arreter();
   if (v === "tests") OPT.monter();
+  if (v === "instagram") INSTA.monter();
   if (v === "log"){ fillLogFacets(); fillViews(); }
   if (v === "tpl") mountTplEditor("btp");
   if (v === "revendeurs"){ mountTplEditor("revendeur"); renderRevendeurs(); RV.page = 1; loadRvQueue(); }
