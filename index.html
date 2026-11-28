@@ -1034,7 +1034,7 @@
       </section>
       <section class="view" id="v-instagram">
         <div class="card">
-          <div class="card-h"><h2>À suivre aujourd'hui</h2><div class="right"><span class="pill num" id="igSuivreCompte">0</span></div></div>
+          <div class="card-h"><h2>À suivre aujourd'hui</h2><div class="right"><span class="pill num" id="igSuivreCompte">0</span><button type="button" class="b b-out b-xs" id="igToutCocher">Tout cocher</button></div></div>
           <div class="card-b">
             <p class="help">50 comptes d'entreprises du BTP par jour, relevés sur leurs sites et vérifiés (comptes professionnels actifs, 100 à 3 000 abonnés d'abord). Sur ton téléphone : touche un nom, abonne-toi dans Instagram, reviens et coche. Pas plus de 50 par jour, Instagram limite les abonnements en rafale.</p>
             <ul class="ig-suivre" id="igSuivre"><li class="help">Chargement…</li></ul>
@@ -2803,6 +2803,8 @@ const INSTA = (() => {
       const r = await api("insta.suivre.liste", {});
       const l = r.comptes || [], faits = l.filter((c) => c.fait_le).length;
       $("igSuivreCompte").textContent = faits + " / " + l.length;
+      $("igToutCocher").textContent = l.length && faits === l.length ? "Tout décocher" : "Tout cocher";
+      $("igToutCocher").dataset.fait = l.length && faits === l.length ? "0" : "1";
       $("igSuivre").innerHTML = l.map((c) => `<li class="c${c.fait_le ? " fait" : ""}"><span class="q"><a href="https://www.instagram.com/${encodeURIComponent(c.compte)}/" target="_blank" rel="noopener">@${esc(c.compte)}</a>
         <small>${esc([c.entreprise, c.ville].filter(Boolean).join(" · "))} · ${nb(c.abonnes)} abonnés</small></span>
         <input type="checkbox" data-ig-suivi="${esc(c.compte)}" ${c.fait_le ? "checked" : ""} aria-label="Suivi : ${esc(c.compte)}"></li>`).join("")
@@ -2815,6 +2817,11 @@ const INSTA = (() => {
     chargerSuivre();
     if (!charge) {
       charge = true;
+      $("igToutCocher").addEventListener("click", async (ev) => {
+        const fait = ev.currentTarget.dataset.fait !== "0";
+        try { await api("insta.suivre.tous", { fait }); toast(fait ? "Toute la liste est cochée." : "Liste décochée."); chargerSuivre(); }
+        catch (e) { toast(e?.message || String(e)); }
+      });
       $("igSuivre").addEventListener("change", async (ev) => {
         const c = ev.target.closest("[data-ig-suivi]"); if (!c) return;
         c.closest("li").classList.toggle("fait", c.checked);
