@@ -556,6 +556,12 @@
   .ig-compte{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
   .ig-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover}
   .ig-chiffre{display:flex;flex-direction:column;align-items:center}.ig-chiffre b{font-size:1.2rem}.ig-chiffre span{font-size:.78rem;color:var(--muted)}
+  .ig-suivre{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+  .ig-suivre li.c{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+  .ig-suivre li.c.fait{opacity:.5}
+  .ig-suivre a{font-weight:700;color:var(--violet);text-decoration:none}
+  .ig-suivre .q{flex:1;min-width:0}.ig-suivre small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ig-suivre input{width:20px;height:20px;flex:none}
   .ig-medias{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .ig-media{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;font-size:.78rem}
   .ig-media img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--line-2)}
@@ -1004,6 +1010,14 @@
         </div>
       </section>
       <section class="view" id="v-instagram">
+        <div class="card">
+          <div class="card-h"><h2>À suivre aujourd'hui</h2><div class="right"><span class="pill num" id="igSuivreCompte">0</span></div></div>
+          <div class="card-b">
+            <p class="help">50 comptes d'entreprises du BTP par jour, relevés sur leurs sites et vérifiés (comptes professionnels actifs, 100 à 3 000 abonnés d'abord). Sur ton téléphone : touche un nom, abonne-toi dans Instagram, reviens et coche. Pas plus de 50 par jour, Instagram limite les abonnements en rafale.</p>
+            <ul class="ig-suivre" id="igSuivre"><li class="help">Chargement…</li></ul>
+            <p class="note" id="igSuivreNote"></p>
+          </div>
+        </div>
         <div class="card">
           <div class="card-h"><h2>Compte</h2><div class="right"><button type="button" class="b b-out b-sm" id="igRafraichir">Rafraîchir</button></div></div>
           <div class="card-b"><div class="ig-compte" id="igCompte"></div><p class="note" id="igEtat"></p></div>
@@ -2755,9 +2769,29 @@ const INSTA = (() => {
     } catch (e) { $("igEtat").textContent = "Indisponible : " + (e?.message || e); }
   }
 
+  async function chargerSuivre() {
+    try {
+      const r = await api("insta.suivre.liste", {});
+      const l = r.comptes || [], faits = l.filter((c) => c.fait_le).length;
+      $("igSuivreCompte").textContent = faits + " / " + l.length;
+      $("igSuivre").innerHTML = l.map((c) => `<li class="c${c.fait_le ? " fait" : ""}"><span class="q"><a href="https://www.instagram.com/${encodeURIComponent(c.compte)}/" target="_blank" rel="noopener">@${esc(c.compte)}</a>
+        <small>${esc([c.entreprise, c.ville].filter(Boolean).join(" · "))} · ${nb(c.abonnes)} abonnés</small></span>
+        <input type="checkbox" data-ig-suivi="${esc(c.compte)}" ${c.fait_le ? "checked" : ""} aria-label="Suivi : ${esc(c.compte)}"></li>`).join("")
+        || `<li class="help">Pas encore de comptes : la recherche tourne la nuit, la liste se remplit pour demain matin.</li>`;
+      $("igSuivreNote").textContent = "Réserve : " + nb(r.reserve) + " comptes déjà trouvés pour les jours suivants.";
+    } catch (e) { $("igSuivre").innerHTML = `<li class="help">Liste indisponible : ${esc(e?.message || e)}</li>`; }
+  }
+
   function monter() {
+    chargerSuivre();
     if (!charge) {
       charge = true;
+      $("igSuivre").addEventListener("change", async (ev) => {
+        const c = ev.target.closest("[data-ig-suivi]"); if (!c) return;
+        c.closest("li").classList.toggle("fait", c.checked);
+        try { await api("insta.suivre.fait", { compte: c.dataset.igSuivi, fait: c.checked }); chargerSuivre(); }
+        catch (e) { c.checked = !c.checked; toast(e?.message || String(e)); }
+      });
       $("igRafraichir").addEventListener("click", charger);
       $("igFile").addEventListener("click", async (ev) => {
         const b = ev.target.closest("[data-ig-annuler]"); if (!b) return;
