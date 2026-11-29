@@ -3009,6 +3009,11 @@ const TKPUB = (() => {
 })();
 TKPUB.brancher();
 
+// Réseaux sociaux de Piloz sous les signatures (29/11/2026), mêmes adresses que RESEAUX_PILOZ côté serveur.
+const RESEAUX_PILOZ = [
+  { nom: "Instagram", url: "https://www.instagram.com/piloz_btp/", icone: "https://piloz.fr/assets/images/email/piloz-sig-1.png" },
+  { nom: "LinkedIn", url: "https://www.linkedin.com/company/piloz/", icone: "https://piloz.fr/assets/images/email/piloz-sig-2.png" },
+].filter((r) => r.url);
 const VIEWS = {
   auto:     { t:"Tableau de bord", s:"Recherche d'entreprises et envoi des e-mails de prospection, en continu et sans intervention." },
   negoces:  { t:"Négoces", s:"Les négoces partenaires de l'offre comptoir : mail de proposition, flyers au comptoir et classement du petit-déjeuner." },
@@ -4143,6 +4148,9 @@ function buildEmail(tpl, s, data, kind, campaign, leger, box){
   const thumb = id ? (VIDEO_THUMBNAILS[id] || "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg") : "";
   const video = url ? (thumb ? '<p style="margin:4px 0 6px"><a href="' + hesc(url) + '" style="text-decoration:none"><img src="' + hesc(thumb) + '" width="480" alt="Vidéo : découvrez Piloz en 1 minute" style="display:block;width:100%;max-width:480px;height:auto;border:0;border-radius:12px"></a></p>' : "") +
     '<p style="margin:0 0 16px;font-size:14px"><a href="' + hesc(url) + '" style="color:#4f46e5;font-weight:bold">▶ Découvrez Piloz en 1 minute</a></p>' : "";
+  // Réseaux sociaux sous la signature (29/11/2026), miroir de RESEAUX_PILOZ / reseauxHtml côté serveur.
+  const reseauxHtml = () => RESEAUX_PILOZ.length ? '<div style="margin-top:8px;line-height:0">' + RESEAUX_PILOZ.map(r =>
+    '<a href="' + hesc(r.url) + '" style="display:inline-block;margin-right:6px;text-decoration:none"><img src="' + hesc(r.icone) + '" width="22" height="22" alt="' + hesc(r.nom) + '" style="display:block;border:0;border-radius:6px"></a>').join("") + "</div>" : "";
   // Ligne « [texte](https://…) » : un bouton sous la signature (prise de rendez-vous), comme côté serveur.
   const SIG_BUTTON = /^\[([^\]]{1,80})\]\((https?:\/\/[^\s)]+)\)$/;
   const allLines = signatureForBox((espace && s.client_signature) || s.signature || "", box, reply).split("\n").map(l => l.trim()).filter(Boolean);
@@ -4165,7 +4173,7 @@ function buildEmail(tpl, s, data, kind, campaign, leger, box){
     : lines.length ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0;border-collapse:collapse"><tr>' +
     '<td style="padding:0 18px 0 0;vertical-align:middle;border-right:3px solid #6d5ef8;font:bold 30px Arial,Helvetica,sans-serif;letter-spacing:-1px;color:#15161f">PILO<span style="color:#6d5ef8">Z</span></td>' +
     '<td style="vertical-align:middle;font:13px/1.7 Arial,Helvetica,sans-serif;color:#2a2c3f;padding:3px 0 3px 18px">' +
-    lines.map(sigLine).join("<br>") + buttonHtml + "</td></tr></table>" : "";
+    lines.map(sigLine).join("<br>") + reseauxHtml() + buttonHtml + "</td></tr></table>" : "";
   const company = v.entreprise || "votre entreprise", identity = clean(s.footer_identity, 300);
   const html = '<div style="font:15px/1.6 Arial,Helvetica,sans-serif;color:#1f2030;max-width:640px">' + textToHtml(before, leger) + video + (after ? textToHtml(after, leger) : "") + sig +
     (choices ? '<p style="margin:26px 0 0;font-size:13px;line-height:1.6;color:#5b5d72">Pas le bon moment ? <a href="https://piloz.fr/plus-tard.html" style="color:#5b5d72">Recontactez-moi dans 3 mois</a>.<br>' +
