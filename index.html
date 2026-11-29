@@ -553,6 +553,13 @@
   .opt-barre{height:10px;border-radius:99px;background:var(--line-2);overflow:hidden;min-width:80px}
   .opt-barre i{display:block;height:100%;background:var(--violet)}
   tr.opt-top td{background:var(--ok-soft);font-weight:700}
+  .rs-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--line-2);margin-bottom:16px}
+  .rs-tabs button{border:0;background:none;padding:8px 16px;border-radius:9px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+  .rs-tabs button.on{background:var(--panel);color:var(--ink, inherit);box-shadow:var(--sh)}
+  #liGenEtat.err{color:var(--danger)}
+  .ig-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .ig-choix>div{display:grid;gap:8px;align-content:start}
+  .ig-choix button{justify-self:start}
   .ig-compte{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
   .ig-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover}
   .ig-chiffre{display:flex;flex-direction:column;align-items:center}.ig-chiffre b{font-size:1.2rem}.ig-chiffre span{font-size:.78rem;color:var(--muted)}
@@ -672,9 +679,7 @@
       <button class="nav-b" data-view="log"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><span class="t">Envois</span><span class="pill num" id="pillQueue">0</span></button>
       <button class="nav-b" data-view="seq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="t">Qui reçoit quoi</span></button>
       <button class="nav-b" data-view="rep"><span class="t">Réponses</span><span class="pill num hot" id="pillRep" hidden>0</span></button>
-      <button class="nav-b" data-view="linkedin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span class="t">LinkedIn</span><span class="pill num" id="pillLinkedin" hidden>0</span></button>
-      <button class="nav-b" data-view="tiktok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.5 5 5"/></svg><span class="t">TikTok</span></button>
-      <button class="nav-b" data-view="instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="t">Instagram</span></button>
+      <button class="nav-b" data-view="reseaux"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="t">Réseaux sociaux</span><span class="pill num" id="pillLinkedin" hidden>0</span></button>
       <button class="nav-b" data-view="tpl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><span class="t">Messages</span></button>
       <button class="nav-b" data-view="tests"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="t">Tests</span></button>
       <button class="nav-b" data-view="target"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="t">Ciblage</span></button>
@@ -929,6 +934,18 @@
 
       <!-- ==================== CIBLAGE ==================== -->
       <section class="view" id="v-linkedin">
+        <div class="rs-tabs" role="tablist"><button type="button" class="on" data-go="linkedin">LinkedIn</button><button type="button" class="" data-go="tiktok">TikTok</button><button type="button" class="" data-go="instagram">Instagram</button></div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-h"><h2>Générer des posts</h2></div>
+          <div class="card-b">
+            <div class="li-row" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
+              <div><label class="fl" for="liGenNb">Combien</label><select class="inp" id="liGenNb"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select></div>
+              <div style="flex:1;min-width:240px"><label class="fl" for="liGenTheme">Sujet (facultatif)</label><input class="inp" id="liGenTheme" maxlength="200" placeholder="ex. les congés d'été, le pointage, un chef d'équipe débordé…"></div>
+              <button type="button" class="b b-main" id="liGenOk">Générer</button>
+            </div>
+            <p class="note" id="liGenEtat">Claude écrit les posts (texte, titre et visuel), ajoutés en brouillon dans la liste. Environ 15 secondes par post, 2 centimes chacun.</p>
+          </div>
+        </div>
         <div class="li-grid">
           <div class="card li-side">
             <div class="card-h"><h2>Posts</h2></div>
@@ -937,7 +954,7 @@
           <div class="card">
             <div class="card-h"><h2>Post à publier</h2><div class="right li-nav"><button type="button" class="b b-out b-xs" id="liPrev" aria-label="Post précédent">‹</button><span class="note" id="liPos"></span><button type="button" class="b b-out b-xs" id="liNext" aria-label="Post suivant">›</button></div></div>
             <div class="card-b">
-              <p class="note" id="liEmpty">Aucun post au nouveau format. Demandez à Claude : « recharge les posts LinkedIn ».</p>
+              <p class="note" id="liEmpty">Aucun post pour l'instant : utilisez « Générer des posts » ci-dessus.</p>
               <div class="li-post" id="liPost" hidden>
                 <div class="li-visual">
                   <canvas id="liCanvas" width="1080" height="1350" aria-label="Visuel du post"></canvas>
@@ -950,7 +967,7 @@
                   <label class="fl" for="liText">Texte du post</label>
                   <textarea class="inp" id="liText" rows="20"></textarea>
                   <div class="li-row"><button type="button" class="b b-main b-sm" id="liCopyText">Copier le texte</button><button type="button" class="b b-out b-sm" id="liSave">Enregistrer</button><button type="button" class="b b-out b-sm" id="liDone">Marquer comme publié</button><button type="button" class="b b-out b-sm" id="liInsta">Publier sur Instagram</button></div>
-                  <p class="help">Sur LinkedIn : « Commencer un post », collez le texte, puis collez le visuel (ou ajoutez l'image téléchargée). Les textes sont écrits par Claude : pour une nouvelle série, demandez « recharge les posts LinkedIn ».</p>
+                  <p class="help">Sur LinkedIn : « Commencer un post », collez le texte, puis collez le visuel (ou ajoutez l'image téléchargée). Pour une nouvelle série : « Générer des posts », en haut. Pour Instagram : « Publier sur Instagram ».</p>
                 </div>
               </div>
             </div>
@@ -958,6 +975,7 @@
         </div>
       </section>
       <section class="view" id="v-tiktok">
+        <div class="rs-tabs" role="tablist"><button type="button" class="" data-go="linkedin">LinkedIn</button><button type="button" class="on" data-go="tiktok">TikTok</button><button type="button" class="" data-go="instagram">Instagram</button></div>
         <div class="tt-grid">
           <div class="card">
             <div class="card-h"><h2>Nouvelle vidéo</h2></div>
@@ -1033,6 +1051,19 @@
         </div>
       </section>
       <section class="view" id="v-instagram">
+        <div class="rs-tabs" role="tablist"><button type="button" class="" data-go="linkedin">LinkedIn</button><button type="button" class="" data-go="tiktok">TikTok</button><button type="button" class="on" data-go="instagram">Instagram</button></div>
+        <div class="card">
+          <div class="card-h"><h2>Publier sur Instagram</h2></div>
+          <div class="card-b">
+            <div class="ig-choix">
+              <div><label class="fl" for="igChoixTt">Une vidéo TikTok (Reel)</label><select class="inp" id="igChoixTt"><option value="">Chargement…</option></select>
+                <button type="button" class="b b-main b-sm" id="igPubTt">Publier ce Reel</button></div>
+              <div><label class="fl" for="igChoixLi">Un post LinkedIn (image + texte)</label><select class="inp" id="igChoixLi"><option value="">Chargement…</option></select>
+                <button type="button" class="b b-main b-sm" id="igPubLi">Publier ce post</button></div>
+            </div>
+            <p class="note" id="igChoixEtat">La fenêtre de publication s'ouvre ensuite : légende modifiable, tout de suite ou programmé.</p>
+          </div>
+        </div>
         <div class="card">
           <div class="card-h"><h2>À suivre aujourd'hui</h2><div class="right"><span class="pill num" id="igSuivreCompte">0</span><button type="button" class="b b-out b-xs" id="igToutCocher">Tout cocher</button></div></div>
           <div class="card-b">
@@ -1966,7 +1997,7 @@ async function loadLinkedin(){
 
 function renderLinkedinList(){
   const ready = LI.posts.filter((p) => p.status !== "publie").length;
-  $("liCount").textContent = ready ? ready + " post" + (ready > 1 ? "s" : "") + " prêt" + (ready > 1 ? "s" : "") + " à publier" : "Aucun post prêt : demandez à Claude « recharge les posts LinkedIn ».";
+  $("liCount").textContent = ready ? ready + " post" + (ready > 1 ? "s" : "") + " prêt" + (ready > 1 ? "s" : "") + " à publier" : "Aucun post prêt : utilisez « Générer des posts » ci-dessus.";
   $("liList").innerHTML = LI.posts.map((p, i) => {
     const first = String(p.texte || "").split("\n")[0];
     return '<button type="button" class="li-item' + (i === LI.idx ? " on" : "") + (p.status === "publie" ? " done" : "") + '" data-li="' + i + '">' +
@@ -2185,6 +2216,24 @@ $("liInsta").addEventListener("click", async () => {
   if (!jpeg) { toast("Visuel indisponible."); return; }
   INSTA.ouvrir({ type: "IMAGE", blob: jpeg, legende: $("liText").value, titre: String($("liText").value || "").split("\n")[0].slice(0, 120), origine: "linkedin:" + p.id });
 });
+$("liGenOk").addEventListener("click", async () => {
+  const nombre = Number($("liGenNb").value) || 3, b = $("liGenOk");
+  b.disabled = true; $("liGenEtat").className = "note"; $("liGenEtat").textContent = "Claude écrit " + nombre + " post" + (nombre > 1 ? "s" : "") + "… (environ " + Math.max(15, nombre * 12) + " secondes)";
+  try {
+    const r = await api("reseau.generer", { nombre, theme: $("liGenTheme").value.trim() });
+    $("liGenEtat").textContent = r.ajoutes + " post" + (r.ajoutes > 1 ? "s" : "") + " ajouté" + (r.ajoutes > 1 ? "s" : "") + " en brouillon.";
+    await loadLinkedin(); LI.idx = 0; renderLinkedinList(); renderLinkedinPost();
+  } catch(e){ $("liGenEtat").className = "note err"; $("liGenEtat").textContent = "Échec : " + (e?.message || e); }
+  finally { b.disabled = false; }
+});
+// Pour l'onglet Instagram : visuel (JPEG 1080 × 1350) et texte d'un post LinkedIn.
+async function liPourInstagram(id){
+  if (!LI.loaded) await loadLinkedin();
+  const i = LI.posts.findIndex((p) => p.id === id); if (i < 0) return null;
+  LI.idx = i; renderLinkedinList(); await renderLinkedinPost();
+  const blob = await new Promise((resolve) => $("liCanvas").toBlob(resolve, "image/jpeg", 0.92));
+  return blob ? { type: "IMAGE", blob, legende: $("liText").value, titre: String($("liText").value || "").split("\n")[0].slice(0, 120), origine: "linkedin:" + id } : null;
+}
 $("liDone").addEventListener("click", async () => {
   const p = liCurrent(); if (!p) return;
   try { await api("reseau.draft.done", { id: p.id }); toast("Marqué comme publié."); await loadLinkedin(); }
@@ -2592,7 +2641,15 @@ const TT = (() => {
     renderDeja();
     listeVideos();
   }
-  return { monter, arreter };
+  // Pour l'onglet Instagram : rouvre une vidéo enregistrée, fabrique le MP4 et le renvoie avec sa légende.
+  async function pourInstagram(id) {
+    monter();
+    await ouvrir(id);
+    if (!state.script || state.id !== id) return null;
+    const mp4 = await exporter(false);
+    return mp4 ? { type: "REELS", blob: mp4, legende: $("ttLegende").value, titre: state.script.titre, origine: "tiktok:" + id } : null;
+  }
+  return { monter, arreter, pourInstagram };
 })();
 
 // ——— Onglet « Tests » (27/11/2026) : objets testés, mail court, heure d'envoi, adresses muettes, relances dans le fil.
@@ -2798,6 +2855,28 @@ const INSTA = (() => {
     } catch (e) { $("igEtat").textContent = "Indisponible : " + (e?.message || e); }
   }
 
+  // Listes « Une vidéo TikTok » et « Un post LinkedIn ».
+  async function chargerChoix() {
+    try {
+      const [tt, li] = await Promise.all([api("tiktok.liste", {}), api("reseau.state", {})]);
+      $("igChoixTt").innerHTML = (tt.videos || []).map((v) => `<option value="${esc(v.id)}">${esc(v.titre || v.theme || "Sans titre")}</option>`).join("") || `<option value="">Aucune vidéo</option>`;
+      const posts = (li.posts || []).filter(liIsNew);
+      $("igChoixLi").innerHTML = posts.map((p) => `<option value="${esc(p.id)}">${p.status === "publie" ? "✓ " : ""}${esc(String(p.texte || "").split("\n")[0].slice(0, 90))}</option>`).join("") || `<option value="">Aucun post</option>`;
+    } catch (e) { $("igChoixEtat").textContent = "Listes indisponibles : " + (e?.message || e); }
+  }
+  async function depuis(type) {
+    const id = $(type === "tt" ? "igChoixTt" : "igChoixLi").value; if (!id) return;
+    const b = $(type === "tt" ? "igPubTt" : "igPubLi"); b.disabled = true;
+    $("igChoixEtat").textContent = type === "tt" ? "Préparation de la vidéo (fabrication du MP4, environ une minute)…" : "Préparation du visuel…";
+    try {
+      const opts = type === "tt" ? await TT.pourInstagram(id) : await liPourInstagram(id);
+      if (!opts) throw new Error("préparation impossible");
+      $("igChoixEtat").textContent = "Prêt : vérifiez la légende puis publiez.";
+      ouvrir(opts);
+    } catch (e) { $("igChoixEtat").textContent = "Échec : " + (e?.message || e); }
+    finally { b.disabled = false; }
+  }
+
   async function chargerSuivre() {
     try {
       const r = await api("insta.suivre.liste", {});
@@ -2814,9 +2893,11 @@ const INSTA = (() => {
   }
 
   function monter() {
-    chargerSuivre();
+    chargerSuivre(); chargerChoix();
     if (!charge) {
       charge = true;
+      $("igPubTt").addEventListener("click", () => depuis("tt"));
+      $("igPubLi").addEventListener("click", () => depuis("li"));
       $("igToutCocher").addEventListener("click", async (ev) => {
         const fait = ev.currentTarget.dataset.fait !== "0";
         try { await api("insta.suivre.tous", { fait }); toast(fait ? "Toute la liste est cochée." : "Liste décochée."); chargerSuivre(); }
@@ -2934,6 +3015,7 @@ const VIEWS = {
   boites:   { t:"Boîtes d'envoi", s:"Chaque boîte et chaque domaine : quotas, montée progressive, résultats et santé." },
   rep:      { t:"Réponses", s:"Les réponses des boîtes d'envoi, réunies et classées automatiquement." },
   linkedin: { t:"LinkedIn", s:"Posts prêts à publier : copiez le texte, copiez ou téléchargez le visuel, collez sur LinkedIn." },
+  reseaux:  { t:"Réseaux sociaux", s:"LinkedIn, TikTok et Instagram." },
   instagram: { t:"Instagram", s:"Reels et posts publiés sur @piloz_btp par l'API : tout de suite ou programmés, avec leurs statistiques." },
   tiktok:   { t:"TikTok", s:"Vidéos verticales avec voix off : Claude écrit, Claire ou Sarah lit, la vidéo se monte ici. Téléchargez le MP4 et publiez-le vous-même." },
   target:   { t:"Ciblage",    s:"Les entreprises que l'automate va chercher et contacter." },
@@ -2947,9 +3029,14 @@ const VIEWS = {
   settings: { t:"Réglages",   s:"Expéditeur, cadence d'envoi et pilote automatique." }
 };
 let current = "auto";
+// Réseaux sociaux (29/11/2026) : LinkedIn, TikTok et Instagram dans un seul onglet, avec des sous-onglets ;
+// l'onglet rouvre la dernière partie consultée.
+const RESEAUX = ["linkedin", "tiktok", "instagram"];
 function showView(v){
+  if (v === "reseaux"){ try { v = localStorage.getItem("pz-reseau") || "linkedin"; } catch(e){ v = "linkedin"; } if (!RESEAUX.includes(v)) v = "linkedin"; }
+  if (RESEAUX.includes(v)){ try { localStorage.setItem("pz-reseau", v); } catch(e){} }
   current = v;
-  document.querySelectorAll(".nav-b").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  document.querySelectorAll(".nav-b").forEach(b => b.classList.toggle("on", b.dataset.view === v || (b.dataset.view === "reseaux" && RESEAUX.includes(v))));
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   $("topT").textContent = VIEWS[v].t;
   $("topS").textContent = VIEWS[v].s;
