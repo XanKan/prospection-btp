@@ -2562,7 +2562,10 @@ const TT = (() => {
         let erreur = null;
         const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: (e) => { erreur = e; } });
         venc.configure({ codec: "avc1.640028", width: W, height: H, bitrate: 5_000_000 /* 29/11 : ~20 Mo au lieu de ~32, envoi Instagram plus rapide ; TikTok et Instagram recompressent */, framerate: FPS, avc: { format: "avc" } });
-        const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => { erreur = e; } });
+        // Fiche technique du son (AudioSpecificConfig) parfois absente selon le navigateur : sans elle le MP4 a un son
+        // illisible (« 0 canal ») et Instagram le refuse (erreur 2207085, 29/11/2026). AAC-LC 48 kHz stéréo = 0x11 0x90.
+        const ficheSon = { decoderConfig: { codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 2, description: new Uint8Array([0x11, 0x90]) } };
+        const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, aac && !(m && m.decoderConfig && m.decoderConfig.description) ? ficheSon : m), error: (e) => { erreur = e; } });
         aenc.configure({ codec: aac ? "mp4a.40.2" : "opus", numberOfChannels: 2, sampleRate: SR, bitrate: 128000 });
         for (let i = 0; i < n; i++) {
           if (erreur) throw erreur;
