@@ -5437,6 +5437,8 @@ function renderLog(){
 const SEND_TYPE = { premier: "Premier mail", relance1: "Relance 1", relance2: "Relance 2", relance3: "Relance démo", chaude: "Relance chaude", espace: "Espace prêt", rappel_espace: "Rappel espace prêt", recontact: "Recontact (3 mois)", rappel_inscription: "Rappel d'inscription", relance_tous: "Relance pour tous", hesitation: "Question « hésitation »", negoce: "Mail négoce" };
 // Rang 3 : relance des visiteurs de la démo ; rang 4 : relance chaude (prospect intéressé mais silencieux) ;
 // rang 5 : mail « Espace prêt » (comptes prêts) ; rang 6 : son rappel.
+// Rang d'une relance → type de modèle tiré par l'automate (aperçu d'une relance en attente).
+const STAGE_KIND = { 1: "relance1", 2: "relance2", 3: "relance_demo", 4: "chaude", 5: "espace", 6: "espace_rappel", 7: "recontact", 8: "rappel_inscription", 9: "relance_tous", 10: "hesitation" };
 function relanceLabel(stage){ return Number(stage) === 10 ? "Relance hésitation" : Number(stage) === 9 ? "Relance pour tous" : Number(stage) === 8 ? "Rappel d'inscription" : Number(stage) === 7 ? "Recontact (3 mois)" : Number(stage) === 6 ? "Rappel espace prêt" : Number(stage) === 5 ? "Espace prêt" : Number(stage) === 4 ? "Relance chaude" : Number(stage) === 3 ? "Relance démo" : "Relance " + stage; }
 function logSelectable(m){ return (!m.type || m.type === "premier") && m.status !== "sent" && m.status !== "sending"; }
 function logSel(){
@@ -5688,11 +5690,21 @@ async function openMessage(id, stage = 0){
     const { message: m } = await api("queue.get", { id });
     const d = m.data || {};
     const relance = stage ? (m.prospection_followups || []).find(f => Number(f.stage) === stage && f.body) : null;
+    // Relance pas encore partie : son texte n'existe qu'à l'envoi ; on montre ce qui partira avec le modèle actif.
+    const attente = stage && !relance ? (m.prospection_followups || []).find(f => Number(f.stage) === stage) : null;
     const mail = (subject, text) => '<div class="mail"><div class="mail-h"><div><span>À : </span>' + esc(m.email) + "</div><div><span>Objet : </span><b>" + esc(subject) + '</b></div></div><div class="mail-b">' + esc(text) + "</div></div>";
     let body;
     if (relance){
       body = mail(relance.subject || m.subject, relance.body) +
         (m.body ? '<details style="margin-top:14px"><summary class="note" style="cursor:pointer">Voir le premier mail' + (m.sent_at ? " (envoyé le " + esc(dateTimeFr(m.sent_at)) + ")" : "") + '</summary><div style="margin-top:10px">' + mail(m.subject, m.body) + "</div></details>" : "");
+    } else if (attente){
+      const kind = STAGE_KIND[stage] || "";
+      const actifs = state ? state.templates.filter(t => t.active && t.kind === kind && tplCampaignOf(t) === (m.campaign || "btp")) : [];
+      const tpl = actifs[0];
+      const premier = m.body ? '<details style="margin-top:14px"><summary class="note" style="cursor:pointer">Voir le premier mail' + (m.sent_at ? " (envoyé le " + esc(dateTimeFr(m.sent_at)) + ")" : "") + '</summary><div style="margin-top:10px">' + mail(m.subject, m.body) + "</div></details>" : "";
+      body = tpl
+        ? '<p class="note" style="margin-bottom:10px">Ce qui partira : aperçu avec le modèle actif « ' + esc(tpl.name) + " »" + (actifs.length > 1 ? " (" + actifs.length + " modèles actifs : l'automate en tire un au hasard à l'envoi)" : "") + ". Le texte définitif est généré au moment de l'envoi.</p><div class=\"mail\">" + mailHtml(tpl, state.settings, { ...d, email: m.email }, m.email, kind, m.campaign, false, m.sender) + "</div>" + premier
+        : '<p class="note">Aucun modèle actif de type « ' + esc(KIND[kind] || kind) + " » : cette relance ne partira pas tant qu'un modèle n'est pas activé.</p>" + premier;
     } else if (m.subject && m.body){
       body = mail(m.subject, m.body);
     } else {
@@ -5704,6 +5716,7 @@ async function openMessage(id, stage = 0){
         : '<p class="note">Aucun modèle actif pour l\'aperçu.</p>';
     }
     openModal(niceCompany(m.company) || m.email, relance ? relanceLabel(stage) + (relance.sent_at ? " envoyée le " + dateTimeFr(relance.sent_at) : " · " + (BADGE[relance.status] || relance.status))
+      : attente ? relanceLabel(stage) + " · " + (BADGE[attente.status] || attente.status) + (attente.not_before ? " (pas avant le " + dateTimeFr(attente.not_before) + ")" : "")
       : (BADGE[m.status] || m.status) + (m.sent_at ? " le " + dateTimeFr(m.sent_at) : " · ajouté le " + dateTimeFr(m.created_at)),
       '<div class="dl">' +
         "<div><dt>E-mail</dt><dd>" + esc(m.email) + "</dd></div>" +
