@@ -1397,7 +1397,7 @@
             </div>
             <section id="espacePanel" class="espace-panel" hidden>
               <h3>Comptes prêts : un espace Piloz préparé et un mail personnel</h3>
-              <p class="note">Pour chaque prospect coché : un espace Piloz Premium (7 jours offerts) est créé à son nom, <b>sans aucun e-mail automatique</b>. Le mail ci-dessous part ensuite à l'heure choisie, de la boîte qui lui a déjà écrit, avec son lien et la désinscription. L'espace ne s'active que s'il choisit son mot de passe ; sinon il est supprimé au bout de 30 jours. Les relances BTP s'arrêtent pour ces prospects.</p>
+              <p class="note">Pour chaque prospect coché : un espace Piloz Business (7 jours offerts) est créé à son nom, <b>sans aucun e-mail automatique</b>. Le mail ci-dessous part ensuite à l'heure choisie, de la boîte qui lui a déjà écrit, avec son lien et la désinscription. L'espace ne s'active que s'il choisit son mot de passe ; sinon il est supprimé au bout de 30 jours. Les relances BTP s'arrêtent pour ces prospects.</p>
               <p class="note" id="espSummary"></p>
               <div class="espace-grid">
                 <div>
@@ -2372,7 +2372,7 @@ const TT = (() => {
     g.fillStyle = rg; g.fillRect(0, 0, W, H); g.textAlign = "center"; g.textBaseline = "middle";
     g.fillStyle = C.blanc; g.font = "900 200px 'Segoe UI', Arial"; g.fillText("PILOZ", W / 2, 800 - (1 - k) * 60);
     g.fillStyle = C.jaune; g.font = "800 72px 'Segoe UI', Arial"; g.fillText("piloz.fr", W / 2, 990);
-    g.fillStyle = C.blanc; g.font = "700 54px 'Segoe UI', Arial"; g.fillText("7 jours de Premium offerts", W / 2, 1120);
+    g.fillStyle = C.blanc; g.font = "700 54px 'Segoe UI', Arial"; g.fillText("7 jours de Business offerts", W / 2, 1120);
     g.fillStyle = C.gris; g.font = "600 44px 'Segoe UI', Arial"; g.fillText("sans carte bancaire", W / 2, 1195);
     g.restore();
   }
@@ -3634,7 +3634,7 @@ $("bNegFindStop").addEventListener("click", () => {
    CLIENTS — comptes Piloz réels et mail de prise en main
    ============================================================ */
 let CLI = [];
-const PLAN = { basic: "Basic (gratuit)", essentiel: "Essentiel", premium: "Premium" };
+const PLAN = { basic: "Basic (gratuit)", essentiel: "Essentiel (retirée)", premium: "Premium", business: "Business" };
 const cliTodo = () => CLI.filter(c => c.verifie && !c.desinscrit && !c.mails);
 // Compte ouvert après un mail de prospection reçu par l'entreprise (rapprochement côté serveur).
 const RECONNU = { email: "par l'adresse", siren: "par le SIREN", domaine: "par le domaine", nom: "par le nom" };
@@ -4046,7 +4046,7 @@ const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "no
 // Lien d'exemple de l'espace préparé (aperçus et test) : le vrai lien est propre à chaque prospect.
 const ESPACE_SAMPLE_LINK = "https://app.piloz.fr/?invitation=exemple-de-lien";
 // Lien d'activation du mois offert (relance chaude), à l'adresse du prospect.
-const MOIS_OFFERT_URL = "https://piloz.fr/checkout.html?plan=premium&offre=mois-offert";
+const MOIS_OFFERT_URL = "https://piloz.fr/checkout.html?plan=business&offre=mois-offert";
 const VAR_HELP = { lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription au mois de Premium offert (l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
 const UPPER_WORDS = new Set(["SARL","SAS","SASU","EURL","SA","SNC","SCI","SCOP","EI","EIRL","SC","GIE","SELARL","SCP","SCA","BTP","TP","VRD","CVC","ETS"]);
 const SMALL_WORDS = new Set(["de","du","des","la","le","les","et","en","d","l","a","au","aux","sur"]);
@@ -5430,7 +5430,7 @@ $("bEspPrepare").addEventListener("click", async () => {
   if (!ids.length) return;
   if (!at || new Date(at).getTime() < Date.now() - 60000) return toast("Choisissez une heure d'envoi à venir.", 5000);
   const when = new Date(at).toLocaleString("fr-FR", { timeZone: "Europe/Paris", dateStyle: "full", timeStyle: "short" });
-  if (!confirm("Préparer " + ids.length + " espace(s) Piloz Premium et programmer le mail « Espace prêt » pour le " + when + " ?\n\nAucun e-mail ne part maintenant. Les relances BTP de ces prospects s'arrêtent.")) return;
+  if (!confirm("Préparer " + ids.length + " espace(s) Piloz Business et programmer le mail « Espace prêt » pour le " + when + " ?\n\nAucun e-mail ne part maintenant. Les relances BTP de ces prospects s'arrêtent.")) return;
   $("bEspPrepare").disabled = true;
   let ok = 0;
   const errors = [];
