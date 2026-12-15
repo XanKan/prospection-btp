@@ -12,7 +12,7 @@ Connexion avec le compte **super administrateur Piloz** (le même que sur admin.
 
 | Écran | Rôle |
 |---|---|
-| Automate | État en direct (en marche, en pause, hors créneau, quota atteint…), envois du jour, file d'attente, 14 derniers jours, pilote automatique |
+| Tableau de bord | Offre en cours (Business), état en direct (en marche, en pause, hors créneau, quota atteint…), envois du jour, file d'attente, 14 derniers jours, pilote automatique |
 | Négoces | Négoces partenaires de l'offre comptoir (flyers au comptoir, piloz.fr/comptoir) : recherche automatique (« Trouver des négoces » : annuaire officiel, PME de 10 à 199 salariés hors grands groupes, 3 par département, adresse lue sur leur site), import du fichier des candidats (CSV), mail de proposition modifiable avec aperçu et test, envoi groupé depuis une boîte dédiée (20 par boîte et par jour), suivi (a accepté, flyers envoyés, refus), lien comptoir de chaque négoce et classement du mois (petit-déjeuner de l'équipe) ; envoi automatique (désactivé par défaut) : nombre par jour, boîtes en alternance, créneau et jours de Paris, un mail toutes les 4 à 8 minutes, « À vérifier » toujours à la main, état en direct et journal |
 | Recherche | Ciblage par métier (NAF), effectif, zone (départements) et source RGE ; balayage en tourniquet département par département |
 | Résultats | Prospects classés par score Piloz, fiche détaillée avec l'e-mail exact qui partira, bouton « Envoyer à l'automate », export CSV |
@@ -24,12 +24,13 @@ Connexion avec le compte **super administrateur Piloz** (le même que sur admin.
 
 ## Fonctionnement de l'automate
 
+- **Offre proposée dans les mails (depuis le 15/12/2026)** : 7 jours de Piloz Business offerts, « un seul logiciel » pour le BTP (devis et factures Factur-X, chantiers et planning, pointage, achats, stock, comptabilité), 149 € HT/mois ensuite, reprise des données du prospect sous 48 h (travail manuel). Lien d'inscription : `piloz.fr/checkout.html?plan=business&offre=mois-offert` (l'ancien `plan=premium` avec l'offre mène au même essai).
 - Chaque entreprise (SIREN) et chaque adresse ne reçoivent **qu'un seul premier message, pour toujours**. Si les **relances** sont activées (Réglages), jusqu'à deux relances suivent, dans le même fil (« Re : », en-tête `In-Reply-To`), après 7 puis 21 jours par défaut, aux destinataires qui n'ont pas répondu (et, au choix, qui ont ouvert). Les modèles de type « Relance 1 » et « Relance 2 » se règlent dans Messages. L'outil ne lit pas la boîte : le bouton « A répondu » d'un envoi arrête ses relances. Par défaut, seuls les messages envoyés après l'activation sont relancés.
 - Un message à la fois, espacé au hasard (20 à 45 secondes par défaut), du lundi au vendredi de 8 h 30 à 17 h 30, heure de Paris. L'automate enchaîne les envois à chaque réveil pour tenir les gros quotas.
 - Quota journalier réglable jusqu'à **3 000 messages** (le plafond de l'offre e-mail Hostinger), réglé à 1 000. La **montée en charge** progressive reste disponible dans les réglages (désactivée actuellement).
 - **Pause automatique** après 3 erreurs consécutives ou si la boîte refuse la connexion. Une adresse refusée est exclue automatiquement.
 - **Pilote automatique** (facultatif) : quand la file passe sous deux jours d'envoi, le serveur va chercher seul de nouvelles entreprises avec le ciblage enregistré et un score minimum.
-- Messages au nom du **Service commercial Piloz** (jamais d'un nom de personne), signature graphique avec le logo, vidéo de présentation d'une minute en image cliquable (emplacement `{video}` du modèle).
+- Chaque boîte d'envoi a son prénom et son rôle (« Ethan - PILOZ », conseiller BTP ; 23/11/2026), signature graphique avec le logo, vidéo de présentation d'une minute en image cliquable (emplacement `{video}` du modèle).
 - « Bonjour Prénom » systématique : par défaut, seules les entreprises dont le prénom du dirigeant est connu sont contactées.
 - **Suivi des messages** : pixel d'ouverture et liens traqués dans la version HTML uniquement (fonction publique `prospection-track`, redirection limitée aux domaines piloz.fr, YouTube et Calendly). L'outil affiche qui a ouvert, regardé la vidéo ou cliqué un lien ; le lien de désinscription n'est jamais traqué. Les filtres de sécurité des destinataires (Hornetsecurity, Mimecast, Proofpoint, Defender…) ouvrent le pixel et suivent tous les liens quelques secondes après réception : un événement moins de 2 minutes après le dernier envoi, un navigateur robot ou le lien piège invisible inclus dans chaque message sont comptés comme « scanner », à part des ouvertures et clics humains.
 
