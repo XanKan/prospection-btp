@@ -446,6 +446,48 @@
   #login .theme-b{position:absolute;top:16px;right:16px;width:40px;height:40px;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff}
   #login .theme-b:hover{background:rgba(255,255,255,.16)}
 
+  /* ================= REFONTE 15/12/2026 : barre sombre, menu « Plus », fond papier, offre en cours ================= */
+  body{background:var(--paper)}
+  .side{background:var(--ink);border-bottom:1px solid rgba(255,255,255,.08)}
+  nav.side-nav{overflow:visible}
+  .mark-name{color:#fff}
+  .mark-sub{color:#b9b0ff}
+  .nav-b{color:#b9bac9}
+  .nav-b:hover{color:#fff}
+  .nav-b.on{color:#fff;border-bottom-color:var(--violet-2)}
+  .nav-b .pill{background:rgba(255,255,255,.12);color:#fff}
+  .nav-b .pill.hot{background:#6d5ef8}
+  .side-foot{color:#9a9bb0}
+  .side-foot b{color:#fff}
+  .side-foot button{color:#d7d2ff}
+  .side-foot .theme-b{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+  .side-foot .theme-b:hover{background:rgba(255,255,255,.14)}
+  .nav-more{position:relative;flex:none}
+  .nav-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:19px 10px 16px;border-bottom:3px solid transparent;color:#b9bac9;font-size:.88rem;font-weight:600;white-space:nowrap;transition:color .13s}
+  .nav-more>summary::-webkit-details-marker{display:none}
+  .nav-more>summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+  .nav-more>summary:hover,.nav-more[open]>summary{color:#fff}
+  .nav-more:has(.nav-b.on)>summary{color:#fff;border-bottom-color:var(--violet-2);font-weight:800}
+  .nav-more .menu{position:absolute;top:calc(100% + 1px);left:0;min-width:240px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 var(--r) var(--r);box-shadow:0 18px 40px rgba(21,22,31,.18);padding:6px;z-index:60;display:flex;flex-direction:column}
+  .nav-more .menu .nav-b{padding:10px 12px;border:0;border-radius:var(--r-sm);color:var(--ink);width:100%;justify-content:flex-start;font-weight:600}
+  .nav-more .menu .nav-b:hover{background:var(--paper);color:var(--ink)}
+  .nav-more .menu .nav-b.on{background:var(--violet-soft);color:var(--violet-dark);font-weight:800}
+  .nav-more .menu .nav-b .pill{background:var(--violet-soft);color:var(--violet-dark);margin-left:auto}
+  .nav-more .menu .nav-b svg{display:inline-block;color:var(--muted)}
+  .nav-more .menu .nav-b.on svg{color:var(--violet)}
+  .hero{background:linear-gradient(120deg,var(--violet-soft),transparent 55%);border-radius:var(--r)}
+  .hero-txt h2{font-size:1.5rem}
+  .offre{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:18px 22px}
+  .offre .tag{display:inline-flex;align-items:center;gap:6px;background:#15161f;color:#fff;border-radius:99px;padding:6px 12px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;margin-top:2px}
+  .offre h2{font-size:1.02rem;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .offre p{font-size:.88rem;color:var(--muted);margin-top:5px;max-width:960px}
+  .offre .pts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .offre .pts span{font-size:.78rem;font-weight:700;background:var(--violet-soft);color:var(--violet-dark);border-radius:99px;padding:3px 10px}
+  .offre .liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .offre .liens a{text-decoration:none}
+  .tpl-kind{display:table;margin-top:5px;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--violet-dark);background:var(--violet-soft);border-radius:99px;padding:2px 8px;white-space:nowrap}
+  @media(max-width:760px){.offre{grid-template-columns:1fr}}
+
   /* Mode sombre : <html data-theme="dark">, choix gardé dans localStorage « piloz_theme ».
      Jetons d'abord, puis chaque fond clair écrit en dur plus haut. */
   html[data-theme="dark"]{
@@ -596,6 +638,8 @@
   .tt-scenes{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:.9rem}
   #ttEtape.err{color:var(--danger)}
   @media (max-width:1000px){.tt-grid{grid-template-columns:1fr}.tt-biblio,.tt-apercu{grid-column:auto;grid-row:auto}}
+  html[data-theme="dark"] .nav-more .menu{box-shadow:0 18px 40px rgba(0,0,0,.55)}
+  html[data-theme="dark"] .offre .tag{background:#6d5ef8}
 </style>
 </head>
 <body>
@@ -675,19 +719,24 @@
     </div>
     <nav class="side-nav">
       <button class="nav-b on" data-view="auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="t">Tableau de bord</span></button>
-      <button class="nav-b" data-view="boites"><span class="t">Boîtes d'envoi</span><span class="pill num" id="pillBoites" hidden>0</span></button>
       <button class="nav-b" data-view="log"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><span class="t">Envois</span><span class="pill num" id="pillQueue">0</span></button>
-      <button class="nav-b" data-view="seq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="t">Qui reçoit quoi</span></button>
       <button class="nav-b" data-view="rep"><span class="t">Réponses</span><span class="pill num hot" id="pillRep" hidden>0</span></button>
-      <button class="nav-b" data-view="reseaux"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="t">Réseaux sociaux</span><span class="pill num" id="pillLinkedin" hidden>0</span></button>
       <button class="nav-b" data-view="tpl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><span class="t">Messages</span></button>
-      <button class="nav-b" data-view="tests"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="t">Tests</span></button>
       <button class="nav-b" data-view="target"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="t">Ciblage</span></button>
-      <button class="nav-b" data-view="revendeurs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span class="t">Revendeurs</span></button>
-      <button class="nav-b" data-view="negoces"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9"/><path d="M3 9h18v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 10.5z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span class="t">Négoces</span><span class="pill num" id="pillNeg" hidden>0</span></button>
-      <button class="nav-b" data-view="clients"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg><span class="t">Clients</span><span class="pill num" id="pillClients" hidden>0</span></button>
-      <button class="nav-b" data-view="supp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><span class="t">Exclusions</span></button>
+      <button class="nav-b" data-view="boites"><span class="t">Boîtes d'envoi</span><span class="pill num" id="pillBoites" hidden>0</span></button>
       <button class="nav-b" data-view="settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="t">Réglages</span></button>
+      <details class="nav-more" id="navMore">
+        <summary>Plus</summary>
+        <div class="menu">
+          <button class="nav-b" data-view="seq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="t">Qui reçoit quoi</span></button>
+          <button class="nav-b" data-view="tests"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="t">Tests</span></button>
+          <button class="nav-b" data-view="reseaux"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="t">Réseaux sociaux</span><span class="pill num" id="pillLinkedin" hidden>0</span></button>
+          <button class="nav-b" data-view="revendeurs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span class="t">Revendeurs</span></button>
+          <button class="nav-b" data-view="negoces"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9"/><path d="M3 9h18v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 10.5z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span class="t">Négoces</span><span class="pill num" id="pillNeg" hidden>0</span></button>
+          <button class="nav-b" data-view="clients"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg><span class="t">Clients</span><span class="pill num" id="pillClients" hidden>0</span></button>
+          <button class="nav-b" data-view="supp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><span class="t">Exclusions</span></button>
+        </div>
+      </details>
     </nav>
     <div class="side-foot">
       <span class="lbl">Connecté en tant que</span><b id="whoami">—</b>
@@ -723,6 +772,23 @@
               <ul class="checklist" id="heroCheck" hidden></ul>
             </div>
             <div class="hero-act" id="heroAct"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="offre">
+            <span class="tag">Offre en cours · Business</span>
+            <div>
+              <h2>Depuis le 15/12/2026, les mails proposent 7 jours de Piloz Business offerts : un seul logiciel pour tout le BTP.</h2>
+              <p>Devis et factures BTP au format Factur-X (acomptes, situations de travaux, retenues de garantie, signature électronique), chantiers et planning, pointage sur le téléphone, achats et stock, comptabilité, assistant IA. 149 € HT par mois après l'essai, sans engagement ; Basic reste gratuit jusqu'à 3 utilisateurs. Les mails promettent aussi la <b>reprise des données du prospect</b> (clients, devis, factures) sous 48 h, sans frais : à faire à la main dès qu'un prospect envoie ses exports.</p>
+              <div class="pts"><span>Devis &amp; factures Factur-X</span><span>Chantiers &amp; planning</span><span>Pointage mobile</span><span>Achats &amp; stock</span><span>Comptabilité</span><span>Assistant IA</span><span>Reprise de données 48 h</span></div>
+              <div class="liens">
+                <a class="b b-out b-sm" href="https://piloz.fr/checkout.html?plan=business&amp;offre=mois-offert" target="_blank" rel="noopener">Page d'inscription des mails</a>
+                <a class="b b-out b-sm" href="https://piloz.fr/logiciel-devis-facture-btp.html" target="_blank" rel="noopener">Page devis &amp; factures</a>
+                <a class="b b-out b-sm" href="https://piloz.fr/guide-facture-electronique-btp.html" target="_blank" rel="noopener">Guide facture électronique</a>
+                <button type="button" class="b b-out b-sm" data-go="tpl">Voir les modèles</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -3068,6 +3134,12 @@ function showView(v){
   if (v === "auto"){ loadState().catch(() => {}); loadDashExtra(true); loadDashRvRecent(true); }
 }
 document.querySelectorAll(".nav-b").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+// Menu « Plus » (15/12/2026) : les écrans secondaires, pour que la barre tienne sur un écran de portable.
+const navMore = $("navMore");
+if (navMore){
+  navMore.querySelectorAll(".nav-b").forEach(b => b.addEventListener("click", () => { navMore.open = false; }));
+  document.addEventListener("click", ev => { if (navMore.open && !navMore.contains(ev.target)) navMore.open = false; });
+}
 document.addEventListener("click", ev => {
   const g = ev.target.closest("[data-go]");
   if (g){ ev.preventDefault(); showView(g.getAttribute("data-go")); }
@@ -4047,7 +4119,7 @@ const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "no
 const ESPACE_SAMPLE_LINK = "https://app.piloz.fr/?invitation=exemple-de-lien";
 // Lien d'activation du mois offert (relance chaude), à l'adresse du prospect.
 const MOIS_OFFERT_URL = "https://piloz.fr/checkout.html?plan=business&offre=mois-offert";
-const VAR_HELP = { lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription au mois de Premium offert (l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
+const VAR_HELP = { lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription à l'essai Business offert (7 jours, depuis le 15/12/2026 ; l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
 const UPPER_WORDS = new Set(["SARL","SAS","SASU","EURL","SA","SNC","SCI","SCOP","EI","EIRL","SC","GIE","SELARL","SCP","SCA","BTP","TP","VRD","CVC","ETS"]);
 const SMALL_WORDS = new Set(["de","du","des","la","le","les","et","en","d","l","a","au","aux","sur"]);
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max || 200);
@@ -5092,7 +5164,7 @@ function renderTemplates(){
   if (tplId && !list.some(t => t.id === tplId)) tplId = null;
   if (tplId === null && list.length && !$("tName").dataset.dirty) tplId = list[0].id;
   $("tplList").innerHTML = list.map(t =>
-    '<button type="button" class="tpl-item' + (t.id === tplId ? " on" : "") + '" data-tpl="' + esc(t.id) + '"><em class="' + (t.active ? "on" : "off") + '">' + (t.archived_at ? "Archivé" : t.active ? "Actif" : "Inactif") + "</em><b>" + esc(t.name) + (KIND[t.kind] ? ' <code class="k">' + KIND[t.kind] + "</code>" : "") + "</b><span>" + esc(KIND[t.kind] ? "Re : objet du premier message" : t.subject) + "</span></button>"
+    '<button type="button" class="tpl-item' + (t.id === tplId ? " on" : "") + '" data-tpl="' + esc(t.id) + '"><em class="' + (t.active ? "on" : "off") + '">' + (t.archived_at ? "Archivé" : t.active ? "Actif" : "Inactif") + "</em><b>" + esc(t.name) + (KIND[t.kind] ? '<span class="tpl-kind">' + KIND[t.kind] + "</span>" : "") + "</b><span>" + esc(KIND[t.kind] ? "Re : objet du premier message" : t.subject) + "</span></button>"
   ).join("") || '<p class="note" style="margin-bottom:10px">' + (tplShowArchived ? "Aucun modèle archivé." : "Aucun modèle pour l'instant.") + "</p>";
   // Une modification en cours n'est jamais écrasée par un rafraîchissement.
   if (!$("tName").dataset.dirty) fillTemplate(list.find(x => x.id === tplId) || { name: "", subject: "", body: "", active: true });
@@ -5912,7 +5984,9 @@ function openHelp(topic){
     return;
   }
   openModal("Comment fonctionne l'automate", "Sources, cadence, cadre légal",
-    '<p class="sect-t">Le principe</p>' +
+    '<p class="sect-t">L\'offre proposée (depuis le 15/12/2026)</p>' +
+    '<p class="note">Chaque mail propose <b>7 jours de Piloz Business offerts</b>, sans carte bancaire : un seul logiciel pour les entreprises du BTP (devis et factures Factur-X, chantiers et planning, pointage sur le téléphone, achats, stock, comptabilité, assistant IA), 149 € HT par mois ensuite, sans engagement, Basic gratuit jusqu\'à 3 utilisateurs. Les mails promettent aussi la <b>reprise des données</b> du prospect (clients, devis, factures) sous 48 h, sans frais : un travail à faire à la main dès qu\'un prospect envoie ses exports. Le lien d\'inscription des mails ouvre piloz.fr/checkout.html?plan=business&amp;offre=mois-offert ; l\'ancien lien Premium des mails déjà partis mène au même essai Business.</p>' +
+    '<p class="sect-t" style="margin-top:20px">Le principe</p>' +
     '<p class="note">Tout se passe sur le serveur Piloz, ordinateur éteint. L\'automate cherche lui-même des entreprises du BTP correspondant à votre <b>ciblage</b> et en garde une réserve d\'avance. Dans les créneaux réglés, il prend le prochain envoi dans un ordre de priorité fixe (écran <a href="#" data-go="seq">Qui reçoit quoi</a>), personnalise un de vos modèles et l\'envoie depuis l\'une des boîtes d\'envoi. Vous ne réglez que les paramètres.</p>' +
     '<p class="note">Chaque entreprise ne reçoit <b>qu\'un seul premier mail</b>, jamais deux, même si elle réapparaît dans une recherche ; ses relances partent dans le même fil, depuis la même boîte. Les réponses sont lues toutes les 10 minutes et classées dans <b>Réponses</b> : toute réponse arrête les relances, « stop » désinscrit l\'adresse aussitôt, et « oui » ou « ok » reçoit tout de suite son lien de création de compte.</p>' +
     '<p class="sect-t" style="margin-top:20px">La cadence et la réputation des boîtes</p>' +
