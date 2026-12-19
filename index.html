@@ -731,7 +731,7 @@
           <button class="nav-b" data-view="seq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="t">Qui reçoit quoi</span></button>
           <button class="nav-b" data-view="tests"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="t">Tests</span></button>
           <button class="nav-b" data-view="reseaux"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="t">Réseaux sociaux</span><span class="pill num" id="pillLinkedin" hidden>0</span></button>
-          <button class="nav-b" data-view="revendeurs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span class="t">Revendeurs</span></button>
+          <button class="nav-b" data-view="revendeurs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span class="t">Prospecteurs</span></button>
           <button class="nav-b" data-view="negoces"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9"/><path d="M3 9h18v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 10.5z"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/></svg><span class="t">Négoces</span><span class="pill num" id="pillNeg" hidden>0</span></button>
           <button class="nav-b" data-view="clients"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg><span class="t">Clients</span><span class="pill num" id="pillClients" hidden>0</span></button>
           <button class="nav-b" data-view="supp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><span class="t">Exclusions</span></button>
@@ -802,7 +802,7 @@
 
         <div id="dashRv" hidden>
           <div class="card" style="margin-top:16px">
-            <div class="card-h" style="border-bottom:0"><h2>Campagne revendeurs</h2><span class="st" id="dashRvSt"><i></i><span>—</span></span><span class="sub" id="dashRvS"></span>
+            <div class="card-h" style="border-bottom:0"><h2>Campagne prospecteurs</h2><span class="st" id="dashRvSt"><i></i><span>—</span></span><span class="sub" id="dashRvS"></span>
               <div class="right"><button type="button" class="b b-out b-xs" data-go="revendeurs">Ouvrir</button></div></div>
             <div class="card-b" style="padding-top:0"><p class="note" id="dashRvNext"></p></div>
           </div>
@@ -878,7 +878,7 @@
             <div class="card-b" style="padding-top:6px;padding-bottom:6px"><ul class="list" id="dashRvRecent"></ul></div>
           </div>
           <div class="card">
-            <div class="card-h"><h2>Recherche de revendeurs</h2><span class="sub" id="dashRvLastAt"></span><div class="right"><button type="button" class="b b-out b-xs" data-go="revendeurs">Ciblage</button></div></div>
+            <div class="card-h"><h2>Recherche de prospecteurs</h2><span class="sub" id="dashRvLastAt"></span><div class="right"><button type="button" class="b b-out b-xs" data-go="revendeurs">Ciblage</button></div></div>
             <div class="card-b"><p class="note" id="dashRvReport"></p></div>
           </div>
         </div>
@@ -1265,17 +1265,17 @@
 
         <div class="grid2 wide-right">
           <div class="card">
-            <div class="card-h"><h2>Recherche de revendeurs</h2><span class="sub" id="rvLastAt"></span></div>
+            <div class="card-h"><h2>Recherche de prospecteurs</h2><span class="sub" id="rvLastAt"></span></div>
             <div class="card-b">
-              <p class="note">Pour chaque entreprise du ciblage (base SIRENE), l'automate lit son site internet et ne garde que celles qui citent un logiciel de gestion. Une recherche dure environ 90 secondes.</p>
-              <p style="margin-top:12px"><button type="button" class="b b-main" id="bRvRun">Chercher des revendeurs maintenant</button></p>
+              <p class="note">Pour chaque entreprise du ciblage (registre officiel SIRENE : nom, dirigeant, ville, sans adresse mail), l'automate devine son site internet à partir du nom, vérifie que c'est bien elle (SIREN, ou nom et ville) et y lit l'adresse mail. Sans site trouvé, pas d'adresse : l'entreprise est écartée. Une recherche dure environ 90 secondes.</p>
+              <p style="margin-top:12px"><button type="button" class="b b-main" id="bRvRun">Chercher des prospecteurs maintenant</button></p>
               <div id="rvRunBox" hidden><div class="meter" style="margin:12px 0 5px"><i id="rvRunBar" style="width:0"></i></div><p class="note" id="rvRunNote"></p></div>
               <div class="prog-grid" id="rvReport" style="margin-top:16px"></div>
               <p class="note" id="rvReportNote" style="margin-top:10px"></p>
             </div>
           </div>
           <form class="card" id="rvTargetForm">
-            <div class="card-h"><h2>Ciblage</h2><span class="sub">éditeurs, intégrateurs et revendeurs de logiciels de gestion</span></div>
+            <div class="card-h"><h2>Ciblage</h2><span class="sub">commerciaux indépendants qui démarchent déjà</span></div>
             <div class="fset">
               <div class="fset-h"><h3>Activité</h3><span class="sub">codes NAF</span></div>
               <div class="chips" id="rvNafChips"></div>
@@ -1291,17 +1291,17 @@
               <div class="inline" style="margin-top:10px"><input class="inp" id="rvDepIn" placeholder="ex. 75, 92" style="width:160px" autocomplete="off"><button type="button" class="b b-out b-sm" id="bRvDepAdd">Exclure</button></div>
             </div>
             <div class="fset">
-              <p class="note">Les <b>experts-comptables</b> sont toujours écartés, quel que soit leur code NAF. Seules les entreprises dont le <b>site internet cite un logiciel de gestion</b> sont gardées : un éditeur (Sage, EBP, Cegid, Odoo, Divalto…), un ERP ou la gestion commerciale. Les logiciels repérés alimentent la variable <code class="k">{logiciels}</code> des messages ; la mention d'intégrateur, de revendeur ou du bâtiment augmente le score.</p>
+              <p class="note">Prospecteurs (agents commerciaux, téléprospection, vente directe) : un site et une adresse suffisent ; ceux qui visitent déjà le bâtiment (matériaux, équipements, quincaillerie) passent en premier. Les codes informatiques, s'ils sont cochés, gardent l'ancienne règle : leur <b>site doit citer un logiciel de gestion</b> (Sage, EBP, Cegid…). Les <b>experts-comptables</b> sont toujours écartés.</p>
             </div>
             <div class="run"><button type="submit" class="b b-main" id="bRvTargetSave">Enregistrer le ciblage</button></div>
           </form>
         </div>
 
         <div class="card" style="margin-top:16px">
-          <div class="card-h"><h2>Messages revendeurs</h2><span class="sub">premier contact, relance 1 et relance 2 : rien ne part tant que la campagne est en pause</span></div>
+          <div class="card-h"><h2>Messages prospecteurs</h2><span class="sub">premier contact, relance 1 et relance 2 : rien ne part tant que la campagne est en pause</span></div>
           <div class="card-b">
-            <p class="note">Ces modèles ne servent qu'aux revendeurs ; ceux de la campagne BTP restent dans l'écran Messages. Les relances partent dans le fil du premier message, en « Re : », aux revendeurs qui n'ont pas répondu.</p>
-            <p class="note">Variable propre à cette campagne : <code class="k">{logiciels}</code>, les logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide quand aucun nom précis n'a été lu : prévoyez un texte de repli, par exemple <code class="k">{logiciels|des logiciels de gestion}</code>. Les autres variables (<code class="k">{bonjour}</code>, <code class="k">{prenom}</code>, <code class="k">{entreprise}</code>, <code class="k">{ville}</code>…) fonctionnent comme pour le BTP.</p>
+            <p class="note">Ces modèles ne servent qu'aux prospecteurs ; les mails aux artisans sont dans l'écran Messages. Les relances partent dans le fil du premier message, en « Re : », à ceux qui ont ouvert sans répondre. Quand un prospecteur répond « partenaire », créez-le comme revendeur dans l'admin avec une remise de 50 %.</p>
+            <p class="note">Variable propre aux prestataires informatiques (codes informatiques seulement) : <code class="k">{logiciels}</code>, les logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide quand aucun nom précis n'a été lu : prévoyez un texte de repli, par exemple <code class="k">{logiciels|des logiciels de gestion}</code>. Les autres variables (<code class="k">{bonjour}</code>, <code class="k">{prenom}</code>, <code class="k">{entreprise}</code>, <code class="k">{ville}</code>…) fonctionnent comme pour le BTP.</p>
           </div>
         </div>
         <div id="rvTplHost" style="margin-top:16px"></div>
@@ -1321,6 +1321,7 @@
 
       <!-- ==================== MESSAGES ==================== -->
       <section class="view" id="v-tpl">
+        <p class="note" style="margin:0 0 12px">Ici, les mails aux artisans : la séquence ouvreurs et les réponses automatiques. Les mails aux prospecteurs sont dans l'écran <button type="button" class="b b-out b-xs" data-go="revendeurs">Prospecteurs</button>.</p>
         <div id="tplHost">
         <!-- L'éditeur est partagé : il passe dans l'écran Revendeurs pour les modèles de cette campagne. -->
         <div class="tpl-wrap" id="tplWrap">
@@ -1343,7 +1344,7 @@
                 <div class="fields tpl-fields">
                   <div class="fld"><label for="tName">Nom interne</label><input class="inp" id="tName" maxlength="120" placeholder="ex. Premier contact — artisans"></div>
                   <div class="fld"><label for="tKind">Type</label><select class="inp" id="tKind"><option value="initial">Premier contact</option><option value="demo">Après la démo</option><option value="relance_demo">Relance démo (jamais ouvert)</option><option value="client">Client (prise en main)</option><option value="relance1">Relance 1</option><option value="relance2">Relance 2 (dernière)</option><option value="relance_tous">Relance pour tous (jamais ouvert)</option><option value="chaude">Relance chaude (intéressés)</option><option value="espace">Espace prêt (comptes prêts)</option><option value="espace_rappel">Rappel espace prêt</option><option value="transmis">Bonne personne (indiquée par l'entreprise)</option><option value="absence">Contact indiqué par un message d'absence</option><option value="recontact">Recontact (3 mois après « pas le bon moment »)</option><option value="rappel_inscription">Rappel d'inscription (lendemain)</option><option value="hesitation">Question « hésitation » (5 jours après le rappel)</option><option value="ouvreurs1">Séquence ouvreurs 1 (situation de travaux)</option><option value="ouvreurs2">Séquence ouvreurs 2 (quitter EBP ou Sage)</option><option value="ouvreurs3">Séquence ouvreurs 3 (dernier message)</option></select>
-                    <p class="help">Une relance part dans le fil du premier message, en « Re : », aux destinataires qui n'ont pas répondu. Délais et conditions dans Réglages.</p>
+                    <p class="help" id="tKindRelance">Une relance part dans le fil du premier message, en « Re : », aux destinataires qui n'ont pas répondu. Délais et conditions dans Réglages.</p>
                     <p class="help" id="tKindChaude" hidden>Relance chaude : un seul message, avant les autres relances, aux prospects BTP intéressés mais silencieux (au moins 3 ouvertures ou un clic, premier mail parti il y a 2 à 60 jours, rien envoyé depuis 2 jours, pas déjà client, pas de relance démo). Il remplace les relances 1 et 2 et termine la séquence. Mettez-y {lien_mois_offert} : le lien d'activation du mois de Premium offert, à l'adresse du prospect.</p>
                     <p class="help" id="tKindTransmis" hidden>Bonne personne : premier mail à la personne qu'une entreprise a indiquée depuis le lien « Indiquez-nous la bonne personne » en bas de nos mails. Il part en tête de file, avec son propre objet ; l'adresse qui a reçu le premier mail n'est plus relancée. Mettez-y {lien_mois_offert}.</p>
                     <p class="help" id="tKindAbsence" hidden>Contact d'absence : premier mail à l'adresse qu'un message d'absence automatique nous a donnée à la place du prospect (« pour toute urgence, contactez… »). Il part en tête de file, sans prénom (« Bonjour, ») : dites ce qui s'est passé, sans prétendre que quelqu'un l'a recommandé. Le prospect absent n'est pas relancé avant son retour. Mettez-y {lien_mois_offert}.</p>
@@ -3099,7 +3100,7 @@ const VIEWS = {
   instagram: { t:"Instagram", s:"Reels et posts publiés sur @piloz_btp par l'API : tout de suite ou programmés, avec leurs statistiques." },
   tiktok:   { t:"TikTok", s:"Vidéos verticales avec voix off : Claude écrit, Claire ou Sarah lit, la vidéo se monte ici. Téléchargez le MP4 et publiez-le vous-même." },
   target:   { t:"Ciblage",    s:"Les entreprises que l'automate va chercher et contacter." },
-  revendeurs: { t:"Revendeurs", s:"Campagne de recrutement des revendeurs de logiciels de gestion : ciblage, messages et prospects en file." },
+  revendeurs: { t:"Prospecteurs", s:"Recrutement de commerciaux indépendants qui revendent Piloz (programme revendeurs, 50 % posé dans l'admin) : ciblage, messages et prospects en file." },
   tpl:      { t:"Messages",   s:"Les modèles d'e-mail personnalisés par l'automate." },
   tests:    { t:"Tests", s:"Ce qui est testé sur les mails : objets, mail court, heure d'envoi, adresses muettes, relances dans le fil." },
   log:      { t:"Envois",     s:"File d'attente et historique de tout ce que l'automate a envoyé." },
@@ -4749,18 +4750,23 @@ $("targetForm").addEventListener("submit", async ev => {
    REVENDEURS — campagne vers les revendeurs de logiciels de gestion,
    en pause tant qu'elle n'est pas activée ici
    ============================================================ */
+// 19/12/2026 : prospecteurs cochés par défaut (miroir de PROSPECTEUR_NAFS) ; les codes informatiques restent proposés.
 const RV_NAFS = [
-  { c:"62.02A", n:"Conseil en systèmes et logiciels", on:1 }, { c:"62.09Z", n:"Autres activités informatiques", on:1 },
-  { c:"46.51Z", n:"Commerce de gros de logiciels et matériel informatique", on:1 }, { c:"47.41Z", n:"Commerce de détail informatique", on:1 },
+  { c:"46.13Z", n:"Agents commerciaux : matériaux de construction", on:1 }, { c:"46.14Z", n:"Agents commerciaux : équipements professionnels", on:1 },
+  { c:"46.15Z", n:"Agents commerciaux : quincaillerie, équipement", on:1 }, { c:"46.18Z", n:"Agents commerciaux spécialisés", on:1 },
+  { c:"46.19B", n:"Agents commerciaux multicartes (divers)", on:1 }, { c:"82.20Z", n:"Téléprospection", on:1 }, { c:"47.99A", n:"Vente directe, à domicile", on:1 },
+  { c:"70.22Z", n:"Conseil aux entreprises (beaucoup de consultants)" },
+  { c:"62.02A", n:"Conseil en systèmes et logiciels" }, { c:"62.09Z", n:"Autres activités informatiques" },
+  { c:"46.51Z", n:"Commerce de gros de logiciels et matériel informatique" }, { c:"47.41Z", n:"Commerce de détail informatique" },
   { c:"62.01Z", n:"Programmation" }, { c:"62.02B", n:"Tierce maintenance" },
   { c:"62.03Z", n:"Gestion d'installations" }, { c:"95.11Z", n:"Réparation d'ordinateurs" }
 ];
 // Mêmes tranches que l'écran Ciblage ; par défaut 3 à 49 salariés.
 const RV_EFF_CHIPS = [["NN", "Non renseigné"], ["00", "0 salarié"], ["01", "1 à 2"], ["02", "3 à 5"], ["03", "6 à 9"], ["11", "10 à 19"], ["12", "20 à 49"],
   ["21", "50 à 99"], ["22", "100 à 199"], ["31,32", "200 à 499"], ["41,42,51,52,53", "500 et +"]];
-const RV_EFFS = ["02", "03", "11", "12"];
+const RV_EFFS = ["NN", "00", "01"];
 const RV_GRAND_OUEST = ["22", "29", "35", "56", "44", "49", "53", "72", "85"];
-const RV_SAMPLE = { prenom: "Julien", entreprise: "Atelier Informatique", ville: "Lyon", logiciels: "Sage, EBP", metier: "conseil en logiciels de gestion", source: "web" };
+const RV_SAMPLE = { prenom: "Julien", entreprise: "JM Agence commerciale", ville: "Lyon", logiciels: "", metier: "agent commercial en matériaux de construction", source: "web" };
 const RV = { deps: [], dirty: false, dailyDirty: false, running: false, page: 1, total: 0, items: [], seq: 0 };
 const nafKey = c => String(c || "").replace(/\./g, "").toUpperCase();
 
@@ -4789,7 +4795,7 @@ function renderRevendeurs(){
   if (on && state.settings.paused)
     banners.push('<div class="banner info"><div class="grow"><b>L\'automate est en pause</b> : aucun message ne part, revendeurs compris.</div><button type="button" class="b b-main b-sm" data-go="auto">Tableau de bord</button></div>');
   if (!rvHasInitial())
-    banners.push('<div class="banner warn"><div class="grow"><b>Aucun modèle revendeur de premier contact n\'est actif</b> : la campagne ne peut pas être activée. Relisez et activez-en un dans Messages revendeurs, plus bas.</div></div>');
+    banners.push('<div class="banner warn"><div class="grow"><b>Aucun modèle revendeur de premier contact n\'est actif</b> : la campagne ne peut pas être activée. Relisez et activez-en un dans Messages prospecteurs, plus bas.</div></div>');
   $("rvBanners").innerHTML = banners.join("");
 
   $("rvDot").className = "hero-dot" + (on ? " ok" : "");
@@ -4865,7 +4871,7 @@ $("rvActive").addEventListener("change", ev => {
   $("rvConfirmT").textContent = "Les envois aux revendeurs vont commencer, dans la limite de " + fmt(n) + " par jour.";
   $("rvConfirmS").textContent = rvHasInitial()
     ? "Les messages revendeurs actifs partiront tels quels, dans le créneau d'envoi de l'automate. Vous pourrez remettre la campagne en pause à tout moment."
-    : "Aucun modèle revendeur de premier contact n'est actif : activez-en un dans Messages revendeurs avant de lancer la campagne.";
+    : "Aucun modèle prospecteur de premier contact n'est actif : activez-en un dans Messages prospecteurs avant de lancer la campagne.";
   $("bRvConfirm").disabled = !rvHasInitial();
   $("rvConfirm").hidden = false;
 });
@@ -5181,7 +5187,7 @@ function renderTemplates(){
 let samples = [];
 function renderSampleOptions(){
   const keep = $("tplSample").value;
-  $("tplSample").innerHTML = ['<option value="">Exemple fictif (' + (tplCampaign === "revendeur" ? "Atelier Informatique" : "Dupont Bâtiment") + ")</option>"]
+  $("tplSample").innerHTML = ['<option value="">Exemple fictif (' + (tplCampaign === "revendeur" ? "JM Agence commerciale" : "Dupont Bâtiment") + ")</option>"]
     .concat(samples.map((m, i) => '<option value="' + i + '">' + esc(niceCompany(m.company) || m.email) + (m.data && m.data.ville ? " — " + esc(m.data.ville) : "") + "</option>")).join("");
   if (keep && samples[Number(keep)]) $("tplSample").value = keep;
 }
@@ -5207,6 +5213,7 @@ function syncKind(){
   $("tKindRappelInscription").hidden = $("tKind").value !== "rappel_inscription";
   $("tKindHesitation").hidden = $("tKind").value !== "hesitation";
   $("tKindOuvreurs").hidden = !String($("tKind").value).startsWith("ouvreurs");
+  $("tKindRelance").hidden = !relance;
   renderVarChips();
   $("tSubject").disabled = relance;
   if (relance) $("tSubject").value = "Re : (objet du premier message)";
@@ -5240,7 +5247,7 @@ function renderPreview(){
     // Espace prêt : lien d'exemple (le vrai lien est propre à chaque prospect).
     : kind === "espace" || kind === "espace_rappel" ? { ...sampleData(), lien_espace: ESPACE_SAMPLE_LINK } : sampleData();
   const leger = kind === "initial" && tplCampaign !== "revendeur" && $("tTestLeger").checked;
-  const to = m ? m.email : tplCampaign === "revendeur" ? "julien@atelier-informatique.fr" : "j.dupont@dupont-batiment.fr";
+  const to = m ? m.email : tplCampaign === "revendeur" ? "julien@jm-agence.fr" : "j.dupont@dupont-batiment.fr";
   // Comme à l'envoi réel (templateVars(data, email)) : {lien_mois_offert} est rempli pour tout mail de prospection.
   if (kind !== "client" && !data.email) data.email = to;
   // Boîte d'envoi choisie : sa signature (prénom, rôle, adresse de réponse) et son nom d'expéditeur.
