@@ -4028,7 +4028,8 @@ async function loadDashExtra(force){
   try {
     const d = await api("dashboard.extra");
     $("dashFunnelSub").textContent = "depuis le début, toutes boîtes" + calcLabel(d.calcule_le);
-    $("dashBoxesSub").textContent = "aujourd'hui · 14 derniers jours" + calcLabel(d.calcule_le);
+    // 19/12/2026 : envois du jour et des 14 jours en direct ; taux d'ouverture et réponses : dernier calcul complet gardé.
+    $("dashBoxesSub").textContent = "aujourd'hui · 14 derniers jours" + (d.boxes_live_at ? " · en direct" + (d.boxes_calcule_le ? " (ouvertures et réponses" + calcLabel(d.boxes_calcule_le).replace(" · chiffres", "") + ")" : "") : calcLabel(d.calcule_le));
     const f = d.funnel || {}, comptes = f.comptes || [];
     const rows = [["Premiers mails", f.premiers, "", "#d7d3fd"], ["Relances", f.relances, "", "#d7d3fd"], ["Ouverts", f.ouverts, pct(f.ouverts, f.premiers), "#a99ffb"],
       ["Cliqués", f.clics, pct(f.clics, f.premiers), "#6d5ef8"], ["Réponses", f.reponses, pct(f.reponses, f.premiers), "#4a3fd0"], ["Démo ouverte", f.demo, "", "#4a3fd0"], ["Comptes créés", comptes.length, "", "#17a06a"]];
@@ -4425,8 +4426,10 @@ function renderState(){
   $("kFail").textContent = fmt(c.failed);
   // Une ligne par mail : les relances envoyées comptent dans « Envoyés » et « Tous ».
   const fuSent = (state.followups || {}).sent || 0;
-  $("tcQueued").textContent = fmt(c.queued); $("tcSent").textContent = fmt((c.sent || 0) + fuSent);
-  $("tcAll").textContent = fmt((c.queued || 0) + (c.sent || 0) + (c.failed || 0) + (c.skipped || 0) + fuSent);
+  // 19/12/2026 : la file compte aussi les relances en attente (mails Ouvreurs, rappels…), pas seulement les premiers mails.
+  const fuQueued = Number(c.queued_followups || 0);
+  $("tcQueued").textContent = fmt((c.queued || 0) + fuQueued); $("tcSent").textContent = fmt((c.sent || 0) + fuSent);
+  $("tcAll").textContent = fmt((c.queued || 0) + fuQueued + (c.sent || 0) + (c.failed || 0) + (c.skipped || 0) + fuSent);
   $("tcFailed").textContent = fmt(c.failed); $("tcSkipped").textContent = fmt(c.skipped);
 
   // Tout l'historique, jour par jour (heure de Paris), du premier envoi à aujourd'hui.
