@@ -1300,7 +1300,7 @@
         <div class="card" style="margin-top:16px">
           <div class="card-h"><h2>Messages prospecteurs</h2><span class="sub">premier contact, relance 1 et relance 2 : rien ne part tant que la campagne est en pause</span></div>
           <div class="card-b">
-            <p class="note">Ces modèles ne servent qu'aux prospecteurs ; les mails aux artisans sont dans l'écran Messages. Les relances partent dans le fil du premier message, en « Re : », à ceux qui ont ouvert sans répondre. Quand un prospecteur répond « partenaire », créez-le comme revendeur dans l'admin avec une remise de 50 %.</p>
+            <p class="note">Ces modèles ne servent qu'aux prospecteurs ; les mails aux artisans sont dans l'écran Messages. Les relances partent dans le fil du premier message, en « Re : », à ceux qui ont ouvert sans répondre. Quand un prospecteur répond « partenaire », créez-le comme revendeur dans l'admin avec une remise de 40 %.</p>
             <p class="note">Variable propre aux prestataires informatiques (codes informatiques seulement) : <code class="k">{logiciels}</code>, les logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide quand aucun nom précis n'a été lu : prévoyez un texte de repli, par exemple <code class="k">{logiciels|des logiciels de gestion}</code>. Les autres variables (<code class="k">{bonjour}</code>, <code class="k">{prenom}</code>, <code class="k">{entreprise}</code>, <code class="k">{ville}</code>…) fonctionnent comme pour le BTP.</p>
           </div>
         </div>
@@ -3100,7 +3100,7 @@ const VIEWS = {
   instagram: { t:"Instagram", s:"Reels et posts publiés sur @piloz_btp par l'API : tout de suite ou programmés, avec leurs statistiques." },
   tiktok:   { t:"TikTok", s:"Vidéos verticales avec voix off : Claude écrit, Claire ou Sarah lit, la vidéo se monte ici. Téléchargez le MP4 et publiez-le vous-même." },
   target:   { t:"Ciblage",    s:"Les entreprises que l'automate va chercher et contacter." },
-  revendeurs: { t:"Prospecteurs", s:"Recrutement de commerciaux indépendants qui revendent Piloz (programme revendeurs, 50 % posé dans l'admin) : ciblage, messages et prospects en file." },
+  revendeurs: { t:"Prospecteurs", s:"Recrutement de commerciaux indépendants qui revendent Piloz (programme revendeurs, 40 % posé dans l'admin) : ciblage, messages et prospects en file." },
   tpl:      { t:"Messages",   s:"Les modèles d'e-mail personnalisés par l'automate." },
   tests:    { t:"Tests", s:"Ce qui est testé sur les mails : objets, mail court, heure d'envoi, adresses muettes, relances dans le fil." },
   log:      { t:"Envois",     s:"File d'attente et historique de tout ce que l'automate a envoyé." },
@@ -4488,6 +4488,7 @@ function renderState(){
 
   // Campagne revendeurs : carte du tableau de bord et écran dédié.
   renderRevendeurs();
+  if (tplPending) renderTemplates();
 }
 
 async function runAction(kind, btn){
@@ -5125,6 +5126,8 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeModal
    ============================================================ */
 // Un seul éditeur pour les deux campagnes : « btp » dans Messages, « revendeur » dans l'écran Revendeurs.
 let tplId = null, lastField = "tBody", tplCampaign = "btp";
+// 19/12/2026 : écran ouvert avant l'arrivée des données (rechargement de la page) : la liste se dessine à leur arrivée.
+var tplPending = false;
 const SAMPLE = { entreprise: "DUPONT BATIMENT", prenom: "Jean", nom: "Dupont", ville: "Lyon", cp: "69003", metier: "maçonnerie et gros œuvre", departement: "69", effectif: "6 à 9" };
 const tplCampaignOf = t => t.campaign || "btp";
 
@@ -5166,7 +5169,8 @@ $("varChips").addEventListener("click", ev => {
 // Filtre de la liste : modèles en service (actifs et inactifs) ou archivés.
 let tplShowArchived = false;
 function renderTemplates(){
-  if (!state) return;
+  if (!state){ tplPending = true; return; }
+  tplPending = false;
   const all = state.templates.filter(t => tplCampaignOf(t) === tplCampaign);
   const list = all.filter(t => Boolean(t.archived_at) === tplShowArchived);
   const archivedCount = all.filter(t => t.archived_at).length, inactive = all.filter(t => !t.active && !t.archived_at).length;
