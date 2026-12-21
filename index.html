@@ -3964,6 +3964,7 @@ const CT = (() => {
     try { d = await api("contacts.list", { segment: seg === "prospecteurs" ? "tous" : seg, taille: taille || undefined, search: cherche || undefined, page, campaign: s[3] }); }
     catch(e){ if (moi === jeton && e.code !== "session") $("ctBody").innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message || "Liste indisponible pour l'instant.") + "</td></tr>"; return; }
     if (moi !== jeton) return;
+    if (d.indisponible){ $("ctBody").innerHTML = '<tr><td colspan="6" class="empty"><b>Bientôt disponible</b>Ce segment arrive avec la prochaine mise à jour de la base.</td></tr>'; return; }
     const items = d.items || [];
     // Le total est une estimation de la base : juste sans filtre, trompeuse avec une recherche ou une taille.
     $("ctCompte").textContent = !taille && !cherche && d.total ? "environ " + fmt(d.total) : "";
