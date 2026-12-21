@@ -4122,12 +4122,15 @@ const firstVariants = t => String(t || "").replace(VARIANTS_RE, (m, inner) => in
 const badVariants = t => /\[\[|\]\]/.test(String(t || "").replace(VARIANTS_RE, ""));
 // Version légère : paragraphes sans autre adresse web que le lien d'inscription ou d'espace.
 const lightBlocks = t => t.split(/\n{2,}/).filter(b => (b.match(/https?:\/\/\S+/g) || []).every(u => moisOffertBlock(u) || ESPACE_LINK_RE.test(u))).join("\n\n");
-const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "nom", "departement", "effectif", "marche", "evenement", "conseil", "logiciels", "lien_mois_offert", "reponse_oui", "lien_espace"];
+const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "nom", "departement", "effectif", "marche", "evenement", "conseil", "logiciels", "lien_mois_offert", "lien_compte_gratuit", "reponse_oui", "lien_espace"];
 // Lien d'exemple de l'espace préparé (aperçus et test) : le vrai lien est propre à chaque prospect.
 const ESPACE_SAMPLE_LINK = "https://app.piloz.fr/?invitation=exemple-de-lien";
 // Lien d'activation du mois offert (relance chaude), à l'adresse du prospect.
 const MOIS_OFFERT_URL = "https://piloz.fr/checkout.html?plan=business&offre=mois-offert";
-const VAR_HELP = { lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription à l'essai Business offert (7 jours, depuis le 15/12/2026 ; l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
+// Compte gratuit (21/12/2026) : mails aux petites entreprises, 5 salariés au plus (miroir de prospection-core.ts).
+const COMPTE_GRATUIT_URL = "https://piloz.fr/checkout.html?plan=basic&offre=mois-offert";
+const petiteEntreprise = eff => ["0 salarié", "1 à 2", "3 à 5"].includes(String(eff || "").trim());
+const VAR_HELP = { lien_compte_gratuit:"lien d'inscription au compte gratuit (Basic : 3 devis ou factures par mois) ; seul dans son paragraphe, il devient le bouton « Créer mon compte gratuit »", lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription à l'essai Business offert (7 jours, depuis le 15/12/2026 ; l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
 const UPPER_WORDS = new Set(["SARL","SAS","SASU","EURL","SA","SNC","SCI","SCOP","EI","EIRL","SC","GIE","SELARL","SCP","SCA","BTP","TP","VRD","CVC","ETS"]);
 const SMALL_WORDS = new Set(["de","du","des","la","le","les","et","en","d","l","a","au","aux","sur"]);
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max || 200);
@@ -4149,6 +4152,7 @@ function templateVars(d){
     ville: capitalName(d.ville), metier: clean(d.metier, 120), departement: clean(d.departement, 4), effectif: clean(d.effectif, 40), conseil: clean(d.conseil, 400),
     logiciels: softwareText(d.logiciels), evenement: clean(d.evenement, 120), reponse_oui: REPONSE_OUI,
     lien_mois_offert: d.email ? MOIS_OFFERT_URL : "",
+    lien_compte_gratuit: d.email ? COMPTE_GRATUIT_URL : "",
     lien_espace: /^https:\/\/app\.piloz\.fr\/\?invitation=[A-Za-z0-9-]+$/.test(String(d.lien_espace || "")) ? d.lien_espace : "" };
 }
 function softwareText(raw){
@@ -4172,10 +4176,11 @@ const ESPACE_LINK_RE = /^https:\/\/app\.piloz\.fr\/\?invitation=[A-Za-z0-9-]+$/;
 // Lien du mois offert seul dans son paragraphe (premier mail, relance chaude) : bouton aussi.
 const linkButton = (u, label) => '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 18px;border-collapse:collapse"><tr><td style="border-radius:8px;background:#6d5ef8;padding:13px 26px">' +
   '<a href="' + hesc(u) + '" style="font:bold 16px Arial,Helvetica,sans-serif;color:#ffffff;text-decoration:none">' + label + '</a></td></tr></table>';
-const moisOffertBlock = b => (b === MOIS_OFFERT_URL || b.startsWith(MOIS_OFFERT_URL + "&")) && !/\s/.test(b);
+const moisOffertBlock = b => [MOIS_OFFERT_URL, COMPTE_GRATUIT_URL].some(u => b === u || b.startsWith(u + "&")) && !/\s/.test(b);
+const inscriptionLabel = b => b.startsWith(COMPTE_GRATUIT_URL) ? "Créer mon compte gratuit" : "Créer mon compte Piloz";
 const textToHtml = (t, leger) => String(t || "").replace(/\r\n/g, "\n").trim().split(/\n{2,}/).map(b => { const x = b.trim();
-  if (leger && (ESPACE_LINK_RE.test(x) || moisOffertBlock(x))) return '<p style="margin:0 0 14px"><a href="' + hesc(x) + '" style="color:#4f46e5">' + (ESPACE_LINK_RE.test(x) ? "Activer mon espace Piloz" : "Créer mon compte Piloz") + "</a></p>";
-  return ESPACE_LINK_RE.test(x) ? linkButton(x, "Activer mon espace Piloz") : moisOffertBlock(x) ? linkButton(x, "Créer mon compte Piloz") : '<p style="margin:0 0 14px">' + linkify(hesc(b)).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  if (leger && (ESPACE_LINK_RE.test(x) || moisOffertBlock(x))) return '<p style="margin:0 0 14px"><a href="' + hesc(x) + '" style="color:#4f46e5">' + (ESPACE_LINK_RE.test(x) ? "Activer mon espace Piloz" : inscriptionLabel(x)) + "</a></p>";
+  return ESPACE_LINK_RE.test(x) ? linkButton(x, "Activer mon espace Piloz") : moisOffertBlock(x) ? linkButton(x, inscriptionLabel(x)) : '<p style="margin:0 0 14px">' + linkify(hesc(b)).replace(/\n/g, "<br>") + "</p>"; }).join("");
 function youtubeId(url){ const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
 // Signature et nom d'expéditeur par boîte (23/11/2026) : miroir de BOX_IDENTITIES, signatureForBox
 // et senderNameForBox (prospection-core). Plus jamais « Service commercial ».
@@ -5146,7 +5151,7 @@ const tplCampaignOf = t => t.campaign || "btp";
 // {marche} et {conseil} ne concernent que le BTP, {logiciels} que les revendeurs,
 // {lien_mois_offert} que le premier mail et la relance chaude.
 function renderVarChips(){
-  const vars = VARS.filter(v => (tplCampaign === "revendeur" ? v !== "marche" && v !== "conseil" && v !== "evenement" : v !== "logiciels") && ((v !== "lien_mois_offert" && v !== "reponse_oui") || OFFER_KINDS.includes($("tKind").value))
+  const vars = VARS.filter(v => (tplCampaign === "revendeur" ? v !== "marche" && v !== "conseil" && v !== "evenement" : v !== "logiciels") && ((v !== "lien_mois_offert" && v !== "lien_compte_gratuit" && v !== "reponse_oui") || OFFER_KINDS.includes($("tKind").value))
     && (v !== "lien_espace" || $("tKind").value === "espace" || $("tKind").value === "espace_rappel"));
   $("varChips").innerHTML = vars.map(v => '<button type="button" data-var="' + v + '" title="' + esc(VAR_HELP[v]) + '">{' + v + "}</button>").join("");
 }
@@ -5730,7 +5735,10 @@ async function openMessage(id, stage = 0){
         (m.body ? '<details style="margin-top:14px"><summary class="note" style="cursor:pointer">Voir le premier mail' + (m.sent_at ? " (envoyé le " + esc(dateTimeFr(m.sent_at)) + ")" : "") + '</summary><div style="margin-top:10px">' + mail(m.subject, m.body) + "</div></details>" : "");
     } else if (attente){
       const kind = STAGE_KIND[stage] || "";
-      const actifs = state ? state.templates.filter(t => t.active && t.kind === kind && tplCampaignOf(t) === (m.campaign || "btp")) : [];
+      const tousActifs = state ? state.templates.filter(t => t.active && t.kind === kind && tplCampaignOf(t) === (m.campaign || "btp")) : [];
+      // Séquence ouvreurs : les petites entreprises ont leurs modèles (compte gratuit), les autres la version Business.
+      const petits = kind.startsWith("ouvreurs") ? tousActifs.filter(t => /\{lien_compte_gratuit\}/.test(t.body || "")) : [];
+      const actifs = !petits.length ? tousActifs : petiteEntreprise(d.effectif) ? petits : tousActifs.filter(t => !petits.includes(t));
       const tpl = actifs[0];
       const premier = m.body ? '<details style="margin-top:14px"><summary class="note" style="cursor:pointer">Voir le premier mail' + (m.sent_at ? " (envoyé le " + esc(dateTimeFr(m.sent_at)) + ")" : "") + '</summary><div style="margin-top:10px">' + mail(m.subject, m.body) + "</div></details>" : "";
       body = tpl
