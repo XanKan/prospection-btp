@@ -666,10 +666,13 @@
   html[data-ui="v2"] .nav-b.on{background:#272344;color:#b3aaff;font-weight:600}
   html[data-ui="v2"] .nav-b .pill{margin-left:auto;background:#272344;color:#b3aaff;font-size:.8rem;padding:1px 9px}
   html[data-ui="v2"] .nav-b .pill.hot{background:#6d5ef8;color:#fff}
+  html[data-ui="v2"] .nav-b .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html[data-ui="v2"] .nav-b .pill{flex:none}
+  html[data-ui="v2"] .nav-b .pill.tot{font-size:.68rem;padding:0;min-width:0;font-weight:600;background:transparent;border:0;color:#8f86e0}
   html[data-ui="v2"] .nav-g{flex:none;font-size:.8rem;color:#a3a3b2;padding:14px 12px 4px;white-space:nowrap}
   @media(min-width:861px){
     html[data-ui="v2"] #app{display:flex;align-items:flex-start}
-    html[data-ui="v2"] .side{position:sticky;top:0;height:100vh;width:248px;flex:none;flex-direction:column;align-items:stretch;gap:0;padding:14px 12px 12px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
+    html[data-ui="v2"] .side{position:sticky;top:0;height:100vh;width:272px;flex:none;flex-direction:column;align-items:stretch;gap:0;padding:14px 12px 12px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
     html[data-ui="v2"] .side-top{padding:4px 8px 12px}
     html[data-ui="v2"] nav.side-nav{flex-direction:column;flex:1 0 auto;gap:3px;overflow:visible}
     html[data-ui="v2"] .nav-b{width:100%}
@@ -684,6 +687,49 @@
     html[data-ui="v2"] .nav-b{min-height:40px;margin:6px 0}
     html[data-ui="v2"] nav.side-nav{gap:4px}
   }
+
+  /* Nouvelle interface, étape 2 : onglets, suivi des campagnes, suivi des leads, rapports. */
+  html:not([data-ui="v2"]) .v2-only{display:none!important}
+  html[data-ui="v2"] .v2-cache{display:none!important}
+  .v2-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .v2-tab{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:600;font-size:.88rem}
+  .v2-tab:hover{color:var(--ink)}
+  .v2-tab.on{background:var(--violet-soft);border-color:#6d5ef8;color:var(--violet-dark)}
+  .v2-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .v2-per{display:flex;gap:6px;flex-wrap:wrap}
+  .v2-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .v2-carte{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+  .v2-carte:hover{border-color:#6d5ef8}
+  .v2-carte span{font-size:.84rem;color:var(--muted)}
+  .cp-nom{font-weight:700}
+  .kb{display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px}
+  .kb-col{flex:1 1 0;min-width:156px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px}
+  .kb-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
+  .kb-n{border-radius:99px;padding:1px 9px;font-size:.8rem;font-weight:800}
+  .kb-s{font-size:.78rem;color:var(--muted);margin-top:-5px}
+  .kb-c{display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 11px;color:var(--ink);font-size:.86rem}
+  .kb-c:hover,.kb-c.on{border-color:#6d5ef8}
+  .kb-c b{font-weight:700;overflow-wrap:anywhere}
+  .kb-c .m{font-size:.78rem;color:var(--muted)}
+  .kb-vide{font-size:.8rem;color:var(--muted);text-align:center;padding:14px 0}
+  .kb-violet{background:var(--violet-soft);color:var(--violet-dark)}
+  .kb-warn{background:var(--warn-soft);color:var(--warn)}
+  .kb-blue{background:var(--blue-soft);color:var(--blue)}
+  .kb-ok{background:var(--ok-soft);color:var(--ok)}
+  .kb-danger{background:var(--danger-soft);color:var(--danger)}
+  .rp-bars{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line)}
+  .rp-bar{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .rp-bar i{display:block;width:60%;max-width:26px;min-height:2px;background:#6d5ef8;border-radius:4px 4px 0 0}
+  .rp-bar:hover i,.rp-bar.on i{background:#b3aaff}
+  .rp-lab{display:flex;gap:2px;margin-top:6px}
+  .rp-lab span{flex:1;min-width:0;text-align:center;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden}
+  .rp-f{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+  .rp-f>b{flex:0 0 200px}
+  .rp-f>.n{flex:0 0 70px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  .rp-f>.tr{flex:1 1 140px;height:12px;background:var(--paper);border-radius:0 4px 4px 0}
+  .rp-f>.tr i{display:block;height:100%;min-width:4px;background:#6d5ef8;border-radius:0 4px 4px 0}
+  .rp-f>.p{flex:0 0 190px;font-size:.82rem;color:var(--muted)}
+  .rp-txt p{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -770,6 +816,11 @@
       <button class="nav-b" data-view="target"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="t">Ciblage</span></button>
       <button class="nav-b" data-view="boites"><span class="t">Boîtes d'envoi</span><span class="pill num" id="pillBoites" hidden>0</span></button>
       <button class="nav-b" data-view="settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="t">Réglages</span></button>
+      <button class="nav-b v2-only" data-view="assistant"><span class="t">Assistant</span><span class="pill tot">Bientôt</span></button>
+      <button class="nav-b v2-only" data-view="nouvelle"><span class="t">Nouvelle campagne</span><span class="pill tot">Bientôt</span></button>
+      <button class="nav-b v2-only" data-view="camp"><span class="t">Suivi des campagnes</span></button>
+      <button class="nav-b v2-only" data-view="leads"><span class="t">Suivi des leads</span></button>
+      <button class="nav-b v2-only" data-view="rapports"><span class="t">Rapports</span></button>
       <details class="nav-more" id="navMore">
         <summary>Plus</summary>
         <div class="menu">
@@ -803,6 +854,7 @@
     </div>
 
     <div class="content">
+      <div class="v2-tabs v2-only" id="v2Tabs" hidden></div>
 
       <!-- ==================== AUTOMATE ==================== -->
       <section class="view on" id="v-auto">
@@ -1685,6 +1737,80 @@
             <div class="card-h"><h2>En dehors de cette file</h2></div>
             <div class="card-b" id="seqOther"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== NOUVELLE INTERFACE : SUIVI DES CAMPAGNES ==================== -->
+      <section class="view" id="v-camp">
+        <div class="v2-bar"><div class="v2-per" id="cpPer"></div><span class="note" id="cpMaj"></span></div>
+        <div class="kpis" id="cpKpis" style="margin-top:0"></div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>Toutes les campagnes</h2><span class="sub">chaque famille de mails automatiques, avec son état et ses résultats</span><div class="right"><button type="button" class="b b-out b-xs" data-go="settings">Rythme et pause</button><button type="button" class="b b-out b-xs" data-go="seq">Qui reçoit quoi</button></div></div>
+          <div class="tscroll"><table><thead><tr><th style="min-width:250px">Campagne</th><th style="width:150px">État</th><th class="num" style="width:90px">Envoyés</th><th class="num" style="width:84px">Ouverts</th><th class="num" style="width:70px">Clics</th><th class="num" style="width:90px">Réponses</th><th class="num" style="width:90px">Comptes</th><th style="width:170px"></th></tr></thead><tbody id="cpBody"><tr><td colspan="8" class="empty">Chargement…</td></tr></tbody></table></div>
+          <div class="card-b" style="padding-top:10px"><p class="note" id="cpNote"></p></div>
+        </div>
+      </section>
+
+      <!-- ==================== NOUVELLE INTERFACE : SUIVI DES LEADS ==================== -->
+      <section class="view" id="v-leads">
+        <div class="card">
+          <div class="card-h"><h2>Du premier signe au client</h2><span class="sub">les colonnes se remplissent toutes seules</span><div class="right"><button type="button" class="b b-out b-xs" id="bLdMaj">Actualiser</button></div></div>
+          <div class="card-b"><div class="kb" id="ldCols"><p class="note">Chargement…</p></div><p class="note" id="ldNote" style="margin-top:10px"></p></div>
+        </div>
+        <div class="card" id="ldFiche" hidden style="margin-top:16px"></div>
+      </section>
+
+      <!-- ==================== NOUVELLE INTERFACE : RAPPORTS ==================== -->
+      <section class="view" id="v-rapports">
+        <div class="v2-bar"><div class="v2-per" id="rpPer"></div><span class="note">période du parcours ; les envois par jour couvrent les 14 derniers jours</span></div>
+        <div class="kpis" id="rpKpis" style="margin-top:0"></div>
+        <div class="grid2 dash">
+          <div class="card">
+            <div class="card-h"><h2>Mails envoyés par jour</h2><span class="sub" id="rpJour"></span></div>
+            <div class="card-b"><div class="rp-bars" id="rpBars"></div><div class="rp-lab" id="rpLab"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Ce qu'il faut retenir</h2></div>
+            <div class="card-b rp-txt" id="rpRetenir"><p class="note">Chargement…</p></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>Où l'on perd les gens</h2><span class="sub">la barre montre la part de l'étape d'avant qui passe à la suivante</span></div>
+          <div class="card-b"><div class="funnel" id="rpFunnel"></div><p class="note" id="rpNote" style="margin-top:12px"></p></div>
+        </div>
+      </section>
+
+      <!-- ==================== NOUVELLE INTERFACE : NOUVELLE CAMPAGNE (orientation) ==================== -->
+      <section class="view" id="v-nouvelle">
+        <div class="card">
+          <div class="card-h"><h2>Ce que vous pouvez déjà faire</h2><span class="sub">les campagnes actuelles se règlent ici</span></div>
+          <div class="card-b v2-choix">
+            <button type="button" class="v2-carte" data-go="tpl"><b>Changer les mails d'une campagne</b><span>Écrire, tester et activer les modèles.</span></button>
+            <button type="button" class="v2-carte" data-go="target"><b>Changer la cible</b><span>Métiers, tailles et zones que l'automate va chercher.</span></button>
+            <button type="button" class="v2-carte" data-go="settings"><b>Changer le rythme</b><span>Mails par jour, créneaux, pause.</span></button>
+            <button type="button" class="v2-carte" data-go="seq"><b>Voir qui reçoit quoi</b><span>L'ordre des envois et les limites en service.</span></button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>À venir</h2><span class="badge queued">Bientôt</span></div>
+          <div class="card-b"><p class="note">Créer une campagne sur mesure : choisir une liste, enchaîner des mails et des délais, poser des conditions (a ouvert, a cliqué). Cette partie demande un travail côté serveur et arrive dans une prochaine étape.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== NOUVELLE INTERFACE : ASSISTANT (orientation) ==================== -->
+      <section class="view" id="v-assistant">
+        <div class="card">
+          <div class="card-h"><h2>Ce qui tourne déjà tout seul</h2></div>
+          <div class="card-b v2-choix">
+            <button type="button" class="v2-carte" data-go="rep"><b>Tri des réponses</b><span>Lues toutes les 10 minutes et classées : intéressé, question, absence, désinscription.</span></button>
+            <button type="button" class="v2-carte" data-go="target"><b>Recherche d'entreprises</b><span>La réserve se remplit selon le ciblage, quand la recherche est allumée.</span></button>
+            <button type="button" class="v2-carte" data-go="tests"><b>Tests sur les mails</b><span>Objets, mail court, heure d'envoi : ce qui est testé et ce qui gagne.</span></button>
+            <button type="button" class="v2-carte" data-go="boites"><b>Santé des expéditeurs</b><span>Quotas, montée progressive et tests de placement.</span></button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>À venir</h2><span class="badge queued">Bientôt</span></div>
+          <div class="card-b"><p class="note">Poser une demande en une phrase (une liste, une analyse, un mail), régler chaque agent ici, et brancher Claude sur l'outil. Cette partie demande un travail côté serveur et arrive dans une prochaine étape.</p></div>
         </div>
       </section>
 
@@ -3135,6 +3261,11 @@ const RESEAUX_PILOZ = [
   { nom: "LinkedIn", url: "https://www.linkedin.com/company/piloz/", icone: "https://piloz.fr/assets/images/email/piloz-sig-2.png" },
 ].filter((r) => r.url);
 const VIEWS = {
+  camp:     { t:"Suivi des campagnes", s:"Toutes vos campagnes automatiques, leur état et leurs résultats." },
+  leads:    { t:"Suivi des leads", s:"Chaque contact avance tout seul, du premier signe d'intérêt au client." },
+  rapports: { t:"Rapports", s:"Du premier mail au compte créé : ce qui part, ce qui marche, où l'on perd les gens." },
+  nouvelle: { t:"Nouvelle campagne", s:"Modifier une campagne en service, et bientôt en créer une sur mesure." },
+  assistant: { t:"Assistant", s:"Ce que l'outil fait tout seul, et bientôt ce que vous pourrez lui demander." },
   auto:     { t:"Tableau de bord", s:"Recherche d'entreprises et envoi des e-mails de prospection, en continu et sans intervention." },
   negoces:  { t:"Négoces", s:"Les négoces partenaires de l'offre comptoir : mail de proposition, flyers au comptoir et classement du petit-déjeuner." },
   boites:   { t:"Boîtes d'envoi", s:"Chaque boîte et chaque domaine : quotas, montée progressive, résultats et santé." },
@@ -3182,6 +3313,10 @@ function showView(v){
   if (v === "revendeurs"){ mountTplEditor("revendeur"); renderRevendeurs(); RV.page = 1; loadRvQueue(); }
   if (v === "settings") fillSettings();
   if (v === "seq") renderSeq();
+  if (v === "camp") CAMP.charger();
+  if (v === "leads") LEADS.charger();
+  if (v === "rapports") RAPPORTS.charger();
+  if (window.V2) window.V2.apres(v);
   if (v === "auto"){ loadState().catch(() => {}); loadDashExtra(true); loadDashRvRecent(true); }
 }
 document.querySelectorAll(".nav-b").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
@@ -3191,35 +3326,320 @@ if (navMore){
   navMore.querySelectorAll(".nav-b").forEach(b => b.addEventListener("click", () => { navMore.open = false; }));
   document.addEventListener("click", ev => { if (navMore.open && !navMore.contains(ev.target)) navMore.open = false; });
 }
-// Nouvelle interface (21/12/2026) : menu à gauche par groupes. Les boutons existants sont déplacés tels quels,
-// donc leurs clics et leurs compteurs continuent de marcher. Un écran oublié dans le plan reste affiché à la fin.
+/* ============================================================
+   NOUVELLE INTERFACE, étape 2 (21/12/2026) : Suivi des campagnes, Suivi des leads, Rapports.
+   Trois écrans en lecture, bâtis sur ce que le serveur renvoie déjà (state, boxes.stats, queue.list,
+   replies.list, clients.list, parcours.stats, dashboard.extra) : rien de nouveau côté base.
+   ============================================================ */
+const V2_PERIODES = [[7, "7 jours"], [30, "30 jours"], [0, "Depuis le début"]];
+const v2Periodes = (attr, cur) => V2_PERIODES.map(([j, l]) => '<button type="button" class="b b-sm ' + (j === cur ? "b-main" : "b-out") + '" data-' + attr + '="' + j + '">' + l + "</button>").join("");
+const v2Part = (a, b) => b ? (a / b * 100 < 10 ? (Math.round(a / b * 1000) / 10).toString().replace(".", ",") : String(Math.round(a / b * 100))) + " %" : "—";
+const v2Kpi = (lab, val, petit) => '<div class="kpi"><div class="lab">' + esc(lab) + '</div><div class="val">' + val + (petit ? " <small>" + esc(petit) + "</small>" : "") + "</div></div>";
+
+/* ---------- Suivi des campagnes ---------- */
+const CAMP = (() => {
+  let jours = 7;
+  const garde = {};
+  // Une campagne = une famille de mails automatiques : [clé, nom, à qui, écran des modèles].
+  const DEF = [
+    ["petites", "Petites entreprises, compte gratuit", "Ouvreurs de 5 salariés et moins : 3 mails, 10 jours d'écart", "tpl"],
+    ["business", "6 salariés et plus, essai Business", "Ouvreurs de 6 salariés et plus : 3 mails, 10 jours d'écart", "tpl"],
+    ["prospecteurs", "Prospecteurs", "Commerciaux indépendants : premier mail et 2 relances", "revendeurs"],
+    ["negoces", "Négoces", "Négoces partenaires de l'offre comptoir", "negoces"],
+    ["premier", "Premier mail", "Nouveaux prospects BTP du ciblage", "tpl"],
+    ["relances", "Relances 1 et 2", "Prospects qui ont ouvert ou cliqué, sans réponse", "tpl"],
+    ["chaude", "Relance chaude", "3 ouvertures ou un clic, puis plus rien", "tpl"],
+    ["tous", "Relance pour tous", "Ni ouvert ni cliqué le premier mail", "tpl"],
+    ["inscription", "Rappel d'inscription et hésitation", "Ont vu la page d'inscription sans aller au bout", "tpl"],
+    ["recontact", "Recontact à 3 mois", "Ont cliqué « Pas le bon moment »", "tpl"],
+    ["espace", "Espace prêt et son rappel", "Prospects pour qui un espace Piloz a été préparé", "tpl"],
+    ["demo", "Après la démo", "Visiteurs qui ont demandé la démo", "tpl"],
+    ["personne", "Bonne personne et contact d'absence", "Adresse indiquée par l'entreprise ou par un message d'absence", "tpl"]
+  ];
+  const petite = t => t.secteur === "petite" || /\{lien_compte_gratuit\}/.test(String(t.body || "")) || /petites? entreprises?/i.test(String(t.name || ""));
+  function famille(t){
+    const k = t.kind || "initial";
+    if (tplCampaignOf(t) === "revendeur") return "prospecteurs";
+    if (/^ouvreurs/.test(k)) return petite(t) ? "petites" : "business";
+    if (k === "initial") return "premier";
+    if (k === "relance1" || k === "relance2") return "relances";
+    if (k === "chaude") return "chaude";
+    if (k === "relance_tous") return "tous";
+    if (k === "rappel_inscription" || k === "hesitation") return "inscription";
+    if (k === "recontact") return "recontact";
+    if (k === "espace" || k === "espace_rappel") return "espace";
+    if (k === "demo" || k === "relance_demo") return "demo";
+    if (k === "transmis" || k === "absence") return "personne";
+    return "";   // « client » : mails aux clients, hors prospection
+  }
+  // État d'une campagne : les réglages d'abord, puis ce qui est vraiment parti sur 7 jours.
+  function etat(cle, st, actifs, partis7){
+    if (st.paused) return ["failed", "Automate en pause", 2];
+    if ((cle === "petites" || cle === "business") && !Number(st.ouvreurs_max || 0)) return ["off", "À l'arrêt", 2];
+    if (cle === "tous" && !Number(st.relance_tous_max || 0)) return ["off", "À l'arrêt", 2];
+    if (cle === "prospecteurs" && st.reseller_paused) return ["off", "En pause", 2];
+    if (cle === "negoces") return st.negoces_auto_actif ? ["sent", "En marche", 0] : ["off", "À l'arrêt", 2];
+    if (!actifs) return ["off", "Aucun modèle actif", 2];
+    return partis7 > 0 ? ["sent", "En marche", 0] : ["queued", "En veille", 1];
+  }
+  function rythme(cle, st){
+    if (cle === "petites" || cle === "business") return Number(st.ouvreurs_max || 0) ? "au plus " + fmt(st.ouvreurs_max) + " par jour pour les deux tailles" : "";
+    if (cle === "prospecteurs") return st.reseller_daily_max ? "au plus " + fmt(st.reseller_daily_max) + " par jour" : "";
+    if (cle === "negoces") return st.negoces_auto_actif && st.negoces_auto_par_jour ? "au plus " + fmt(st.negoces_auto_par_jour) + " par jour" : "";
+    if (cle === "tous") return Number(st.relance_tous_max || 0) ? "au plus " + fmt(st.relance_tous_max) + " par jour" : "";
+    return "";
+  }
+  const somme = list => {
+    const z = { envoyes: 0, om: 0, em: 0, clics: 0, reponses: 0, comptes: 0 };
+    for (const t of list || []){
+      z.envoyes += Number(t.envoyes || 0); z.om += Number(t.ouverts_mesures ?? t.ouverts ?? 0); z.em += Number(t.envoyes_mesures ?? t.envoyes ?? 0);
+      z.clics += Number(t.clics || 0); z.reponses += Number(t.reponses || 0); z.comptes += Number(t.comptes || 0);
+    }
+    return z;
+  };
+  async function stats(j, force){
+    if (!force && garde[j] && Date.now() - garde[j].t < 5 * 60000) return garde[j].d;
+    const d = (await api("boxes.stats", { days: j })).templates || [];
+    garde[j] = { t: Date.now(), d };
+    return d;
+  }
+  async function charger(force){
+    $("cpPer").innerHTML = v2Periodes("cp", jours);
+    if (!state){ try { await loadState(); } catch(e){ return; } }
+    if (!garde[jours]) $("cpBody").innerHTML = '<tr><td colspan="8" class="empty">Chargement…</td></tr>';
+    let per, sem;
+    try { per = await stats(jours, force); sem = jours === 7 ? per : await stats(7, force); }
+    catch(e){ if (e.code === "session") return; $("cpBody").innerHTML = '<tr><td colspan="8" class="empty">' + esc(e.message || "Chiffres indisponibles pour l'instant.") + "</td></tr>"; return; }
+    rendre(per, sem);
+  }
+  function rendre(per, sem){
+    const st = state.settings || {}, tous = state.templates || [];
+    const parId = {}, parNom = {};
+    tous.forEach(t => { parId[t.id] = t; parNom[t.name] = t; });
+    const ranger = rows => { const m = {}; rows.forEach(r => { const ref = parId[r.id] || parNom[r.name] || {}; const fam = famille({ ...ref, ...r, body: ref.body, secteur: ref.secteur ?? r.secteur, campaign: ref.campaign ?? r.campaign }); if (fam) (m[fam] = m[fam] || []).push(r); }); return m; };
+    const P = ranger(per), S = ranger(sem);
+    const total = { envoyes: 0, clics: 0, reponses: 0, comptes: 0 };
+    const lignes = DEF.map(([cle, nom, qui, ecran]) => {
+      const z = somme(P[cle]), z7 = somme(S[cle]);
+      const actifs = tous.filter(t => t.active && !t.archived_at && famille(t) === cle).map(t => t.name);
+      const [badge, lib, rang] = etat(cle, st, actifs.length, z7.envoyes);
+      total.envoyes += z.envoyes; total.clics += z.clics; total.reponses += z.reponses; total.comptes += z.comptes;
+      const sans = cle === "negoces";   // les négoces ont leur propre écran et leurs propres chiffres
+      const r = rythme(cle, st);
+      const html = '<tr><td><div class="cp-nom">' + esc(nom) + '</div><div class="meta">' + esc(qui) + (r ? " · " + esc(r) : "") + "</div>" +
+        (sans ? "" : '<div class="meta">' + (actifs.length ? "Modèles actifs : " + actifs.map(esc).join(" · ") : "Aucun modèle actif") + "</div>") + "</td>" +
+        '<td><span class="badge ' + badge + '">' + esc(lib) + "</span></td>" +
+        (sans ? '<td class="num" colspan="5"><span class="meta">chiffres dans l\'écran Négoces</span></td>'
+          : '<td class="num">' + fmt(z.envoyes) + '</td><td class="num">' + v2Part(z.om, z.em) + '</td><td class="num">' + fmt(z.clics) + '</td><td class="num">' + fmt(z.reponses) + '</td><td class="num">' + fmt(z.comptes) + "</td>") +
+        '<td><button type="button" class="b b-out b-xs" data-go="' + ecran + '">' + (ecran === "tpl" ? "Modèles" : "Ouvrir") + '</button> <button type="button" class="b b-out b-xs" data-go="log">Envois</button></td></tr>';
+      return { rang, html };
+    });
+    const marche = lignes.filter(l => l.rang === 0).length;
+    $("cpBody").innerHTML = lignes.slice().sort((a, b) => a.rang - b.rang).map(l => l.html).join("");
+    $("cpKpis").innerHTML = v2Kpi("Campagnes en marche", fmt(marche), "sur " + lignes.length) + v2Kpi("Mails envoyés", fmt(total.envoyes)) + v2Kpi("Clics", fmt(total.clics)) + v2Kpi("Réponses", fmt(total.reponses)) + v2Kpi("Comptes créés", fmt(total.comptes));
+    $("cpNote").innerHTML = "<b>En marche :</b> au moins un mail parti sur les 7 derniers jours. <b>En veille :</b> réglée pour partir, rien parti depuis 7 jours. <b>À l'arrêt :</b> plafond à zéro, pause ou aucun modèle actif. Pour mettre une campagne en pause ou changer son rythme : <a href=\"#\" data-go=\"settings\">Réglages</a>.";
+    $("cpMaj").textContent = garde[jours] ? "chiffres de " + new Date(garde[jours].t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+  }
+  return { charger, periode(j){ jours = j; charger(); } };
+})();
+
+/* ---------- Suivi des leads ---------- */
+const LEADS = (() => {
+  const COLS = [
+    ["ouv", "Ouvrent souvent", "violet", "3 ouvertures ou plus, sans clic"],
+    ["clic", "Ont cliqué", "warn", "Sans compte pour l'instant"],
+    ["rep", "Ont répondu", "blue", "Intéressés et questions"],
+    ["cpt", "Compte créé", "ok", "Gratuit ou en essai"],
+    ["pay", "Client payant", "ok", "Abonnement en cours"],
+    ["non", "Pas intéressés", "danger", "Désinscrits par réponse"]
+  ];
+  const MOI = /solune|demo jernot/i;   // comptes de Quentin : jamais comptés comme des leads
+  let L = null, quand = 0, sel = -1, occupe = false, pannes = [], totaux = {};
+  const cle = x => String(x || "").trim().toLowerCase();
+  const quoi = d => d ? [d.metier, d.ville, d.effectif].filter(Boolean).join(", ") : "";
+  const court = (x, n) => { x = String(x || "").replace(/\s+/g, " ").trim(); return x.length > n ? x.slice(0, n - 1) + "…" : x; };
+  async function essai(nom, f){ try { return await f(); } catch(e){ if (e.code === "session") throw e; pannes.push(nom); return null; } }
+  const dEnvoi = (m, clic) => ({ nom: m.company || m.email, info: quoi(m.data), sujet: m.subject || "",
+    signe: clic ? "A cliqué le " + dateFr(m.site_clicked_at || m.video_clicked_at) + (m.open_count ? " · " + fmt(m.open_count) + (m.open_count > 1 ? " ouvertures" : " ouverture") : "") : fmt(m.open_count) + " ouvertures · mail du " + dateFr(m.sent_at) });
+  const dReponse = r => { const pm = Array.isArray(r.prospection_messages) ? r.prospection_messages[0] || {} : r.prospection_messages || {};
+    return { nom: pm.company || r.from_name || r.from_email, info: quoi(pm.data), signe: court(r.snippet || r.subject, 160), etiq: r.kind === "question" ? "Question" : r.kind === "interesse" ? "Intéressé" : "", traite: Boolean(r.handled), recu: r.received_at }; };
+  async function charger(force){
+    if (occupe) return;
+    if (L && !force && Date.now() - quand < 5 * 60000) return rendre();
+    occupe = true; pannes = []; sel = -1;
+    $("ldCols").innerHTML = '<p class="note">Chargement…</p>'; $("ldFiche").hidden = true;
+    try {
+      // L'un après l'autre : ce sont les requêtes des écrans Clients, Réponses et Envois, sans en lancer six à la fois.
+      const cli = await essai("comptes", () => api("clients.list"));
+      const non = await essai("désinscriptions", () => api("replies.list", { kind: "desinscription" }));
+      const ri = await essai("réponses intéressées", () => api("replies.list", { kind: "interesse" }));
+      const rq = await essai("questions", () => api("replies.list", { kind: "question" }));
+      const cl = await essai("clics", () => api("queue.list", { status: "sent", suivis: ["clicked"], page: 1 }));
+      const ov = await essai("ouvertures", () => api("queue.list", { status: "sent", suivis: ["opened"], page: 1 }));
+      const vus = new Set(), out = [];
+      const poser = (k, email, o) => { const c = cle(email); if (!c || vus.has(c)) return; vus.add(c); out.push({ k, email: c, ...o }); };
+      // Du plus avancé au moins avancé : un contact n'apparaît qu'une fois, dans sa colonne la plus haute.
+      for (const c of (cli && cli.clients) || []){
+        if (MOI.test(String(c.entreprise || "")) || !cliProspecte(c)) continue;
+        const paye = c.statut === "active" && c.plan_key && c.plan_key !== "basic";
+        poser(paye ? "pay" : "cpt", c.email, { compte: true, nom: c.entreprise || c.email, info: (PLAN[c.plan_key] || c.plan_key || "") + (c.statut === "trialing" ? ", en essai" : ""),
+          signe: "Compte créé le " + dateFr(c.created_at) + (c.derniere_connexion ? " · dernière connexion le " + dateFr(c.derniere_connexion) : " · jamais connecté") });
+      }
+      for (const r of (non && non.items) || []) poser("non", r.from_email, dReponse(r));
+      const reps = [...((ri && ri.items) || []), ...((rq && rq.items) || [])].sort((a, b) => new Date(b.received_at) - new Date(a.received_at));
+      for (const r of reps) poser("rep", r.from_email, dReponse(r));
+      for (const m of (cl && cl.items) || []) poser("clic", m.email, dEnvoi(m, true));
+      for (const m of (ov && ov.items) || []) if (Number(m.open_count || 0) >= 3 && !m.scanner_at) poser("ouv", m.email, dEnvoi(m, false));
+      totaux = { clic: cl ? cl.total : null, ouv: ov ? ov.total : null };
+      L = out; quand = Date.now();
+    } catch(e){ occupe = false; return; }
+    occupe = false;
+    rendre();
+  }
+  function rendre(){
+    if (!L) return;
+    $("ldCols").innerHTML = COLS.map(([k, nom, ton, sous]) => {
+      const xs = L.map((x, i) => ({ x, i })).filter(o => o.x.k === k);
+      return '<div class="kb-col"><div class="kb-h"><span class="kb-n kb-' + ton + '">' + xs.length + "</span>" + esc(nom) + '</div><div class="kb-s">' + esc(sous) + "</div>" +
+        (xs.length ? xs.map(({ x, i }) => '<button type="button" class="kb-c' + (i === sel ? " on" : "") + '" data-ld="' + i + '"><b>' + esc(x.nom) + "</b>" + (x.info ? '<span class="m">' + esc(x.info) + "</span>" : "") +
+          "<span>" + (x.etiq ? "<b>" + esc(x.etiq) + (x.traite ? ", traité" : "") + " :</b> " : "") + esc(x.signe) + "</span></button>").join("") : '<p class="kb-vide">Personne pour l\'instant</p>') + "</div>";
+    }).join("");
+    $("ldNote").innerHTML = "Colonnes « Ouvrent souvent » et « Ont cliqué » : d'après les 50 derniers mails ouverts et les 50 derniers mails cliqués" +
+      (totaux.clic != null ? " (" + fmt(totaux.clic) + " mails cliqués en tout)" : "") + ". Comptes : ceux qui viennent de la prospection. Un contact n'apparaît qu'une fois, dans sa colonne la plus avancée." +
+      (pannes.length ? " <b>Indisponible pour l'instant :</b> " + esc(pannes.join(", ")) + "." : "") + " Mis à jour à " + new Date(quand).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ".";
+    fiche();
+  }
+  function fiche(){
+    const box = $("ldFiche"), x = L && L[sel];
+    if (!x){ box.hidden = true; return; }
+    const col = COLS.find(c => c[0] === x.k);
+    box.hidden = false;
+    box.innerHTML = '<div class="card-h"><h2>' + esc(x.nom) + '</h2><span class="kb-n kb-' + col[2] + '">' + esc(col[1]) + '</span><div class="right"><button type="button" class="b b-out b-xs" data-ld-act="fermer">Fermer</button></div></div>' +
+      '<div class="card-b"><p class="note">' + esc([x.info, x.email].filter(Boolean).join(" · ")) + "</p><p style=\"margin:8px 0 12px\">" + (x.etiq ? "<b>" + esc(x.etiq) + " :</b> " : "") + esc(x.signe) + "</p>" +
+      (x.sujet ? '<p class="note" style="margin-bottom:12px">Dernier mail : ' + esc(x.sujet) + "</p>" : "") +
+      '<div class="li-row" style="flex-wrap:wrap;gap:8px">' +
+      (x.compte ? '<button type="button" class="b b-out b-sm" data-go="clients">Voir dans Contacts</button><span class="note">Compte Piloz : la prospection ne lui écrit plus.</span>'
+        : (x.k === "rep" ? '<button type="button" class="b b-main b-sm" data-go="rep">Ouvrir les réponses</button>' : "") +
+          '<button type="button" class="b b-out b-sm" data-ld-act="envois">Voir ses envois</button>' +
+          (x.k === "non" ? "" : '<button type="button" class="b b-danger b-sm" data-ld-act="stop">Ne plus contacter</button>')) +
+      "</div></div>";
+  }
+  async function agir(act){
+    const x = L && L[sel];
+    if (act === "fermer"){ sel = -1; return rendre(); }
+    if (!x) return;
+    if (act === "envois"){ $("lq").value = x.email; LOG.status = "all"; LOG.page = 1; showView("log"); return; }
+    if (act === "stop"){
+      if (!confirm("Ne plus jamais écrire à " + x.nom + " (" + x.email + ") ?")) return;
+      try { await api("suppressions.add", { emails: x.email }); x.k = "non"; x.etiq = ""; x.signe = "Exclu à la main aujourd'hui"; toast("Adresse exclue : plus aucun mail ne lui sera envoyé."); rendre(); }
+      catch(e){ if (e.code !== "session") toast(e.message || "L'exclusion n'a pas pu être enregistrée."); }
+    }
+  }
+  return { charger, agir, choisir(i){ sel = sel === i ? -1 : i; rendre(); } };
+})();
+
+/* ---------- Rapports ---------- */
+const RAPPORTS = (() => {
+  let jours = 30, X = null, quandX = 0, jSel = -1;
+  const P = {};
+  async function charger(force){
+    $("rpPer").innerHTML = v2Periodes("rp", jours);
+    try { if (force || !P[jours] || Date.now() - P[jours].t > 5 * 60000) P[jours] = { t: Date.now(), d: (await api("parcours.stats", { days: jours })).parcours || {} }; }
+    catch(e){ if (e.code === "session") return; }
+    try { if (force || !X || Date.now() - quandX > 5 * 60000){ X = await api("dashboard.extra"); quandX = Date.now(); } }
+    catch(e){ if (e.code === "session") return; }
+    rendre();
+  }
+  function rendre(){
+    const p = P[jours] ? P[jours].d : null;
+    // Envois par jour : toutes les boîtes additionnées, sur les 14 derniers jours.
+    const parJour = {};
+    ((X && X.boxes) || []).forEach(b => (b.jours || []).forEach(j => { const z = parJour[j.d] = parJour[j.d] || { d: j.d, n: 0, o: 0, c: 0 }; z.n += Number(j.envoyes || 0) + Number(j.relances || 0); z.o += Number(j.ouverts || 0); z.c += Number(j.clics || 0); }));
+    const js = Object.values(parJour).sort((a, b) => (a.d < b.d ? -1 : 1));
+    if (jSel < 0 || jSel >= js.length) jSel = js.length - 1;
+    const mx = Math.max(1, ...js.map(z => z.n));
+    const jour = d => new Date(d).toLocaleDateString("fr-FR", { weekday: "short", day: "2-digit", month: "2-digit" });
+    $("rpBars").innerHTML = js.length ? js.map((z, i) => '<button type="button" class="rp-bar' + (i === jSel ? " on" : "") + '" data-rp-j="' + i + '" aria-label="' + esc(jour(z.d) + " : " + fmt(z.n) + " mails") + '"><i style="height:' + (z.n ? Math.max(2, Math.round(z.n / mx * 100)) : 0) + '%"></i></button>').join("") : '<p class="note" style="align-self:center;margin:0 auto">Envois par jour indisponibles pour l\'instant.</p>';
+    $("rpLab").innerHTML = js.map(z => "<span>" + esc(new Date(z.d).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })) + "</span>").join("");
+    const zs = js[jSel];
+    $("rpJour").textContent = zs ? jour(zs.d) + " : " + fmt(zs.n) + " mails, " + fmt(zs.o) + " ouverts, " + fmt(zs.c) + " clics" : "";
+    if (!p){
+      $("rpKpis").innerHTML = ""; $("rpFunnel").innerHTML = '<p class="note">Parcours indisponible pour l\'instant.</p>'; $("rpNote").textContent = "";
+      $("rpRetenir").innerHTML = '<p class="note">Chiffres indisponibles pour l\'instant. Réessayez dans quelques minutes.</p>';
+      return;
+    }
+    const n = k => Number(p[k] || 0);
+    $("rpKpis").innerHTML = v2Kpi("Prospects contactés", fmt(n("contactes"))) + v2Kpi("Ont cliqué", fmt(n("clics")), v2Part(n("clics"), n("contactes"))) +
+      v2Kpi("Comptes créés", fmt(n("comptes")), n("clics") ? v2Part(n("comptes"), n("clics")) + " des cliqueurs" : "") + v2Kpi("Réponses à lire", fmt(X ? X.repliesToRead || 0 : 0));
+    const etapes = [["Contactés", n("contactes")], ["Ont cliqué", n("clics")], ["Page d'inscription vue", n("inscriptions")], ["Lien de création demandé", n("demandes")], ["Compte créé", n("comptes")], ["Accueil terminé", n("accueil")]];
+    let pire = -1, pirePart = 2;
+    etapes.forEach(([, v], i) => { if (!i) return; const av = etapes[i - 1][1]; if (av > 0 && v <= av && v / av < pirePart){ pirePart = v / av; pire = i; } });
+    $("rpFunnel").innerHTML = etapes.map(([lab, v], i) => {
+      const av = i ? etapes[i - 1][1] : 0, ok = i && av > 0 && v <= av;
+      const larg = !i ? 100 : ok ? Math.max(1, Math.round(v / av * 100)) : (v ? 100 : 1);
+      return '<div class="rp-f"><b>' + esc(lab) + (i === pire ? ' <span class="badge" style="background:var(--warn-soft);color:var(--warn)">Le plus gros trou</span>' : "") + '</b><span class="n">' + fmt(v) + '</span><div class="tr"><i style="width:' + larg + '%"></i></div><span class="p">' +
+        (!i ? "point de départ" : ok ? v2Part(v, av) + " de l'étape d'avant" : "—") + "</span></div>";
+    }).join("");
+    $("rpNote").innerHTML = "Pages vues : signalées par la page de piloz.fr ouverte depuis un mail" + (p.mesure_depuis ? " (mesurées depuis le " + esc(dateFr(p.mesure_depuis)) + ")" : "") + ". Un compte peut être créé sans passer par toutes les étapes ; dans ce cas la part n'est pas affichée.";
+    const phrases = ["Sur " + fmt(n("contactes")) + " prospects contactés, <b>" + fmt(n("clics")) + " ont cliqué</b> (" + v2Part(n("clics"), n("contactes")) + ")."];
+    if (pire > 0) phrases.push("Le plus gros trou est à l'étape <b>« " + esc(etapes[pire][0]) + " »</b> : seuls " + v2Part(etapes[pire][1], etapes[pire - 1][1]) + " y arrivent depuis « " + esc(etapes[pire - 1][0]) + " ».");
+    phrases.push(n("comptes") ? "<b>" + fmt(n("comptes")) + (n("comptes") > 1 ? " comptes créés" : " compte créé") + "</b> sur la période, dont " + fmt(n("accueil")) + (n("accueil") > 1 ? " ont terminé" : " a terminé") + " l'accueil." : "<b>Aucun compte créé</b> sur la période.");
+    $("rpRetenir").innerHTML = phrases.map(x => "<p>" + x + "</p>").join("") + '<div class="li-row" style="flex-wrap:wrap;gap:8px"><button type="button" class="b b-out b-sm" data-go="tpl">Modèles de mails</button><button type="button" class="b b-out b-sm" data-go="tests">Tests</button><button type="button" class="b b-out b-sm" data-go="leads">Suivi des leads</button></div>';
+  }
+  return { charger, periode(j){ jours = j; charger(); }, jour(i){ if (i === jSel) return; jSel = i; rendre(); } };
+})();
+
+// Clics des trois écrans (un seul écouteur).
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-cp],[data-rp],[data-rp-j],[data-ld],[data-ld-act],#bLdMaj");
+  if (!t) return;
+  if (t.id === "bLdMaj") return void LEADS.charger(true);
+  if (t.dataset.cp != null) return void CAMP.periode(Number(t.dataset.cp));
+  if (t.dataset.rp != null) return void RAPPORTS.periode(Number(t.dataset.rp));
+  if (t.dataset.rpJ != null) return void RAPPORTS.jour(Number(t.dataset.rpJ));
+  if (t.dataset.ld != null) return void LEADS.choisir(Number(t.dataset.ld));
+  if (t.dataset.ldAct) return void LEADS.agir(t.dataset.ldAct);
+});
+document.addEventListener("mouseover", ev => { const t = ev.target.closest("[data-rp-j]"); if (t) RAPPORTS.jour(Number(t.dataset.rpJ)); });
+
+// Nouvelle interface (21/12/2026) : menu à gauche comme la maquette (Créer, Engager, Gérer et analyser).
+// Les boutons existants sont déplacés tels quels, donc leurs clics et leurs compteurs continuent de marcher.
+// Les écrans qui n'ont plus d'entrée propre deviennent des onglets sous une entrée ; aucun ne disparaît.
 (function navV2(){
   if (document.documentElement.dataset.ui !== "v2") return;
   const nav = document.querySelector("nav.side-nav");
   if (!nav) return;
   const ICO = {
     auto: "M4 4v16h16M9 16v-5M13 16V8M17 16v-3",
+    assistant: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",
     target: "M15 20a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6",
-    negoces: "M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M2 21h20",
-    supp: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M6 6l12 12",
-    clients: "M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3",
+    clients: "M3 6l1.5 1.5L7 5M3 13l1.5 1.5L7 12M11 6h10M11 13h10M11 20h10M3 20h3",
     tpl: "M3 5h18v14H3zM3 7l9 6 9-6",
-    seq: "M12 21v-8L5 6M12 13l7-7M5 11V6h5M14 6h5v5",
     boites: "M16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5",
-    log: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2",
+    nouvelle: "M12 5v14M5 12h14",
+    camp: "M4 4v16h16M9 16v-5M13 16V8M17 16v-3",
+    leads: "M15 20a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6",
     rep: "M9 7l-5 5 5 5M4 12h10a6 6 0 0 1 6 6v1",
-    revendeurs: "M15 20a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6",
-    tests: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9",
+    rapports: "M3 17l6-6 4 4 8-9M15 6h6v6",
     reseaux: "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6M8.6 13.5l6.8 4M15.4 6.5l-6.8 4",
     settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4M8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"
   };
+  ICO.auto = "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z";
+  // Noms du menu dans la nouvelle interface (l'écran garde son contenu).
+  const NOMS = { target: "Créer une liste", clients: "Contacts", tpl: "Modèles de mails", boites: "Expéditeurs" };
   const PLAN = [
-    [null, ["auto"]],
-    ["Trouver", ["target", "negoces", "supp", "clients"]],
-    ["Écrire et envoyer", ["tpl", "seq", "boites", "log"]],
-    ["Suivre", ["rep", "revendeurs", "tests"]],
+    [null, ["auto", "assistant"]],
+    ["Créer", ["target", "clients"]],
+    ["Engager", ["tpl", "boites", "nouvelle"]],
+    ["Gérer et analyser", ["camp", "leads", "rep", "rapports"]],
     ["Compte", ["reseaux", "settings"]]
   ];
+  // Onglets : [écran, nom] sous l'entrée du menu qui porte la clé.
+  const ONGLETS = {
+    camp: [["camp", "Campagnes"], ["log", "Envois"], ["seq", "Qui reçoit quoi"], ["revendeurs", "Prospecteurs"], ["tests", "Tests"]],
+    clients: [["clients", "Clients en place"], ["negoces", "Négoces"], ["supp", "Exclusions"]]
+  };
+  VIEWS.target.t = "Créer une liste"; VIEWS.tpl.t = "Modèles de mails"; VIEWS.boites.t = "Expéditeurs"; VIEWS.clients.t = "Contacts";
   const boutons = {};
   nav.querySelectorAll(".nav-b").forEach(b => { boutons[b.dataset.view] = b; });
   const suite = document.createDocumentFragment();
@@ -3232,14 +3652,31 @@ if (navMore){
       if (ancien) ancien.remove();
       b.insertAdjacentHTML("afterbegin", '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICO[v] + '"/></svg>');
     }
+    const nom = b.querySelector(".t");
+    if (nom && NOMS[v]) nom.textContent = NOMS[v];
+    if (v === "clients"){ const p = b.querySelector(".pill"); if (p) p.style.display = "none"; }
     suite.appendChild(b);
   };
   PLAN.forEach(([titre, vues]) => {
     if (titre){ const g = document.createElement("span"); g.className = "nav-g"; g.textContent = titre; suite.appendChild(g); }
     vues.forEach(poser);
   });
-  Object.keys(boutons).forEach(poser);
+  // Le reste garde ses écouteurs et ses compteurs, mais se range dans les onglets.
+  Object.keys(boutons).forEach(v => { boutons[v].classList.add("v2-cache"); });
   nav.insertBefore(suite, nav.firstChild);
+  const tete = {};
+  Object.keys(ONGLETS).forEach(k => ONGLETS[k].forEach(([v]) => { tete[v] = k; }));
+  const barre = $("v2Tabs");
+  window.V2 = {
+    apres(v){
+      const k = tete[v];
+      nav.querySelectorAll(".nav-b").forEach(b => { if (ONGLETS[b.dataset.view]) b.classList.toggle("on", k === b.dataset.view); });
+      if (!barre) return;
+      barre.hidden = !k;
+      barre.innerHTML = k ? ONGLETS[k].map(([x, l]) => '<button type="button" class="v2-tab' + (x === v ? " on" : "") + '" data-go="' + x + '">' + l + "</button>").join("") : "";
+    }
+  };
+  window.V2.apres(current);
 })();
 document.addEventListener("click", ev => {
   const g = ev.target.closest("[data-go]");
