@@ -712,6 +712,21 @@
   .as-idees button:hover{border-color:#6d5ef8;color:var(--ink)}
   .as-rep{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
   .as-rep .md-quand{margin-bottom:10px}
+  /* Créer une liste : étapes et cartes de sources */
+  .ls-etapes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:12px}
+  .ls-etapes span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--paper);color:var(--ink-2)}
+  .ls-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+  .ls-src{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+  .ls-src-h{display:flex;gap:12px;align-items:center}
+  .ls-src-h b{display:block;color:var(--ink)}
+  .ls-src-h div span{font-size:.8rem;color:var(--violet)}
+  .ls-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);color:var(--violet);flex:none}
+  .ls-src p{font-size:.84rem;color:var(--ink-2);margin:0;line-height:1.45}
+  .ls-src ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.82rem;color:var(--ink-2)}
+  .ls-src li{padding-left:18px;position:relative}
+  .ls-src li::before{content:"";position:absolute;left:2px;top:.45em;width:8px;height:4px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+  .ls-src-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+  .ls-src-f:empty{display:none}
   .cp-nom{font-weight:700}
   /* Nouvelle interface, étape 3 : interrupteurs, modèles par campagne, contacts, réglages par rubriques, nouvelle campagne. */
   html[data-ui="v2"] .unit{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted)}
@@ -1334,6 +1349,24 @@
           <div class="card-b"><div class="ig-medias" id="igMedias"></div></div>
         </div>
       </section>
+      <!-- ==================== NOUVELLE INTERFACE : CRÉER UNE LISTE (une phrase ou une source) ==================== -->
+      <section class="view" id="v-liste">
+        <div class="card">
+          <div class="card-h"><h2>Décrivez votre cible</h2><span class="sub">un métier, une zone, une taille d'entreprise, ou un signe laissé sur vos mails</span></div>
+          <div class="card-b">
+            <div class="ls-etapes"><span>1. Décrivez votre cible</span>›<span>2. L'outil compte et règle la source</span>›<span>3. Liste prête à contacter</span></div>
+            <form id="lsForm" class="as-saisie"><input class="inp" id="lsPhrase" maxlength="300" autocomplete="off" placeholder="Par exemple : plombiers et chauffagistes de 6 à 19 salariés en Bretagne"><button type="submit" class="b b-main">Chercher</button></form>
+            <div class="as-idees" id="lsIdees"></div>
+            <div id="lsReponse"></div>
+            <p class="note" style="margin-top:14px">La description est comprise à ses mots, sans service extérieur. Rien ne s'enregistre et rien ne part sans votre clic.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>Ou choisissez une source</h2><span class="sub" id="lsNb"></span></div>
+          <div class="card-b"><div class="ls-sources" id="lsSources"></div></div>
+        </div>
+      </section>
+
       <section class="view" id="v-target">
         <form class="card" id="targetForm" style="max-width:1080px">
           <div class="fset">
@@ -3370,6 +3403,7 @@ const VIEWS = {
   nouvelle: { t:"Nouvelle campagne", s:"Une liste de contacts, un à cinq mails, un rythme par jour : votre campagne sur mesure." },
   contacts: { t:"Contacts", s:"Les entreprises contactées, par segment : qui a ouvert, cliqué, répondu." },
   assistant: { t:"Assistant", s:"Demandez en une phrase : une campagne à préparer, un chiffre, une explication ou une action." },
+  liste: { t:"Créer une liste", s:"D'où viennent vos prospects : décrivez votre cible ou choisissez une source." },
   auto:     { t:"Tableau de bord", s:"Recherche d'entreprises et envoi des e-mails de prospection, en continu et sans intervention." },
   negoces:  { t:"Négoces", s:"Les négoces partenaires de l'offre comptoir : mail de proposition, flyers au comptoir et classement du petit-déjeuner." },
   boites:   { t:"Boîtes d'envoi", s:"Chaque boîte et chaque domaine : quotas, montée progressive, résultats et santé." },
@@ -3421,6 +3455,7 @@ function showView(v){
   if (v === "contacts") CT.charger();
   if (v === "nouvelle") NV.charger();
   if (v === "assistant") AS.charger();
+  if (v === "liste") LS.charger();
   if (v === "leads") LEADS.charger();
   if (v === "rapports") RAPPORTS.charger();
   if (window.V2) window.V2.apres(v);
@@ -3676,7 +3711,7 @@ const CAMP = (() => {
     } else if (cle === "premier"){
       corps = nb("rgL", "Part des premiers mails en version légère", st.format_leger_part ?? 0, 0, 100, "%", "Même texte, mais deux liens seulement (inscription et désinscription), sans logo ni bouton. 0 : tout en version complète.") +
         nb("rgC", "Réserve de prospects visée par la recherche", st.file_cible ?? 0, 0, 200000, "prospects", "La recherche tourne tant que la file est en dessous.") +
-        '<p class="note">La cible (métiers, tailles, zones) se règle dans <a href="#" data-go="target" data-fermer>Créer une liste</a>.</p>';
+        '<p class="note">La cible (métiers, tailles, zones) se règle dans <a href="#" data-go="target" data-fermer>Créer une liste, onglet Ciblage</a>.</p>';
       lire = () => ({ format_leger_part: $("rgL").value, file_cible: $("rgC").value });
     } else if (cle === "prospecteurs"){
       corps = nb("rgP", "Mails par jour", st.reseller_daily_max ?? 0, 0, 200, "par jour", "En plus des mails aux entreprises du BTP.") +
@@ -3976,7 +4011,7 @@ const CT = (() => {
   function menu(){
     $("ctSeg").innerHTML = '<p class="sect-t">Segments</p>' + SEGMENTS.map(s => '<button type="button" class="ct-s' + (s[0] === seg ? " on" : "") + '" data-ct-seg="' + s[0] + '">' + esc(s[1]) + "</button>").join("") +
       '<p class="sect-t" style="margin-top:16px">Listes à part</p><button type="button" class="ct-s" data-go="clients">Clients en place</button><button type="button" class="ct-s" data-go="supp">Exclusions</button>' +
-      '<p class="note" style="margin-top:14px">Pour trouver de nouvelles entreprises : <a href="#" data-go="target">Créer une liste</a>.</p>';
+      '<p class="note" style="margin-top:14px">Pour trouver de nouvelles entreprises : <a href="#" data-go="liste">Créer une liste</a>.</p>';
   }
   async function charger(){
     const s = SEGMENTS.find(x => x[0] === seg) || SEGMENTS[0], moi = ++jeton;
@@ -4447,9 +4482,9 @@ function asComprendre(phrase){
   const notes = [];
   let signe = a(/(pas|rien|jamais) (encore )?(ouvert|lus?\b)|non ouvert|sans ouverture|n'ouvrent (pas|jamais)|\bmuets?\b/) ? "jamais"
     : a(/cliqu|\bclics?\b|alle(s|es)? sur (le site|piloz)|\bvisite/) ? "clic"
-    : a(/ouvert|ouvr(ent|eurs?)|\blus?\b/) ? "ouvert" : "tous";
+    : a(/\bouvert|\bouvr(ent|eurs?)|\blus?\b/) ? "ouvert" : "tous";
   if (signe === "clic" && a(/(pas|jamais|sans|non) (encore )?(cliqu|clic)/)){
-    signe = a(/ouvert|ouvr(ent|eurs?)/) ? "ouvert" : "tous";
+    signe = a(/\bouvert|\bouvr(ent|eurs?)/) ? "ouvert" : "tous";
     notes.push("Je ne sais pas retirer ceux qui ont cliqué : cette liste les contient aussi.");
   }
   const taille = a(/petit|artisan|\btpe\b|(5|cinq) salaries? et moins|(moins|max|maximum) de (5|6|cinq|six) salaries?|compte gratuit|1 a 5 salaries?/) ? "petites"
@@ -4488,7 +4523,7 @@ function asComprendre(phrase){
   if (a(/chiffres?|bilan|\bstats?\b|statistiques?|resultats?|point du jour|ou en est on|ou en sommes/)) return { ...base, quoi: "chiffres" };
   // 4. Aller à un écran.
   const VUES = [[/repon(du|ses?)/, "rep"], [/\bleads?\b/, "leads"], [/rapports?/, "rapports"], [/reglages?|parametres?/, "settings"], [/expediteurs?|boites?/, "boites"],
-    [/modeles?|textes? des mails/, "tpl"], [/exclusions?|desinscri/, "supp"], [/ciblage|creer une liste/, "target"], [/\btests?\b/, "tests"], [/linkedin|instagram|tiktok|reseaux/, "reseaux"],
+    [/modeles?|textes? des mails/, "tpl"], [/exclusions?|desinscri/, "supp"], [/ciblage/, "target"], [/creer une liste|nouvelle liste|sources? de prospects?/, "liste"], [/\btests?\b/, "tests"], [/linkedin|instagram|tiktok|reseaux/, "reseaux"],
     [/prospecteurs?|revendeurs?/, "revendeurs"], [/\bclients?\b/, "clients"], [/\benvois\b|file d'attente|historique/, "log"], [/campagnes/, "camp"], [/contacts?/, "contacts"], [/tableau de bord|accueil/, "auto"]];
   // Une question sur les campagnes (lesquelles tournent, lesquelles sont en pause) : leur suivi le montre.
   if (question && !critere && a(/campagnes?|series?/)) return { ...base, quoi: "aller", vue: "camp" };
@@ -4670,6 +4705,339 @@ const AS = (() => {
       if (!state){ try { await loadState(); } catch(e){ return; } points(); }
       if (capa("campagnes")){ try { sm = await api("campagnes.list"); } catch(e){ if (e.code === "session") return; sm = { campagnes: [] }; } points(); }
       if (EST_V2 && $("asPhrase") && !$("asReponse").innerHTML) $("asPhrase").focus({ preventScroll: true });
+    }
+  };
+})();
+/* ============================================================
+   NOUVELLE INTERFACE, étape 5 (21/12/2026) : CRÉER UNE LISTE. D'où viennent les prospects : une cible décrite
+   en une phrase (comprise par mots-clés dans le navigateur, sans service extérieur) ou une source choisie.
+   Le formulaire de ciblage de la recherche passe dans l'onglet « Ciblage ». Rien ne s'enregistre sans clic.
+   ============================================================ */
+const LS_IDF = ["75", "77", "78", "91", "92", "93", "94", "95"];
+// Régions d'aujourd'hui (reprises de l'assistant) et anciennes régions encore dans le langage courant.
+const LS_REGIONS = (() => {
+  const r = {};
+  Object.keys(AS_REGIONS).forEach(k => { r[k.replace(/'/g, " ")] = AS_REGIONS[k]; });
+  return Object.assign(r, {
+    "rhone alpes": ["01", "07", "26", "38", "42", "69", "73", "74"], "auvergne": ["03", "15", "43", "63"], "alsace": ["67", "68"],
+    "lorraine": ["54", "55", "57", "88"], "champagne ardenne": ["08", "10", "51", "52"], "bourgogne": ["21", "58", "71", "89"],
+    "franche comte": ["25", "39", "70", "90"], "aquitaine": ["24", "33", "40", "47", "64"], "limousin": ["19", "23", "87"],
+    "poitou charentes": ["16", "17", "79", "86"], "languedoc roussillon": ["11", "30", "34", "48", "66"],
+    "midi pyrenees": ["09", "12", "31", "32", "46", "65", "81", "82"], "picardie": ["02", "60", "80"], "nord pas de calais": ["59", "62"],
+    "region parisienne": LS_IDF, "idf": LS_IDF, "pays de loire": ["44", "49", "53", "72", "85"]
+  });
+})();
+const LS_DEPTS = {
+  "ain": "01", "aisne": "02", "allier": "03", "alpes de haute provence": "04", "hautes alpes": "05", "alpes maritimes": "06", "ardeche": "07", "ardennes": "08",
+  "ariege": "09", "aube": "10", "aude": "11", "aveyron": "12", "bouches du rhone": "13", "calvados": "14", "cantal": "15", "charente": "16",
+  "charente maritime": "17", "cher": "18", "correze": "19", "corse du sud": "2A", "haute corse": "2B", "cote d or": "21", "cotes d armor": "22", "creuse": "23",
+  "dordogne": "24", "doubs": "25", "drome": "26", "eure": "27", "eure et loir": "28", "finistere": "29", "gard": "30", "haute garonne": "31", "gers": "32",
+  "gironde": "33", "herault": "34", "ille et vilaine": "35", "indre": "36", "indre et loire": "37", "isere": "38", "jura": "39", "landes": "40",
+  "loir et cher": "41", "loire": "42", "haute loire": "43", "loire atlantique": "44", "loiret": "45", "lot": "46", "lot et garonne": "47", "lozere": "48",
+  "maine et loire": "49", "manche": "50", "marne": "51", "haute marne": "52", "mayenne": "53", "meurthe et moselle": "54", "meuse": "55", "morbihan": "56",
+  "moselle": "57", "nievre": "58", "nord": "59", "oise": "60", "orne": "61", "pas de calais": "62", "puy de dome": "63", "pyrenees atlantiques": "64",
+  "hautes pyrenees": "65", "pyrenees orientales": "66", "bas rhin": "67", "haut rhin": "68", "rhone": "69", "haute saone": "70", "saone et loire": "71",
+  "sarthe": "72", "savoie": "73", "haute savoie": "74", "seine maritime": "76", "seine et marne": "77", "yvelines": "78", "deux sevres": "79", "somme": "80",
+  "tarn": "81", "tarn et garonne": "82", "var": "83", "vaucluse": "84", "vendee": "85", "vienne": "86", "haute vienne": "87", "vosges": "88", "yonne": "89",
+  "territoire de belfort": "90", "essonne": "91", "hauts de seine": "92", "seine saint denis": "93", "val de marne": "94", "val d oise": "95"
+};
+// Grandes villes : une ville se traduit par son département entier.
+const LS_VILLES = {
+  "paris": "75", "lyon": "69", "marseille": "13", "toulouse": "31", "nice": "06", "nantes": "44", "strasbourg": "67", "montpellier": "34", "bordeaux": "33",
+  "lille": "59", "rennes": "35", "reims": "51", "toulon": "83", "grenoble": "38", "dijon": "21", "angers": "49", "nimes": "30", "clermont ferrand": "63",
+  "mans": "72", "le mans": "72", "brest": "29", "tours": "37", "amiens": "80", "limoges": "87", "metz": "57", "besancon": "25", "perpignan": "66",
+  "orleans": "45", "rouen": "76", "caen": "14", "nancy": "54", "saint etienne": "42", "havre": "76", "le havre": "76", "mulhouse": "68", "pau": "64",
+  "poitiers": "86", "la rochelle": "17", "avignon": "84", "annecy": "74", "valence": "26", "quimper": "29", "vannes": "56", "lorient": "56", "bayonne": "64",
+  "niort": "79", "chambery": "73", "troyes": "10", "aix en provence": "13", "saint nazaire": "44", "colmar": "68", "bourges": "18", "beziers": "34"
+};
+const LS_ADJ = [[/\blyonnais/, ["69"]], [/\bparisien/, LS_IDF], [/\bbordelais/, ["33"]], [/\btoulousain/, ["31"]], [/\bnantais/, ["44"]], [/\bmarseillais/, ["13"]],
+  [/\blillois/, ["59"]], [/\brennais/, ["35"]], [/\bstrasbourgeois/, ["67"]], [/\bgrenoblois/, ["38"]], [/\bnicois/, ["06"]]];
+// Mots d'un métier → noms des métiers de l'écran Ciblage (comparés sans accents ni ponctuation).
+const LS_GENIE = ["voirie", "voies ferrees", "ouvrages d art", "lignes electriques genie civil", "reseaux fluides", "reseaux electriques telecoms", "ouvrages maritimes", "genie civil autres"];
+const LS_METIERS = [
+  [/plomb|sanitaire/, ["plomberie eau et gaz"]], [/chauffag|climati|\bclim\b|pompes? a chaleur|\bpac\b|\bcvc\b/, ["chauffage et climatisation"]],
+  [/electric/, ["installation electrique"]], [/macon|gros oeuvre/, ["maconnerie gros oeuvre"]], [/menuis/, ["menuiserie"]], [/charpent/, ["charpente"]],
+  [/couvreur|couverture|toiture|zingu/, ["couverture"]], [/peint|vitrer|ravalement|facad/, ["peinture et vitrerie"]], [/platr|plaquiste|plaquistes/, ["platrerie"]],
+  [/carrel|revetements?|parquet|sols? et murs|moquette/, ["revetement sols et murs"]], [/isolation|isolat/, ["isolation"]], [/etanch/, ["etancheite"]],
+  [/terrass/, ["terrassement"]], [/demoli/, ["demolition"]], [/paysag|espaces? verts?|jardinier/, ["paysagistes"]],
+  [/maisons? individuelles?|constructeurs? de maisons?/, ["maisons individuelles"]], [/constructeurs?\b(?! de maisons?)|promoteur/, ["maisons individuelles", "autres batiments"]],
+  [/travaux publics|genie civil|\btp\b/, LS_GENIE], [/voirie|\bvrd\b/, ["voirie", "reseaux fluides"]],
+  [/metall|serrur|ferronn|chaudronn/, ["structures metalliques"]], [/nettoyage|proprete/, ["nettoyage de batiments"]],
+  [/photovolt|solaire/, ["photovoltaique production d electricite"]], [/elagu|elagage|bucheron/, ["elagage et travaux forestiers"]],
+  [/agenceur|agencement/, ["agencement de magasins"]], [/cuisinist/, ["cuisinistes et magasins de meubles"]], [/ebenist/, ["ebenisterie et agencement"]],
+  [/marbr|tailleurs? de pierre/, ["taille de pierre et marbrerie"]], [/desamiant|depollu/, ["depollution et desamiantage"]],
+  [/assainiss|vidange/, ["assainissement et vidange"]], [/geometre/, ["geometres"]], [/bureaux? d etudes?/, ["bureaux d etudes"]],
+  [/diagnosti/, ["diagnostics et controle technique"]], [/alarme|videosurveillance/, ["alarmes et videosurveillance"]], [/multiservice/, ["multiservices"]],
+  [/demenag/, ["demenagement"]], [/forage|sondage/, ["forages et sondages"]],
+  [/second oeuvre/, ["platrerie", "menuiserie", "revetement sols et murs", "peinture et vitrerie", "travaux de finition"]], [/finition/, ["travaux de finition"]]
+];
+// Tranches d'effectif de l'annuaire, telles que les cases de l'écran Ciblage les regroupent.
+const LS_TRANCHES = [["00", 0, 0], ["01", 1, 2], ["02", 3, 5], ["03", 6, 9], ["11", 10, 19], ["12", 20, 49], ["21", 50, 99], ["22", 100, 199], ["31,32", 200, 499], ["41,42,51,52,53", 500, Infinity]];
+const lsCle = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
+
+// Lit la description d'une cible et dit d'où viendra la liste, sans rien exécuter.
+// source : annuaire (nouvelles entreprises), contacts (déjà écrits), linkedin, maps, fichier, inconnu, vide.
+function lsComprendre(phrase){
+  const brut = String(phrase || "").trim();
+  if (!brut) return { source: "vide" };
+  let t = " " + brut.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9%]+/g, " ").trim() + " ";
+  const a = re => re.test(t), notes = [];
+  if (a(/linkedin|sales navigator/)) return { source: "linkedin", phrase: brut };
+  if (a(/google maps|\bmaps\b/)) return { source: "maps", phrase: brut };
+  if (a(/\bfichier|\bcsv\b|\bexcel\b|\bimport/)) return { source: "fichier", phrase: brut };
+
+  // 1. Taille : une fourchette, un seuil ou un mot. Les nombres lus ici ne sont plus des départements.
+  const U = "(?:salaries?|personnes?|employes?|collaborateurs?)";
+  let min = null, max = null, m;
+  const pose = (x, y, trouve) => { min = x; max = y; if (trouve) t = t.replace(trouve, " "); };
+  if ((m = new RegExp("(?:de |entre )?(\\d{1,5}) (?:a|et) (\\d{1,5}) " + U).exec(t))) pose(+m[1], +m[2], m[0]);
+  else if ((m = /(?:de|entre) (\d{1,5}) (?:a|et) (\d{1,5})(?= )/.exec(t)) && +m[2] > +m[1]) pose(+m[1], +m[2], m[0]);
+  else if ((m = new RegExp("(plus de|au moins|minimum|a partir de) (\\d{1,5}) " + U).exec(t))) pose(m[1] === "plus de" ? +m[2] + 1 : +m[2], Infinity, m[0]);
+  else if ((m = new RegExp("(\\d{1,5}) " + U + " (?:et|ou) plus").exec(t))) pose(+m[1], Infinity, m[0]);
+  else if ((m = new RegExp("(moins de|maximum|max|jusqu a|au plus) (\\d{1,5}) " + U).exec(t))) pose(1, Math.max(1, m[1] === "moins de" ? +m[2] - 1 : +m[2]), m[0]);
+  else if ((m = new RegExp("(\\d{1,5}) " + U + " (?:et moins|ou moins|au plus|maximum|max)").exec(t))) pose(1, Math.max(1, +m[1]), m[0]);
+  else if ((m = /sans salaries?| 0 salaries?|auto entrepreneurs?|independants? seuls?/.exec(t))) pose(0, 0, m[0]);
+  else if (a(/petit|artisan|\btpe\b|compte gratuit/)) pose(1, 5);
+  else if (a(/grand(e|es|s)? (entreprise|societe|structure|boite)|grosse|\bpme\b|business/)) pose(6, 199);
+  const tailleDite = min !== null;
+  if (!tailleDite){ min = 1; max = 199; }
+  if (max < min){ const x = min; min = max; max = x; }
+  const tranches = LS_TRANCHES.filter(([, x, y]) => y >= min && x <= max);
+  const effs = tranches.flatMap(([c]) => c.split(","));
+  const bas = tranches.length ? tranches[0][1] : min, haut = tranches.length ? tranches[tranches.length - 1][2] : max;
+  const effTxt = !tranches.length ? "aucune taille" : haut === 0 ? "sans salarié" : haut === Infinity ? bas + " salariés et plus" : bas + " à " + haut + " salariés";
+  if (tailleDite && max !== Infinity && (bas !== min || haut !== max) && haut !== 0) notes.push("L'annuaire range les tailles par tranches : j'ai retenu " + effTxt + ".");
+
+  // 2. Zone : régions, départements par leur nom, villes, puis numéros.
+  const deps = new Set(), villes = [];
+  if (a(/toute la france|france entiere|partout en france|en france/)) t = t.replace(/toute la france|france entiere|partout en france|en france/g, " ");
+  for (const nom of Object.keys(LS_REGIONS).sort((x, y) => y.length - x.length)){
+    if (t.includes(" " + nom + " ")){ LS_REGIONS[nom].forEach(x => deps.add(x)); t = t.split(" " + nom + " ").join(" "); }
+  }
+  for (const nom of Object.keys(LS_DEPTS).sort((x, y) => y.length - x.length)){
+    const re = new RegExp(" (dans|le|la|l|les|en|du|de|d|des|et|ou|sur|departement|dept) " + nom + " ");
+    while ((m = re.exec(t))){ deps.add(LS_DEPTS[nom]); t = t.replace(m[0], " " + m[1] + " "); }
+  }
+  for (const nom of Object.keys(LS_VILLES).sort((x, y) => y.length - x.length)){
+    const re = new RegExp(" (a|au|sur|de|d|du|vers|pres|autour|et|ou|region|secteur|agglomeration|agglo|metropole) " + nom + " ");
+    while ((m = re.exec(t))){ deps.add(LS_VILLES[nom]); villes.push(nom.replace(/(^| )([a-z])/g, (z, e, l) => e + l.toUpperCase()) + " (" + LS_VILLES[nom] + ")"); t = t.replace(m[0], " " + m[1] + " "); }
+  }
+  LS_ADJ.forEach(([re, liste]) => { if (re.test(t)) liste.forEach(x => deps.add(x)); });
+  const mots = t.trim().split(" ");
+  mots.forEach((w, i) => {
+    if (!/^(\d{2,3}|2[ab])$/.test(w)) return;
+    if (/^(salarie|personne|employe|collaborateur|entreprise|societe|mail|contact|%|jour|ans?$|mois|km|euro)/.test(mots[i + 1] || "")) return;
+    if (/^(0[1-9]|[1-8]\d|9[0-5]|2[ab]|97[1-6])$/.test(w)) deps.add(w.toUpperCase());
+  });
+  if (villes.length) notes.push("Une ville se traduit par son département entier : " + [...new Set(villes)].join(", ") + ".");
+
+  // 3. Métiers.
+  const metiers = [];
+  LS_METIERS.forEach(([re, cles]) => { if (re.test(t)) cles.forEach(k => { if (!metiers.includes(k)) metiers.push(k); }); });
+
+  // 4. Un signe laissé sur un mail déjà parti : la liste vient des contacts déjà écrits.
+  let signe = a(/(pas|rien|jamais) (encore )?(ouvert|lus?\b)|non ouvert|sans ouverture|n ouvrent (pas|jamais)|\bmuets?\b/) ? "jamais"
+    : a(/cliqu|\bclics?\b|alle(s|es)? sur (le site|piloz)|\bvisite/) ? "clic"
+    : a(/\bouvert|\bouvr(ent|eurs?)|\blus?\b/) ? "ouvert" : "tous";
+  if (signe === "clic" && a(/(pas|jamais|sans|non) (encore )?(cliqu|clic)/)){
+    signe = a(/\bouvert|\bouvr(ent|eurs?)/) ? "ouvert" : "tous";
+    notes.push("Je ne sais pas retirer ceux qui ont cliqué : cette liste les contient aussi.");
+  }
+  const dejaEcrits = signe !== "tous" || a(/deja (contacte|ecrit|recu)|mes contacts|nos contacts|relance|recontact/);
+  const zone = [...deps].sort();
+  if (dejaEcrits){
+    const taille = !tailleDite ? "toutes" : max <= 5 ? "petites" : min >= 6 ? "grandes" : "toutes";
+    if (tailleDite && taille === "toutes") notes.push("Dans vos contacts, la taille se choisit entre « 5 salariés et moins » et « 6 salariés et plus » : j'ai gardé toutes les tailles.");
+    if (metiers.length) notes.push("Dans vos contacts, je ne sais pas encore trier par métier : la liste contient tous les métiers.");
+    return { source: "contacts", phrase: brut, audience: { signe, taille, departements: zone, max: 2000 }, notes };
+  }
+  if (!metiers.length && !zone.length && !tailleDite && !a(/\bbtp\b|batiment|construction|entreprises?|societes?|patrons?|dirigeants?|gerants?/)) return { source: "inconnu", phrase: brut };
+  return { source: "annuaire", phrase: brut, metiers, effs, effTxt, tailleDite, deps: zone, notes };
+}
+
+const LS = (() => {
+  let pret = false, d = null, tour = 0;
+  const pluriel = (n, mot) => fmt(n) + " " + mot + (Number(n) > 1 ? "s" : "");
+  const carte = h => { $("lsReponse").innerHTML = '<div class="as-rep">' + h + "</div>"; };
+  const notesHtml = () => ((d && d.notes) || []).map(n => '<p class="note" style="margin-top:8px">' + esc(n) + "</p>").join("");
+  const IDEES = ["Plombiers et chauffagistes de 6 à 19 salariés en Bretagne", "Maçons en Gironde", "Tout le BTP de 10 à 49 salariés à Lyon",
+    "Les petites entreprises qui ont ouvert un mail", "Ceux qui ont cliqué dans le 35 et le 44"];
+  const premier = () => !!((state && state.settings) || {}).autopilot;
+  const zoneTxt = deps => !deps.length ? "toute la France" : deps.length === 1 ? "département " + deps[0] : deps.length > 9 ? deps.length + " départements (" + deps.slice(0, 7).join(", ") + "…)" : "départements " + deps.join(", ");
+  // Les métiers compris, retrouvés dans la liste de l'écran Ciblage.
+  const metiersDe = cles => METIERS.filter(x => cles.includes(lsCle(x.n)));
+  const cibleTxt = () => { const ms = metiersDe(d.metiers); return (ms.length ? ms.map(x => x.n).join(", ") : "tout le BTP") + " · " + d.effTxt + " · " + zoneTxt(d.deps); };
+
+  // Nombre d'entreprises de la cible dans l'annuaire officiel (lecture seule, aucune donnée personnelle envoyée).
+  async function compterAnnuaire(){
+    const moi = ++tour, codes = metiersDe(d.metiers).flatMap(x => x.c.split(","));
+    const base = { etat_administratif: "A", tranche_effectif_salarie: d.effs.join(",") };
+    if (codes.length) base.activite_principale = codes.join(","); else base.section_activite_principale = "F";
+    const dire = h => { if (moi === tour && $("lsCompte")) $("lsCompte").innerHTML = h; };
+    const lire = async dep => {
+      const r = await fetch(API_SIRENE + "?" + new URLSearchParams(Object.assign({}, base, dep ? { departement: dep } : {}, { per_page: "1", page: "1" })).toString());
+      if (r.status === 429) return null;
+      if (!r.ok) throw new Error("annuaire");
+      return Number((await r.json()).total_results || 0);
+    };
+    let total = 0, plafonne = false, echecs = 0;
+    try {
+      // France entière : une seule lecture suffit quand le total reste sous le plafond de l'annuaire (10 000).
+      const zones = d.deps.slice();
+      if (!zones.length){
+        const n = await lire("");
+        if (n !== null && n < 10000){ total = n; }
+        else zones.push(...DEPS);
+      }
+      const nb = zones.length; let faits = 0;
+      const ouvrier = async () => {
+        while (zones.length && moi === tour){
+          const dep = zones.shift();
+          try {
+            const n = await lire(dep);
+            if (n === null){ zones.push(dep); await sleep(1500); continue; }
+            total += n; if (n >= 10000) plafonne = true;
+          } catch(e){ echecs++; }
+          faits++;
+          if (nb > 3) dire("Je compte dans l'annuaire officiel… " + faits + " / " + nb + " départements");
+          await sleep(250);
+        }
+      };
+      if (nb) await Promise.all([ouvrier(), ouvrier(), ouvrier()]);
+    } catch(e){ echecs++; }
+    if (moi !== tour) return;
+    if (echecs && !total) return dire("Le comptage n'a pas abouti (annuaire officiel injoignable pour l'instant). Vous pouvez quand même régler la recherche.");
+    dire((plafonne ? "Au moins " : "Environ ") + "<b>" + pluriel(total, "entreprise") + "</b> " + (total > 1 ? "correspondent" : "correspond") + " dans l'annuaire officiel" + (echecs ? " (comptage partiel)" : "") +
+      ". Toutes n'ont pas d'adresse e-mail publiée : l'automate ne garde que celles qu'il peut joindre, et jamais une entreprise déjà contactée.");
+  }
+
+  function annuaire(){
+    if (!d.effs.length) return void carte('<p class="note">Je n\'ai pas compris la taille d\'entreprise. Essayez par exemple « de 6 à 19 salariés ».</p>');
+    carte('<p class="md-quand"><b>Nouvelles entreprises, annuaire officiel.</b> J\'ai compris : ' + esc(cibleTxt()) + ".</p>" + notesHtml() +
+      '<p class="note" id="lsCompte">Je compte dans l\'annuaire officiel…</p>' +
+      '<div class="nv-bas"><button type="button" class="b b-main" data-ls="regler">Régler la recherche sur cette cible</button><button type="button" class="b b-out" data-go="target">Voir le ciblage actuel</button></div>' +
+      '<p class="note" style="margin-top:12px">La recherche d\'entreprises suit une seule cible à la fois. Le bouton pose celle-ci dans l\'onglet Ciblage : vous relisez, puis vous enregistrez. Rien n\'est enregistré avant.' +
+      (premier() ? "" : " La campagne « Premier mail » est éteinte : aucune nouvelle entreprise ne reçoit de mail tant qu'elle n'est pas rallumée dans le suivi des campagnes.") + "</p>");
+    compterAnnuaire();
+  }
+  // Pose la cible dans le formulaire de ciblage, sans l'enregistrer : les autres réglages du formulaire restent ceux en service.
+  function regler(){
+    targetDirty = false;
+    fillTarget();
+    const codes = metiersDe(d.metiers).flatMap(x => x.c.split(","));
+    document.querySelectorAll("input[name=metier]").forEach(c => { c.checked = c.value.split(",").some(x => codes.includes(x)); });
+    document.querySelectorAll("input[name=secteur]").forEach(c => { c.checked = !codes.length; });
+    document.querySelectorAll("input[name=eff]").forEach(c => { c.checked = c.value.split(",").some(x => d.effs.includes(x)); });
+    $("deps").value = d.deps.filter(x => DEPS.includes(x)).join(", ");
+    targetChanged();
+    showView("target");
+    toast("Cible posée dans le ciblage. Relisez, puis cliquez sur « Enregistrer le ciblage » : rien n'est encore enregistré.", 9000);
+  }
+
+  async function contacts(){
+    if (!capa("campagnes")) return void carte('<p class="note">Le comptage dans vos contacts n\'est pas disponible pour l\'instant sur ce serveur.</p>');
+    const liste = NV.phraseListe(d.audience).replace(/, [^,]+ contacts au plus$/, ""), moi = ++tour;
+    carte('<p class="md-quand"><b>Vos contacts déjà écrits.</b> Je compte : ' + esc(liste) + "…</p>");
+    try {
+      const r = await api("campagnes.audience", { audience: d.audience });
+      if (moi !== tour) return;
+      const noms = (r.exemples || []).map(x => x.company).filter(Boolean).slice(0, 5);
+      carte('<p class="md-quand"><b>Vos contacts déjà écrits : ' + pluriel(r.total, "contact") + "</b> " + (r.total > 1 ? "correspondent" : "correspond") + " aujourd'hui. Liste : " + esc(liste) + "." +
+        (r.total > d.audience.max ? " Une campagne en prendra " + fmt(d.audience.max) + " au plus, les plus engagés d'abord." : "") + "</p>" + notesHtml() +
+        (noms.length ? '<p class="note" style="margin-top:8px">Par exemple : ' + esc(noms.join(", ")) + ".</p>" : "") +
+        '<div class="nv-bas">' + (r.total ? '<button type="button" class="b b-main" data-ls="campagne">Préparer une campagne pour eux</button>' : "") + '<button type="button" class="b b-out" data-go="contacts">Voir les contacts</button></div>' +
+        '<p class="note" style="margin-top:12px">Jamais dans la liste : les clients Piloz, les désinscrits, ceux qui ont répondu et ceux qui suivent déjà une série.</p>');
+    } catch(err){
+      if (err.code === "session" || moi !== tour) return;
+      carte('<p class="note" style="color:var(--danger)">' + esc(err.message) + "</p>");
+    }
+  }
+  function campagne(){
+    const liste = NV.phraseListe(d.audience).replace(/, [^,]+ contacts au plus$/, "");
+    NV.preparer({ nom: (liste.charAt(0).toUpperCase() + liste.slice(1)).slice(0, 110), audience: JSON.parse(JSON.stringify(d.audience)), arret_clic: false, etapes: [{ objet: "", corps: "", delai: 0 }] });
+  }
+
+  const TEXTES = {
+    linkedin: "<b>LinkedIn n'est pas une source de l'outil.</b> LinkedIn interdit les logiciels qui pilotent un compte et restreint ceux qu'il repère, et une page ne peut écrire qu'à quelqu'un qui lui a écrit d'abord. L'outil prépare vos posts (Réseaux sociaux) ; les prises de contact LinkedIn se font à la main, depuis votre profil.",
+    maps: "<b>Google Maps n'est pas branché.</b> L'accès à ses données est payant. L'annuaire officiel couvre déjà toutes les entreprises du BTP en activité, avec leur commune : décrivez un métier et une zone.",
+    fichier: "<b>L'import d'un fichier n'est pas encore en service.</b> Les adresses importées recevraient de vrais mails : la reprise d'un fichier (colonnes, doublons, exclusions) arrive dans une prochaine étape."
+  };
+  function demander(phrase){
+    tour++;
+    d = lsComprendre(phrase);
+    if (d.source === "vide") return void ($("lsReponse").innerHTML = "");
+    if (d.source === "annuaire") return void annuaire();
+    if (d.source === "contacts") return void contacts();
+    if (TEXTES[d.source]) return void carte('<p class="md-quand">' + TEXTES[d.source] + "</p>" + (d.source === "linkedin" ? '<div class="nv-bas"><button type="button" class="b b-out" data-go="reseaux">Réseaux sociaux</button></div>' : ""));
+    carte('<p class="md-quand"><b>Je n\'ai pas reconnu de cible.</b> Donnez un métier, une zone ou une taille : « maçons en Gironde », « plombiers du 35 de 6 à 19 salariés ». Pour vos contacts déjà écrits : « ceux qui ont cliqué dans le 44 ».</p>');
+  }
+
+  // Les sources, avec leur état réel.
+  const ICONES = {
+    annuaire: "M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18",
+    contacts: "M15 20a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6",
+    signaux: "M13 2L4 14h7l-1 8 9-12h-7z",
+    fichier: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6",
+    linkedin: "M4 9h4v11H4zM6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4M10 9h4v2c.6-1.2 2-2.3 4-2.3 3 0 4 2 4 5V20h-4v-5.5c0-1.4-.5-2.3-1.8-2.3-1.400 0-2.200 1-2.200 2.300V20h-4z",
+    maps: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.500 0 0 0 0 5"
+  };
+  function sources(){
+    const h = $("lsSources");
+    if (!h) return;
+    const s = (state && state.settings) || {}, c = (state && state.counts) || {}, t = s.autopilot_target || {};
+    const src = (cle, titre, sous, badge, texte, points, boutons) =>
+      '<div class="ls-src"><div class="ls-src-h"><span class="ls-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICONES[cle] + '"/></svg></span>' +
+      "<div><b>" + titre + "</b><span>" + sous + "</span></div></div>" +
+      '<div><span class="badge ' + badge[0] + '">' + badge[1] + "</span></div><p>" + texte + "</p>" +
+      (points.length ? "<ul>" + points.map(p => "<li>" + p + "</li>").join("") + "</ul>" : "") +
+      '<div class="ls-src-f">' + boutons + "</div></div>";
+    const vers = (vue, texte, plein) => '<button type="button" class="b ' + (plein ? "b-main" : "b-out") + ' b-sm" data-go="' + vue + '">' + texte + "</button>";
+    const signaux = [t.marches !== false ? "marchés publics gagnés" : "", t.bodacc !== false ? "changements de dirigeant et reprises" : ""].filter(Boolean);
+    h.innerHTML =
+      src("annuaire", "Annuaire officiel des entreprises", "Toutes les entreprises du BTP en activité", state ? (premier() ? ["sent", "En service"] : ["off", "Premier mail éteint"]) : ["off", "…"],
+        "De nouvelles entreprises, par métier, taille et département. L'automate trouve leur adresse et leur envoie le premier mail.",
+        [state ? "Ciblage actuel : " + esc(targetSummary(t)) : "Chargement…", state ? pluriel(c.queued || 0, "entreprise") + " en réserve" : "", "Gratuit, sans extension"].filter(Boolean),
+        vers("target", "Régler le ciblage", true)) +
+      src("contacts", "Vos contacts déjà écrits", "Ceux qui ont ouvert, cliqué ou jamais ouvert", capa("campagnes") ? ["sent", "En service"] : ["off", "Bientôt"],
+        "Reprenez une partie des entreprises déjà contactées pour une campagne sur mesure, de un à cinq mails.",
+        [state ? pluriel(c.sent || 0, "mail") + " déjà partis" : "", "Tri par signe, taille et département", "Clients, désinscrits et réponses toujours écartés"].filter(Boolean),
+        vers("nouvelle", "Nouvelle campagne", true) + vers("contacts", "Voir les contacts")) +
+      src("signaux", "Signaux d'activité", "Des entreprises au bon moment", state ? (signaux.length ? ["sent", "En service"] : ["off", "Éteints"]) : ["off", "…"],
+        "Des sources ouvertes qui signalent un chantier qui démarre ou une direction qui change.",
+        [state ? (signaux.length ? "Allumés : " + signaux.join(", ") : "Aucun signal allumé") : "", "Marchés publics de travaux (60 derniers jours)", "Annonces légales du BODACC"].filter(Boolean),
+        vers("target", "Régler dans le ciblage")) +
+      src("fichier", "Fichier CSV ou Excel", "Vos propres entreprises", ["queued", "Prochaine étape"],
+        "Reprendre un fichier que vous avez déjà : salon, annuaire professionnel, anciens devis.",
+        ["Choix des colonnes", "Doublons et exclusions retirés", "Pas encore en service"], "") +
+      src("linkedin", "LinkedIn", "Posts prêts à publier", ["off", "Sans robot"],
+        "LinkedIn interdit les logiciels qui pilotent un compte et restreint ceux qu'il repère. Une page ne peut pas écrire en premier.",
+        ["Posts rédigés et visuels prêts", "Prises de contact à la main, depuis votre profil"], vers("reseaux", "Réseaux sociaux")) +
+      src("maps", "Google Maps", "Non branché", ["off", "Non retenu"],
+        "L'accès aux données de Google Maps est payant. L'annuaire officiel couvre déjà toutes les entreprises du BTP, avec leur commune.", [], "");
+    if ($("lsNb")) $("lsNb").textContent = "3 sources en service";
+  }
+
+  function brancher(){
+    if (pret || !$("lsForm")) return;
+    pret = true;
+    $("lsIdees").innerHTML = IDEES.map(x => '<button type="button" data-ls-idee>' + esc(x) + "</button>").join("");
+    $("lsForm").addEventListener("submit", ev => { ev.preventDefault(); demander($("lsPhrase").value); });
+    $("v-liste").addEventListener("click", ev => {
+      const i = ev.target.closest("[data-ls-idee]");
+      if (i){ $("lsPhrase").value = i.textContent; return void demander(i.textContent); }
+      const b = ev.target.closest("[data-ls]");
+      if (!b || !d) return;
+      if (b.dataset.ls === "regler" && d.source === "annuaire") regler();
+      if (b.dataset.ls === "campagne" && d.source === "contacts") campagne();
+    });
+  }
+
+  return {
+    async charger(){
+      brancher();
+      sources();
+      if (!state){ try { await loadState(); } catch(e){ return; } sources(); }
+      if (EST_V2 && $("lsPhrase") && !$("lsReponse").innerHTML) $("lsPhrase").focus({ preventScroll: true });
     }
   };
 })();
@@ -4880,9 +5248,10 @@ document.addEventListener("mouseover", ev => { const t = ev.target.closest("[dat
   // Onglets : [écran, nom] sous l'entrée du menu qui porte la clé.
   const ONGLETS = {
     camp: [["camp", "Campagnes"], ["log", "Envois"], ["seq", "Qui reçoit quoi"], ["revendeurs", "Prospecteurs"], ["tests", "Tests"]],
-    contacts: [["contacts", "Tous les contacts"], ["clients", "Clients en place"], ["supp", "Exclusions"]]
+    contacts: [["contacts", "Tous les contacts"], ["clients", "Clients en place"], ["supp", "Exclusions"]],
+    liste: [["liste", "Sources"], ["target", "Ciblage de la recherche"]]
   };
-  VIEWS.target.t = "Créer une liste"; VIEWS.tpl.t = "Modèles de mails"; VIEWS.boites.t = "Expéditeurs"; VIEWS.clients.t = "Clients en place"; VIEWS.camp.s = "Toutes vos campagnes : interrupteur, réglage et résultats."; VIEWS.tpl.s = "Les mails de chaque campagne : quand ils partent, leur texte et leur aperçu."; VIEWS.settings.s = "Profil, rythme d'envoi, garde-fous et connexions.";
+  VIEWS.target.t = "Ciblage de la recherche"; VIEWS.target.s = "Les nouvelles entreprises que l'automate va chercher : métiers, tailles, zones."; VIEWS.tpl.t = "Modèles de mails"; VIEWS.boites.t = "Expéditeurs"; VIEWS.clients.t = "Clients en place"; VIEWS.camp.s = "Toutes vos campagnes : interrupteur, réglage et résultats."; VIEWS.tpl.s = "Les mails de chaque campagne : quand ils partent, leur texte et leur aperçu."; VIEWS.settings.s = "Profil, rythme d'envoi, garde-fous et connexions.";
   const boutons = {};
   nav.querySelectorAll(".nav-b").forEach(b => { boutons[b.dataset.view] = b; });
   const suite = document.createDocumentFragment();
@@ -4898,6 +5267,8 @@ document.addEventListener("mouseover", ev => { const t = ev.target.closest("[dat
     const nom = b.querySelector(".t");
     if (nom && NOMS[v]) nom.textContent = NOMS[v];
     if (v === "clients"){ const p = b.querySelector(".pill"); if (p) p.style.display = "none"; b.dataset.view = "contacts"; }
+    // « Créer une liste » ouvre la page des sources ; le formulaire de ciblage est son second onglet.
+    if (v === "target") b.dataset.view = "liste";
     suite.appendChild(b);
   };
   PLAN.forEach(([titre, vues]) => {
