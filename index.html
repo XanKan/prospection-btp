@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <!-- Mode clair / sombre, appliqué avant le premier affichage (clair par défaut). -->
-<script>(function(){var t="light",u="";try{var q=location.search;if(/[?&]v2\b/.test(q))localStorage.setItem("piloz_ui","v2");if(/[?&]v1\b/.test(q))localStorage.removeItem("piloz_ui");u=localStorage.getItem("piloz_ui")||"";if(localStorage.getItem("piloz_theme")==="dark")t="dark"}catch(e){}if(u==="v2"){t="dark";document.documentElement.dataset.ui="v2"}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t})();</script>
+<script>(function(){var t="light",u="v2",q=location.search,n=/[?&]v2\b/.test(q),a=!n&&/[?&]v1\b/.test(q);if(a)u="";try{if(n)localStorage.setItem("piloz_ui","v2");else if(a)localStorage.setItem("piloz_ui","v1");else if(localStorage.getItem("piloz_ui")==="v1")u="";if(localStorage.getItem("piloz_theme")==="dark")t="dark"}catch(e){}if(u==="v2"){t="dark";document.documentElement.dataset.ui="v2"}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t})();</script>
 <title>Piloz Prospection</title>
 <link rel="icon" type="image/png" href="https://piloz.fr/assets/icons/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -459,7 +459,8 @@
   .nav-b .pill.hot{background:#6d5ef8}
   .side-foot{color:#9a9bb0}
   .side-foot b{color:#fff}
-  .side-foot button{color:#d7d2ff}
+  .side-foot button,.side-foot a{color:#d7d2ff}
+.side-foot a{font-weight:700;font-size:.78rem;text-decoration:underline;white-space:nowrap}
   .side-foot .theme-b{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
   .side-foot .theme-b:hover{background:rgba(255,255,255,.14)}
   .nav-more{position:relative;flex:none}
@@ -642,7 +643,8 @@
   html[data-theme="dark"] .offre .tag{background:#6d5ef8}
 
   /* ================= NOUVELLE INTERFACE (21/12/2026) : <html data-ui="v2"> =================
-     Activée par ?v2 (gardé dans localStorage « piloz_ui »), retirée par ?v1. Sans ce choix, rien ne change.
+     Interface par défaut depuis le 21/12/2026 au soir. ?v1 garde l'ancienne sur ce navigateur (localStorage
+     « piloz_ui » = v1), ?v2 revient à la nouvelle.
      Fond sombre, violet, menu à gauche par groupes : la maquette validée le 21/12. */
   html[data-ui="v2"]{
     --ink:#f4f4f7; --ink-2:#d6d6e0; --ink-3:#2c2c36;
@@ -690,6 +692,7 @@
 
   /* Nouvelle interface, étape 2 : onglets, suivi des campagnes, suivi des leads, rapports. */
   html:not([data-ui="v2"]) .v2-only{display:none!important}
+  html[data-ui="v2"] .v1-only{display:none!important}
   html[data-ui="v2"] .v2-cache{display:none!important}
   .v2-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
   .v2-tab{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:600;font-size:.88rem}
@@ -908,6 +911,7 @@
     <div class="side-foot">
       <span class="lbl">Connecté en tant que</span><b id="whoami">—</b>
       <button type="button" class="theme-b" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      <a class="v1-only" href="?v2">Nouvelle interface</a>
       <button type="button" id="bLogout">Se déconnecter</button>
     </div>
   </aside>
