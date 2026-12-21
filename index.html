@@ -4312,8 +4312,18 @@ const STATUS = {
 const DAY_NAMES = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 const hm = t => String(t || "").slice(0, 5);
 
+// 21/12/2026 : l'API ne compte que la réserve de premiers mails BTP, arrêtés le 19/12. Avec la seule séquence
+// Ouvreurs, elle répondait « File vide » toute la journée : on regarde aussi son quota et les relances en file.
+function statutReel(d){
+  const max = Number(d.settings.ouvreurs_max || 0);
+  if (d.status !== "empty" || !max) return d.status;
+  if (Number(d.sentToday || 0) >= max) return "cap_reached";
+  return Number((d.counts || {}).queued_followups || 0) ? "running" : "empty";
+}
+
 async function loadState(){
   const data = await api("state");
+  data.status = statutReel(data);
   state = data;
   renderState();
   return data;
@@ -4335,7 +4345,7 @@ function renderState(){
   if (!state) return;
   const s = state.settings, c = state.counts, st = STATUS[state.status] || STATUS.paused;
   // Messages qui peuvent partir (revendeurs exclus tant que leur campagne est en pause) et réserve BTP.
-  const sendable = c.sendable ?? c.queued, reserve = c.queued_btp ?? c.queued;
+  const sendable = (c.sendable ?? c.queued) || Number(c.queued_followups || 0), reserve = c.queued_btp ?? c.queued;
   $("whoami").textContent = state.adminEmail || ""; $("bLogout").title = state.adminEmail ? "Connecté en tant que " + state.adminEmail : "";
   fillSenderFilter();
   $("pillQueue").textContent = fmt(c.queued);
@@ -4366,8 +4376,8 @@ function renderState(){
   if (state.status === "paused") sub = (s.pause_reason && !/manuellement/i.test(s.pause_reason) ? s.pause_reason + " " : "") + "Aucun message ne part tant que l'automate est en pause.";
   if (state.status === "off_hours") sub = "Les envois reprennent " + nextOpening(s) + ". " + fmt(sendable) + " message(s) en attente.";
   if (state.status === "off_day") sub = "Pas d'envoi aujourd'hui. Reprise " + nextOpening(s) + ".";
-  if (state.status === "cap_reached") sub = "Quota de " + fmt(state.capToday) + " messages atteint. Reprise " + nextOpening(s) + ".";
-  if (state.status === "empty") sub = "La réserve est vide : l'automate cherche de nouvelles entreprises selon votre ciblage (un passage toutes les 20 minutes au plus).";
+  if (state.status === "cap_reached") sub = "Quota de " + fmt(s.ouvreurs_max && state.sentToday < state.capToday ? s.ouvreurs_max : state.capToday) + " messages atteint pour aujourd'hui. Reprise " + nextOpening(s) + ".";
+  if (state.status === "empty") sub = s.ouvreurs_max ? "Rien à envoyer pour l'instant : la file se remplit toutes les 30 minutes." : "La réserve est vide : l'automate cherche de nouvelles entreprises selon votre ciblage (un passage toutes les 20 minutes au plus).";
   if (state.status === "setup") sub = "Trois éléments sont nécessaires avant le premier envoi :";
   $("heroS").textContent = sub;
 
