@@ -702,6 +702,78 @@
   .v2-carte:hover{border-color:#6d5ef8}
   .v2-carte span{font-size:.84rem;color:var(--muted)}
   .cp-nom{font-weight:700}
+  /* Nouvelle interface, étape 3 : interrupteurs, modèles par campagne, contacts, réglages par rubriques, nouvelle campagne. */
+  html[data-ui="v2"] .unit{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted)}
+  html[data-ui="v2"] .unit span{white-space:nowrap}
+  html[data-ui="v2"] .unit .inp{max-width:170px}
+  .cp-et{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .cp-act{white-space:nowrap}
+  .cp-tag{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--violet-dark);background:var(--violet-soft);border-radius:99px;padding:2px 8px;vertical-align:middle}
+  .md{display:grid;grid-template-columns:270px minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+  .md-liste{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:4px}
+  .md-g{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:8px;overflow:hidden}
+  .md-g summary{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-size:.86rem;list-style:none}
+  .md-g summary::-webkit-details-marker{display:none}
+  .md-g summary b{flex:1;min-width:0;font-weight:700}
+  .md-n{flex:none;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .md-n.on{color:var(--ok)}
+  .md-i{display:block;width:100%;text-align:left;padding:8px 12px;border-top:1px solid var(--line-2);background:transparent;color:var(--ink)}
+  .md-i:hover{background:var(--paper)}
+  .md-i.on{background:var(--violet-soft)}
+  .md-t{display:flex;align-items:center;gap:8px}
+  .md-t b{flex:1;min-width:0;font-size:.86rem;font-weight:600}
+  .md-t em{flex:none;font-style:normal;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+  .md-t em.on{color:var(--ok)} .md-t em.off{color:var(--muted)}
+  .md-s{display:block;font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+  .md-fam{font-size:.74rem;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .md-quand{font-size:.86rem;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;line-height:1.5}
+  .md-quand b{color:var(--ink)}
+  .md-ver{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .md-plus{margin-top:8px;font-size:.82rem;color:var(--muted)}
+  .md-plus summary{cursor:pointer}
+  .md-opt>summary{padding:14px 20px;cursor:pointer;font-weight:700;font-size:.9rem}
+  .md-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .md-anc{display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);margin-bottom:6px}
+  .md-anc:hover,.md-anc.on{border-color:#6d5ef8}
+  .md-anc b{display:block;font-size:.84rem}
+  .md-anc span{display:block;font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .md-vue{position:sticky;top:12px}
+  .ctl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .ctl li{display:flex;gap:9px;align-items:flex-start;font-size:.84rem;line-height:1.45;color:var(--ink-2)}
+  .ctl li i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--muted)}
+  .ctl .ctl-ok i{background:var(--ok)} .ctl .ctl-alerte i{background:var(--warn)} .ctl .ctl-erreur i{background:var(--danger)}
+  .ctl .ctl-erreur span{color:var(--danger)}
+  .ct{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+  .ct>.card{margin-top:0}
+  .ct-s{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink-2);font-size:.88rem;font-weight:600;margin-bottom:3px}
+  .ct-s:hover{background:var(--paper);color:var(--ink)}
+  .ct-s.on{background:var(--violet-soft);color:var(--violet-dark)}
+  .ct-l{cursor:pointer}
+  .ct-l:hover td{background:var(--paper)}
+  .rg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+  .rg-nav{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+  .rg .fields{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  .rg-corps>.card{margin-top:0}
+  .rg-corps>.card:not([hidden]) ~ .card:not([hidden]){margin-top:16px}
+  .rg-fins{margin-top:18px;border-top:1px solid var(--line-2);padding-top:14px}
+  .rg-fins summary{cursor:pointer;font-weight:700;font-size:.88rem}
+  .rg-verrou,.rg-liens{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .rg-verrou li,.rg-liens li{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .rg-verrou svg{flex:none;color:var(--muted)}
+  .rg-verrou div,.rg-liens div{flex:1;min-width:0}
+  .rg-verrou b,.rg-liens b{display:block;font-size:.88rem}
+  .rg-verrou span,.rg-liens div span{display:block;font-size:.8rem;color:var(--muted);margin-top:1px}
+  .nv-tete{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .nv-nom{flex:1;min-width:220px;font-weight:700;font-size:1rem}
+  .nv-pas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .nv-p{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:600;font-size:.88rem}
+  .nv-p i{font-style:normal;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line-2);font-size:.78rem;font-weight:800}
+  .nv-p.on{border-color:#6d5ef8;color:var(--violet-dark);background:var(--violet-soft)}
+  .nv-p.on i{background:#6d5ef8;color:#fff}
+  .nv-mails{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .nv-bas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  @media (max-width:1250px){.md{grid-template-columns:250px minmax(0,1fr)}.md-vue{grid-column:1/-1;position:static}}
+  @media (max-width:860px){.md,.ct,.rg{grid-template-columns:minmax(0,1fr)}.ct>.card,.rg-corps{min-width:0}.md-liste,.rg-nav{position:static;max-height:none}}
   .kb{display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px}
   .kb-col{flex:1 1 0;min-width:156px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px}
   .kb-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
@@ -817,7 +889,7 @@
       <button class="nav-b" data-view="boites"><span class="t">Boîtes d'envoi</span><span class="pill num" id="pillBoites" hidden>0</span></button>
       <button class="nav-b" data-view="settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="t">Réglages</span></button>
       <button class="nav-b v2-only" data-view="assistant"><span class="t">Assistant</span><span class="pill tot">Bientôt</span></button>
-      <button class="nav-b v2-only" data-view="nouvelle"><span class="t">Nouvelle campagne</span><span class="pill tot">Bientôt</span></button>
+      <button class="nav-b v2-only" data-view="nouvelle"><span class="t">Nouvelle campagne</span><span class="pill tot" id="pillNouvelle">Bientôt</span></button>
       <button class="nav-b v2-only" data-view="camp"><span class="t">Suivi des campagnes</span></button>
       <button class="nav-b v2-only" data-view="leads"><span class="t">Suivi des leads</span></button>
       <button class="nav-b v2-only" data-view="rapports"><span class="t">Rapports</span></button>
@@ -1392,14 +1464,15 @@
           </form>
         </div>
 
-        <div class="card" style="margin-top:16px">
+        <div class="card v2-cache" style="margin-top:16px">
           <div class="card-h"><h2>Messages prospecteurs</h2><span class="sub">premier contact, relance 1 et relance 2 : rien ne part tant que la campagne est en pause</span></div>
           <div class="card-b">
             <p class="note">Ces modèles ne servent qu'aux prospecteurs ; les mails aux artisans sont dans l'écran Messages. Les relances partent dans le fil du premier message, en « Re : », à ceux qui ont ouvert sans répondre. Quand un prospecteur répond « partenaire », créez-le comme revendeur dans l'admin avec une remise de 40 %.</p>
             <p class="note">Variable propre aux prestataires informatiques (codes informatiques seulement) : <code class="k">{logiciels}</code>, les logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide quand aucun nom précis n'a été lu : prévoyez un texte de repli, par exemple <code class="k">{logiciels|des logiciels de gestion}</code>. Les autres variables (<code class="k">{bonjour}</code>, <code class="k">{prenom}</code>, <code class="k">{entreprise}</code>, <code class="k">{ville}</code>…) fonctionnent comme pour le BTP.</p>
           </div>
         </div>
-        <div id="rvTplHost" style="margin-top:16px"></div>
+        <div id="rvTplHost" class="v2-cache" style="margin-top:16px"></div>
+        <p class="note v2-only" style="margin-top:16px">Les mails aux prospecteurs s'écrivent avec les autres : <button type="button" class="b b-out b-xs" data-md-aller="prospecteurs:initial">Modèles de mails</button></p>
 
         <div class="card" style="margin-top:16px">
           <div class="card-h"><h2>Prospects en file</h2><span class="sub" id="rvQCount"></span>
@@ -1416,8 +1489,9 @@
 
       <!-- ==================== MESSAGES ==================== -->
       <section class="view" id="v-tpl">
-        <p class="note" style="margin:0 0 12px">Ici, les mails aux artisans : la séquence ouvreurs et les réponses automatiques. Les mails aux prospecteurs sont dans l'écran <button type="button" class="b b-out b-xs" data-go="revendeurs">Prospecteurs</button>.</p>
-        <div id="tplHost">
+        <p class="note v2-cache" style="margin:0 0 12px">Ici, les mails aux artisans : la séquence ouvreurs et les réponses automatiques. Les mails aux prospecteurs sont dans l'écran <button type="button" class="b b-out b-xs" data-go="revendeurs">Prospecteurs</button>.</p>
+        <div class="md v2-only" id="mdEcran"><div class="md-liste" id="mdListe"></div><div class="md-edit" id="mdEdit"></div><div class="md-vue" id="mdVue"></div></div>
+        <div id="tplHost" class="v2-cache">
         <!-- L'éditeur est partagé : il passe dans l'écran Revendeurs pour les modèles de cette campagne. -->
         <div class="tpl-wrap" id="tplWrap">
           <div>
@@ -1524,7 +1598,8 @@
                 <label class="cb"><input type="checkbox" value="relance11">Ouvreurs 1</label>
                 <label class="cb"><input type="checkbox" value="relance12">Ouvreurs 2</label>
                 <label class="cb"><input type="checkbox" value="relance13">Ouvreurs 3</label>
-                <label class="cb"><input type="checkbox" value="negoce">Mail négoce</label>
+                <label class="cb v2-cache"><input type="checkbox" value="negoce">Mail négoce</label>
+                <label class="cb"><input type="checkbox" value="campagne">Campagne sur mesure</label>
               </div>
             </div>
             <div class="fg">
@@ -1558,7 +1633,7 @@
                 <label><input type="radio" name="lCampSeg" value="btp"> BTP</label>
                 <label><input type="radio" name="lCampSeg" value="revendeur"> Revendeurs</label>
                 <label><input type="radio" name="lCampSeg" value="espace"> Comptes prêts</label>
-                <label><input type="radio" name="lCampSeg" value="negoce"> Négoces</label>
+                <label class="v2-cache"><input type="radio" name="lCampSeg" value="negoce"> Négoces</label>
               </div>
             </div>
             <section id="espacePanel" class="espace-panel" hidden>
@@ -1741,12 +1816,26 @@
       </section>
 
       <!-- ==================== NOUVELLE INTERFACE : SUIVI DES CAMPAGNES ==================== -->
+      <!-- ==================== NOUVELLE INTERFACE : CONTACTS ==================== -->
+      <section class="view" id="v-contacts">
+        <div class="ct">
+          <div class="card"><div class="card-b" id="ctSeg"></div></div>
+          <div class="card">
+            <div class="card-h"><h2 id="ctTitre">Tous les contacts</h2><span class="sub" id="ctCompte"></span>
+              <div class="right"><select class="inp" id="ctTaille" style="width:190px" aria-label="Taille de l'entreprise"><option value="">Toutes les tailles</option><option value="petites">5 salariés et moins</option><option value="grandes">6 salariés et plus</option></select><input class="inp" type="search" id="ctCherche" placeholder="Entreprise, adresse, SIREN ou ville" style="width:270px" aria-label="Chercher un contact"></div></div>
+            <div class="card-b" style="padding-top:12px;padding-bottom:6px"><p class="note" id="ctExpl"></p></div>
+            <div class="tscroll"><table><thead><tr><th style="min-width:220px">Entreprise</th><th>Contact</th><th style="width:100px">Taille</th><th class="num" style="width:160px">Mails reçus</th><th style="width:120px">Dernier mail</th><th style="width:110px">Signe</th></tr></thead><tbody id="ctBody"><tr><td colspan="6" class="empty">Chargement…</td></tr></tbody></table></div>
+            <div class="pager" id="ctPager"></div>
+          </div>
+        </div>
+      </section>
+
       <section class="view" id="v-camp">
         <div class="v2-bar"><div class="v2-per" id="cpPer"></div><span class="note" id="cpMaj"></span></div>
         <div class="kpis" id="cpKpis" style="margin-top:0"></div>
         <div class="card" style="margin-top:16px">
-          <div class="card-h"><h2>Toutes les campagnes</h2><span class="sub">chaque famille de mails automatiques, avec son état et ses résultats</span><div class="right"><button type="button" class="b b-out b-xs" data-go="settings">Rythme et pause</button><button type="button" class="b b-out b-xs" data-go="seq">Qui reçoit quoi</button></div></div>
-          <div class="tscroll"><table><thead><tr><th style="min-width:250px">Campagne</th><th style="width:150px">État</th><th class="num" style="width:90px">Envoyés</th><th class="num" style="width:84px">Ouverts</th><th class="num" style="width:70px">Clics</th><th class="num" style="width:90px">Réponses</th><th class="num" style="width:90px">Comptes</th><th style="width:170px"></th></tr></thead><tbody id="cpBody"><tr><td colspan="8" class="empty">Chargement…</td></tr></tbody></table></div>
+          <div class="card-h"><h2>Toutes les campagnes</h2><span class="sub">chacune a son interrupteur, son réglage et ses résultats</span><div class="right"><button type="button" class="b b-main b-xs" data-go="nouvelle">+ Nouvelle campagne</button><button type="button" class="b b-out b-xs" data-go="seq">Qui reçoit quoi</button></div></div>
+          <div class="tscroll"><table><thead><tr><th style="min-width:250px">Campagne</th><th style="width:210px">État</th><th class="num" style="width:90px">Envoyés</th><th class="num" style="width:84px">Ouverts</th><th class="num" style="width:70px">Clics</th><th class="num" style="width:90px">Réponses</th><th class="num" style="width:90px">Comptes</th><th style="width:220px"></th></tr></thead><tbody id="cpBody"><tr><td colspan="8" class="empty">Chargement…</td></tr></tbody></table></div>
           <div class="card-b" style="padding-top:10px"><p class="note" id="cpNote"></p></div>
         </div>
       </section>
@@ -1780,21 +1869,9 @@
         </div>
       </section>
 
-      <!-- ==================== NOUVELLE INTERFACE : NOUVELLE CAMPAGNE (orientation) ==================== -->
+      <!-- ==================== NOUVELLE INTERFACE : NOUVELLE CAMPAGNE ==================== -->
       <section class="view" id="v-nouvelle">
-        <div class="card">
-          <div class="card-h"><h2>Ce que vous pouvez déjà faire</h2><span class="sub">les campagnes actuelles se règlent ici</span></div>
-          <div class="card-b v2-choix">
-            <button type="button" class="v2-carte" data-go="tpl"><b>Changer les mails d'une campagne</b><span>Écrire, tester et activer les modèles.</span></button>
-            <button type="button" class="v2-carte" data-go="target"><b>Changer la cible</b><span>Métiers, tailles et zones que l'automate va chercher.</span></button>
-            <button type="button" class="v2-carte" data-go="settings"><b>Changer le rythme</b><span>Mails par jour, créneaux, pause.</span></button>
-            <button type="button" class="v2-carte" data-go="seq"><b>Voir qui reçoit quoi</b><span>L'ordre des envois et les limites en service.</span></button>
-          </div>
-        </div>
-        <div class="card" style="margin-top:16px">
-          <div class="card-h"><h2>À venir</h2><span class="badge queued">Bientôt</span></div>
-          <div class="card-b"><p class="note">Créer une campagne sur mesure : choisir une liste, enchaîner des mails et des délais, poser des conditions (a ouvert, a cliqué). Cette partie demande un travail côté serveur et arrive dans une prochaine étape.</p></div>
-        </div>
+        <div id="nvEcran"><p class="note">Chargement…</p></div>
       </section>
 
       <!-- ==================== NOUVELLE INTERFACE : ASSISTANT (orientation) ==================== -->
@@ -3264,7 +3341,8 @@ const VIEWS = {
   camp:     { t:"Suivi des campagnes", s:"Toutes vos campagnes automatiques, leur état et leurs résultats." },
   leads:    { t:"Suivi des leads", s:"Chaque contact avance tout seul, du premier signe d'intérêt au client." },
   rapports: { t:"Rapports", s:"Du premier mail au compte créé : ce qui part, ce qui marche, où l'on perd les gens." },
-  nouvelle: { t:"Nouvelle campagne", s:"Modifier une campagne en service, et bientôt en créer une sur mesure." },
+  nouvelle: { t:"Nouvelle campagne", s:"Une liste de contacts, un à cinq mails, un rythme par jour : votre campagne sur mesure." },
+  contacts: { t:"Contacts", s:"Les entreprises contactées, par segment : qui a ouvert, cliqué, répondu." },
   assistant: { t:"Assistant", s:"Ce que l'outil fait tout seul, et bientôt ce que vous pourrez lui demander." },
   auto:     { t:"Tableau de bord", s:"Recherche d'entreprises et envoi des e-mails de prospection, en continu et sans intervention." },
   negoces:  { t:"Négoces", s:"Les négoces partenaires de l'offre comptoir : mail de proposition, flyers au comptoir et classement du petit-déjeuner." },
@@ -3309,11 +3387,13 @@ function showView(v){
   if (v === "tests") OPT.monter();
   if (v === "instagram") INSTA.monter();
   if (v === "log"){ fillLogFacets(); fillViews(); }
-  if (v === "tpl") mountTplEditor("btp");
+  if (v === "tpl"){ mountTplEditor("btp"); if (EST_V2) MD.ouvrir(); }
   if (v === "revendeurs"){ mountTplEditor("revendeur"); renderRevendeurs(); RV.page = 1; loadRvQueue(); }
-  if (v === "settings") fillSettings();
+  if (v === "settings"){ fillSettings(); RG.remplir(); }
   if (v === "seq") renderSeq();
   if (v === "camp") CAMP.charger();
+  if (v === "contacts") CT.charger();
+  if (v === "nouvelle") NV.charger();
   if (v === "leads") LEADS.charger();
   if (v === "rapports") RAPPORTS.charger();
   if (window.V2) window.V2.apres(v);
@@ -3336,57 +3416,104 @@ const v2Periodes = (attr, cur) => V2_PERIODES.map(([j, l]) => '<button type="but
 const v2Part = (a, b) => b ? (a / b * 100 < 10 ? (Math.round(a / b * 1000) / 10).toString().replace(".", ",") : String(Math.round(a / b * 100))) + " %" : "—";
 const v2Kpi = (lab, val, petit) => '<div class="kpi"><div class="lab">' + esc(lab) + '</div><div class="val">' + val + (petit ? " <small>" + esc(petit) + "</small>" : "") + "</div></div>";
 
+/* ============================================================
+   NOUVELLE INTERFACE, étape 3 (21/12/2026) : une campagne = une famille de mails. Cette liste sert au suivi
+   des campagnes (états, interrupteurs, réglages) et à l'écran des modèles (un mail = une étape d'une campagne).
+   ============================================================ */
+const EST_V2 = document.documentElement.dataset.ui === "v2";
+// Ce que le serveur sait faire (liste de contacts, interrupteurs et campagnes sur mesure).
+const capa = k => !!(state && state.capacites && state.capacites[k]);
+// [clé, nom, à qui, interrupteur] ; interrupteur : famille du moteur, « @… » pour un réglage existant, vide s'il n'y en a pas.
+const FAMILLES = [
+  ["petites", "Petites entreprises, compte gratuit", "5 salariés et moins qui ont déjà ouvert un mail : 3 mails, 10 jours d'écart", "ouvreurs_petites"],
+  ["business", "6 salariés et plus, essai Business", "6 salariés et plus qui ont déjà ouvert un mail : 3 mails, 10 jours d'écart", "ouvreurs_business"],
+  ["prospecteurs", "Prospecteurs", "Commerciaux indépendants : premier mail et 2 relances", "@prospecteurs"],
+  ["premier", "Premier mail", "Nouvelles entreprises trouvées par la recherche", "@premier"],
+  ["relances", "Relances 1 et 2", "Ont ouvert le premier mail sans répondre", "relances"],
+  ["chaude", "Relance chaude", "3 ouvertures ou un clic, puis plus rien", "chaude"],
+  ["tous", "Relance pour tous", "N'ont ni ouvert ni cliqué le premier mail", "tous"],
+  ["inscription", "Rappel d'inscription", "Ont vu la page d'inscription sans créer de compte", "inscription"],
+  ["recontact", "Recontact à 3 mois", "Ont cliqué « Pas le bon moment »", ""],
+  ["espace", "Espace prêt", "Prospects pour qui un espace Piloz a été préparé", ""],
+  ["demo", "Après la démo", "Visiteurs qui ont demandé la démo", ""],
+  ["personne", "Bonne personne", "Adresse indiquée par l'entreprise ou par un message d'absence", ""]
+];
+// Chaque mail d'une campagne : [famille, type, secteur, campagne, nom, quand il part, bouton attendu dans le texte].
+const MAILS = [
+  ["petites", "ouvreurs1", "petite", "btp", "Mail 1", "Premier mail de la série, dès que le contact y entre. Nouvelle conversation, avec son propre objet.", "lien_compte_gratuit"],
+  ["petites", "ouvreurs2", "petite", "btp", "Mail 2", "10 jours après le mail 1, si le contact n'a pas répondu. Nouvelle conversation.", "lien_compte_gratuit"],
+  ["petites", "ouvreurs3", "petite", "btp", "Mail 3", "10 jours après le mail 2. C'est le dernier de la série.", "lien_compte_gratuit"],
+  ["business", "ouvreurs1", "", "btp", "Mail 1", "Premier mail de la série, dès que le contact y entre. Nouvelle conversation, avec son propre objet.", "lien_mois_offert"],
+  ["business", "ouvreurs2", "", "btp", "Mail 2", "10 jours après le mail 1, si le contact n'a pas répondu. Nouvelle conversation.", "lien_mois_offert"],
+  ["business", "ouvreurs3", "", "btp", "Mail 3", "10 jours après le mail 2. C'est le dernier de la série.", "lien_mois_offert"],
+  ["prospecteurs", "initial", "", "revendeur", "Premier mail", "Dès qu'un commercial indépendant entre dans la file des prospecteurs.", ""],
+  ["prospecteurs", "relance1", "", "revendeur", "Relance 1", "Quelques jours après le premier mail, en réponse à celui-ci, s'il n'a pas répondu.", ""],
+  ["prospecteurs", "relance2", "", "revendeur", "Relance 2", "Dernière relance, en réponse au premier mail.", ""],
+  ["premier", "initial", "", "btp", "Premier mail", "À chaque nouvelle entreprise trouvée par la recherche, dans l'ordre de la file.", "lien_mois_offert"],
+  ["relances", "relance1", "", "btp", "Relance 1", "En réponse au premier mail, quelques jours après, à ceux qui l'ont ouvert sans répondre.", "lien_mois_offert"],
+  ["relances", "relance2", "", "btp", "Relance 2", "Dernière relance, en réponse au premier mail.", "lien_mois_offert"],
+  ["chaude", "chaude", "", "btp", "Relance chaude", "Un seul mail, en réponse au premier, aux contacts très intéressés (3 ouvertures ou un clic) restés silencieux. Il remplace les relances 1 et 2.", "lien_mois_offert"],
+  ["tous", "relance_tous", "", "btp", "Relance pour tous", "Une seule relance, quelques jours après le premier mail, à ceux qui ne l'ont ni ouvert ni cliqué. Elle part d'une autre boîte.", "lien_mois_offert"],
+  ["inscription", "rappel_inscription", "", "btp", "Rappel d'inscription", "Le lendemain d'une visite de la page d'inscription sans création de compte. Ne parlez pas de la visite.", "lien_mois_offert"],
+  ["inscription", "hesitation", "", "btp", "Question « Qu'est-ce qui vous a fait hésiter ? »", "5 jours après le rappel resté sans suite. Nouvelle conversation, signée de vous, sans vidéo.", ""],
+  ["recontact", "recontact", "", "btp", "Recontact", "3 mois après un clic sur « Pas le bon moment ? Recontactez-moi dans 3 mois ». Un seul mail, puis plus rien.", "lien_mois_offert"],
+  ["espace", "espace", "", "btp", "Votre espace est prêt", "Quand un espace Piloz a été préparé au nom du prospect.", "lien_espace"],
+  ["espace", "espace_rappel", "", "btp", "Rappel", "Quelques jours après, si l'espace n'a pas été activé.", "lien_espace"],
+  ["demo", "demo", "", "btp", "Après la démo", "Juste après une demande de démo sur le site.", ""],
+  ["demo", "relance_demo", "", "btp", "Relance", "En réponse au mail de démo, s'il n'a jamais été ouvert.", ""],
+  ["personne", "transmis", "", "btp", "À la bonne personne", "À la personne qu'une entreprise nous a indiquée par le lien « Indiquez-nous la bonne personne ».", "lien_mois_offert"],
+  ["personne", "absence", "", "btp", "Au contact d'un message d'absence", "À l'adresse qu'un message d'absence automatique donne à la place du prospect. Sans prénom.", "lien_mois_offert"],
+  ["clients", "client", "", "btp", "Mail de prise en main", "Envoyé à la main, depuis Contacts puis Clients en place, aux nouveaux comptes Piloz.", ""]
+];
+// Modèle des petites entreprises : son secteur le dit ; sans cette information (ancien serveur), le texte et le nom.
+const tplPetite = t => capa("modeles_secteur") ? t.secteur === "petite"
+  : t.secteur === "petite" || /\{lien_compte_gratuit\}/.test(String(t.body || "")) || /petites? entreprises?/i.test(String(t.name || ""));
+function familleDe(t){
+  const k = t.kind || "initial";
+  if (tplCampaignOf(t) === "revendeur") return "prospecteurs";
+  if (/^ouvreurs/.test(k)) return tplPetite(t) ? "petites" : "business";
+  if (k === "initial") return "premier";
+  if (k === "relance1" || k === "relance2") return "relances";
+  if (k === "chaude") return "chaude";
+  if (k === "relance_tous") return "tous";
+  if (k === "rappel_inscription" || k === "hesitation") return "inscription";
+  if (k === "recontact") return "recontact";
+  if (k === "espace" || k === "espace_rappel") return "espace";
+  if (k === "demo" || k === "relance_demo") return "demo";
+  if (k === "transmis" || k === "absence") return "personne";
+  return k === "client" ? "clients" : "";
+}
+
 /* ---------- Suivi des campagnes ---------- */
 const CAMP = (() => {
-  let jours = 7;
+  let jours = 7, perso = null, derniers = null;
   const garde = {};
-  // Une campagne = une famille de mails automatiques : [clé, nom, à qui, écran des modèles].
-  const DEF = [
-    ["petites", "Petites entreprises, compte gratuit", "Ouvreurs de 5 salariés et moins : 3 mails, 10 jours d'écart", "tpl"],
-    ["business", "6 salariés et plus, essai Business", "Ouvreurs de 6 salariés et plus : 3 mails, 10 jours d'écart", "tpl"],
-    ["prospecteurs", "Prospecteurs", "Commerciaux indépendants : premier mail et 2 relances", "revendeurs"],
-    ["negoces", "Négoces", "Négoces partenaires de l'offre comptoir", "negoces"],
-    ["premier", "Premier mail", "Nouveaux prospects BTP du ciblage", "tpl"],
-    ["relances", "Relances 1 et 2", "Prospects qui ont ouvert ou cliqué, sans réponse", "tpl"],
-    ["chaude", "Relance chaude", "3 ouvertures ou un clic, puis plus rien", "tpl"],
-    ["tous", "Relance pour tous", "Ni ouvert ni cliqué le premier mail", "tpl"],
-    ["inscription", "Rappel d'inscription et hésitation", "Ont vu la page d'inscription sans aller au bout", "tpl"],
-    ["recontact", "Recontact à 3 mois", "Ont cliqué « Pas le bon moment »", "tpl"],
-    ["espace", "Espace prêt et son rappel", "Prospects pour qui un espace Piloz a été préparé", "tpl"],
-    ["demo", "Après la démo", "Visiteurs qui ont demandé la démo", "tpl"],
-    ["personne", "Bonne personne et contact d'absence", "Adresse indiquée par l'entreprise ou par un message d'absence", "tpl"]
-  ];
-  const petite = t => t.secteur === "petite" || /\{lien_compte_gratuit\}/.test(String(t.body || "")) || /petites? entreprises?/i.test(String(t.name || ""));
-  function famille(t){
-    const k = t.kind || "initial";
-    if (tplCampaignOf(t) === "revendeur") return "prospecteurs";
-    if (/^ouvreurs/.test(k)) return petite(t) ? "petites" : "business";
-    if (k === "initial") return "premier";
-    if (k === "relance1" || k === "relance2") return "relances";
-    if (k === "chaude") return "chaude";
-    if (k === "relance_tous") return "tous";
-    if (k === "rappel_inscription" || k === "hesitation") return "inscription";
-    if (k === "recontact") return "recontact";
-    if (k === "espace" || k === "espace_rappel") return "espace";
-    if (k === "demo" || k === "relance_demo") return "demo";
-    if (k === "transmis" || k === "absence") return "personne";
-    return "";   // « client » : mails aux clients, hors prospection
+  // Familles qui s'arrêtent quand les campagnes de suivi sont coupées dans les réglages.
+  const SUIVI = ["petites", "business", "relances", "chaude", "tous", "inscription", "recontact"];
+  const REGLABLE = ["petites", "business", "relances", "tous", "premier", "prospecteurs"];
+  const eteintes = () => (state && state.settings && state.settings.campagnes_eteintes) || [];
+  // true : allumée ; false : éteinte ; null : pas d'interrupteur (elle répond à une action du prospect).
+  function allumee(inter, st){
+    if (!inter) return null;
+    if (inter === "@prospecteurs") return !st.reseller_paused;
+    if (inter === "@premier") return !!st.autopilot;
+    return capa("campagnes") ? !eteintes().includes(inter) : null;
   }
-  // État d'une campagne : les réglages d'abord, puis ce qui est vraiment parti sur 7 jours.
-  function etat(cle, st, actifs, partis7){
+  // État d'une campagne : l'interrupteur et les réglages d'abord, puis ce qui est vraiment parti sur 7 jours.
+  function etat(cle, on, st, actifs, partis7){
     if (st.paused) return ["failed", "Automate en pause", 2];
-    if ((cle === "petites" || cle === "business") && !Number(st.ouvreurs_max || 0)) return ["off", "À l'arrêt", 2];
-    if (cle === "tous" && !Number(st.relance_tous_max || 0)) return ["off", "À l'arrêt", 2];
-    if (cle === "prospecteurs" && st.reseller_paused) return ["off", "En pause", 2];
-    if (cle === "negoces") return st.negoces_auto_actif ? ["sent", "En marche", 0] : ["off", "À l'arrêt", 2];
-    if (!actifs) return ["off", "Aucun modèle actif", 2];
+    if (on === false) return ["off", "Éteinte", 2];
+    if (SUIVI.includes(cle) && st.followup_enabled === false) return ["off", "Suivi coupé dans les réglages", 2];
+    if ((cle === "petites" || cle === "business") && !Number(st.ouvreurs_max || 0)) return ["off", "0 mail par jour", 2];
+    if (cle === "tous" && !Number(st.relance_tous_max || 0)) return ["off", "0 mail par jour", 2];
+    if (!actifs) return ["off", "Aucun mail actif", 2];
     return partis7 > 0 ? ["sent", "En marche", 0] : ["queued", "En veille", 1];
   }
   function rythme(cle, st){
     if (cle === "petites" || cle === "business") return Number(st.ouvreurs_max || 0) ? "au plus " + fmt(st.ouvreurs_max) + " par jour pour les deux tailles" : "";
     if (cle === "prospecteurs") return st.reseller_daily_max ? "au plus " + fmt(st.reseller_daily_max) + " par jour" : "";
-    if (cle === "negoces") return st.negoces_auto_actif && st.negoces_auto_par_jour ? "au plus " + fmt(st.negoces_auto_par_jour) + " par jour" : "";
     if (cle === "tous") return Number(st.relance_tous_max || 0) ? "au plus " + fmt(st.relance_tous_max) + " par jour" : "";
+    if (cle === "relances") return "après " + fmt(st.followup1_days || 0) + " puis " + fmt(st.followup2_days || 0) + " jours";
     return "";
   }
   const somme = list => {
@@ -3403,45 +3530,862 @@ const CAMP = (() => {
     garde[j] = { t: Date.now(), d };
     return d;
   }
+  // Campagnes sur mesure : leur liste et leurs chiffres (vide tant que le serveur ne les connaît pas).
+  async function sur_mesure(force){
+    if (!capa("campagnes")) return { disponible: false, campagnes: [] };
+    if (perso && !force) return perso;
+    try { perso = await api("campagnes.list"); } catch(e){ if (e.code === "session") throw e; perso = { disponible: false, campagnes: [] }; }
+    return perso;
+  }
   async function charger(force){
     $("cpPer").innerHTML = v2Periodes("cp", jours);
     if (!state){ try { await loadState(); } catch(e){ return; } }
     if (!garde[jours]) $("cpBody").innerHTML = '<tr><td colspan="8" class="empty">Chargement…</td></tr>';
-    let per, sem;
-    try { per = await stats(jours, force); sem = jours === 7 ? per : await stats(7, force); }
+    let per, sem, sm;
+    try { [per, sm] = await Promise.all([stats(jours, force), sur_mesure(force)]); sem = jours === 7 ? per : await stats(7, force); }
     catch(e){ if (e.code === "session") return; $("cpBody").innerHTML = '<tr><td colspan="8" class="empty">' + esc(e.message || "Chiffres indisponibles pour l'instant.") + "</td></tr>"; return; }
-    rendre(per, sem);
+    derniers = [per, sem];
+    rendre(per, sem, sm);
   }
-  function rendre(per, sem){
+  const redessiner = () => { if (derniers) rendre(derniers[0], derniers[1], perso || { campagnes: [] }); };
+  const ETATS_SM = { brouillon: ["queued", "Brouillon", 1], active: ["sent", "En marche", 0], pause: ["off", "En pause", 2], terminee: ["off", "Terminée", 3] };
+  const SIGNES_SM = { tous: "tous les contacts déjà écrits", ouvert: "ont ouvert", clic: "ont cliqué", jamais: "n'ont jamais ouvert" };
+  function rendre(per, sem, sm){
     const st = state.settings || {}, tous = state.templates || [];
     const parId = {}, parNom = {};
     tous.forEach(t => { parId[t.id] = t; parNom[t.name] = t; });
-    const ranger = rows => { const m = {}; rows.forEach(r => { const ref = parId[r.id] || parNom[r.name] || {}; const fam = famille({ ...ref, ...r, body: ref.body, secteur: ref.secteur ?? r.secteur, campaign: ref.campaign ?? r.campaign }); if (fam) (m[fam] = m[fam] || []).push(r); }); return m; };
+    const ranger = rows => { const m = {}; rows.forEach(r => { const ref = parId[r.id] || parNom[r.name] || {}; const fam = familleDe({ ...ref, ...r, body: ref.body, secteur: ref.secteur ?? r.secteur, campaign: ref.campaign ?? r.campaign }); if (fam) (m[fam] = m[fam] || []).push(r); }); return m; };
     const P = ranger(per), S = ranger(sem);
     const total = { envoyes: 0, clics: 0, reponses: 0, comptes: 0 };
-    const lignes = DEF.map(([cle, nom, qui, ecran]) => {
+    const inter = (attr, cle, on, titre) => '<label class="swi cp-sw" title="' + esc(titre) + '"><input type="checkbox" ' + attr + '="' + esc(cle) + '"' + (on ? " checked" : "") + "><i></i></label>";
+    // Campagnes sur mesure d'abord : ce sont celles que vous avez créées.
+    const lignesSm = (sm.campagnes || []).map(c => {
+      const z = c.stats || {}, a = c.audience || {}, [badge, lib, rang] = ETATS_SM[c.etat] || ETATS_SM.brouillon;
+      if (c.etat !== "brouillon"){ total.envoyes += Number(z.envoyes || 0); total.clics += Number(z.clics || 0); total.reponses += Number(z.reponses || 0); total.comptes += Number(z.comptes || 0); }
+      const qui = (c.etat === "brouillon" ? "Liste : " + (SIGNES_SM[a.signe] || SIGNES_SM.tous) : fmt(c.contacts) + " contact" + (Number(c.contacts) > 1 ? "s" : "")) +
+        " · " + (c.etapes || []).length + " mail" + ((c.etapes || []).length > 1 ? "s" : "") + " · au plus " + fmt(c.max_jour) + " par jour";
+      const html = '<tr><td><div class="cp-nom">' + esc(c.nom) + ' <span class="cp-tag">sur mesure</span></div><div class="meta">' + esc(qui) + "</div></td>" +
+        '<td><div class="cp-et">' + (c.etat === "active" || c.etat === "pause" ? inter("data-cp-sm", c.id, c.etat === "active", "Mettre en pause ou reprendre") : "") + '<span class="badge ' + badge + '">' + esc(lib) + "</span></div></td>" +
+        (c.etat === "brouillon" ? '<td class="num" colspan="5"><span class="meta">pas encore lancée</span></td>'
+          : '<td class="num">' + fmt(z.envoyes) + '</td><td class="num">' + v2Part(Number(z.ouverts || 0), Number(z.envoyes || 0)) + '</td><td class="num">' + fmt(z.clics) + '</td><td class="num">' + fmt(z.reponses) + '</td><td class="num">' + fmt(z.comptes) + "</td>") +
+        '<td><button type="button" class="b b-out b-xs" data-nv-ouvrir="' + esc(c.id) + '">Ouvrir</button></td></tr>';
+      return { rang: rang - 0.5, html };
+    });
+    const lignes = FAMILLES.map(([cle, nom, qui, interCle]) => {
       const z = somme(P[cle]), z7 = somme(S[cle]);
-      const actifs = tous.filter(t => t.active && !t.archived_at && famille(t) === cle).map(t => t.name);
-      const [badge, lib, rang] = etat(cle, st, actifs.length, z7.envoyes);
+      const actifs = tous.filter(t => t.active && !t.archived_at && familleDe(t) === cle).length;
+      const on = allumee(interCle, st);
+      const [badge, lib, rang] = etat(cle, on, st, actifs, z7.envoyes);
       total.envoyes += z.envoyes; total.clics += z.clics; total.reponses += z.reponses; total.comptes += z.comptes;
-      const sans = cle === "negoces";   // les négoces ont leur propre écran et leurs propres chiffres
       const r = rythme(cle, st);
+      const premierMail = MAILS.find(m => m[0] === cle);
       const html = '<tr><td><div class="cp-nom">' + esc(nom) + '</div><div class="meta">' + esc(qui) + (r ? " · " + esc(r) : "") + "</div>" +
-        (sans ? "" : '<div class="meta">' + (actifs.length ? "Modèles actifs : " + actifs.map(esc).join(" · ") : "Aucun modèle actif") + "</div>") + "</td>" +
-        '<td><span class="badge ' + badge + '">' + esc(lib) + "</span></td>" +
-        (sans ? '<td class="num" colspan="5"><span class="meta">chiffres dans l\'écran Négoces</span></td>'
-          : '<td class="num">' + fmt(z.envoyes) + '</td><td class="num">' + v2Part(z.om, z.em) + '</td><td class="num">' + fmt(z.clics) + '</td><td class="num">' + fmt(z.reponses) + '</td><td class="num">' + fmt(z.comptes) + "</td>") +
-        '<td><button type="button" class="b b-out b-xs" data-go="' + ecran + '">' + (ecran === "tpl" ? "Modèles" : "Ouvrir") + '</button> <button type="button" class="b b-out b-xs" data-go="log">Envois</button></td></tr>';
+        '<div class="meta">' + (actifs ? fmt(actifs) + " mail" + (actifs > 1 ? "s" : "") + " actif" + (actifs > 1 ? "s" : "") : "Aucun mail actif") + "</div></td>" +
+        '<td><div class="cp-et">' + (on === null ? "" : inter("data-cp-sw", cle, on, "Allumer ou éteindre cette campagne")) + '<span class="badge ' + badge + '">' + esc(lib) + "</span></div>" +
+        (on === null && !interCle ? '<div class="meta">se déclenche toute seule</div>' : "") + "</td>" +
+        '<td class="num">' + fmt(z.envoyes) + '</td><td class="num">' + v2Part(z.om, z.em) + '</td><td class="num">' + fmt(z.clics) + '</td><td class="num">' + fmt(z.reponses) + '</td><td class="num">' + fmt(z.comptes) + "</td>" +
+        '<td class="cp-act">' + (REGLABLE.includes(cle) ? '<button type="button" class="b b-out b-xs" data-cp-regler="' + cle + '">Régler</button> ' : "") +
+        '<button type="button" class="b b-out b-xs" data-md-aller="' + (premierMail ? premierMail[0] + ":" + premierMail[1] : "") + '">Mails</button> <button type="button" class="b b-out b-xs" data-go="log">Envois</button></td></tr>';
       return { rang, html };
     });
-    const marche = lignes.filter(l => l.rang === 0).length;
-    $("cpBody").innerHTML = lignes.slice().sort((a, b) => a.rang - b.rang).map(l => l.html).join("");
-    $("cpKpis").innerHTML = v2Kpi("Campagnes en marche", fmt(marche), "sur " + lignes.length) + v2Kpi("Mails envoyés", fmt(total.envoyes)) + v2Kpi("Clics", fmt(total.clics)) + v2Kpi("Réponses", fmt(total.reponses)) + v2Kpi("Comptes créés", fmt(total.comptes));
-    $("cpNote").innerHTML = "<b>En marche :</b> au moins un mail parti sur les 7 derniers jours. <b>En veille :</b> réglée pour partir, rien parti depuis 7 jours. <b>À l'arrêt :</b> plafond à zéro, pause ou aucun modèle actif. Pour mettre une campagne en pause ou changer son rythme : <a href=\"#\" data-go=\"settings\">Réglages</a>.";
+    const toutes = lignesSm.concat(lignes), marche = toutes.filter(l => l.rang <= 0).length;
+    $("cpBody").innerHTML = toutes.slice().sort((a, b) => a.rang - b.rang).map(l => l.html).join("");
+    $("cpKpis").innerHTML = v2Kpi("Campagnes en marche", fmt(marche), "sur " + toutes.length) + v2Kpi("Mails envoyés", fmt(total.envoyes)) + v2Kpi("Clics", fmt(total.clics)) + v2Kpi("Réponses", fmt(total.reponses)) + v2Kpi("Comptes créés", fmt(total.comptes));
+    $("cpNote").innerHTML = "<b>En marche :</b> au moins un mail parti sur les 7 derniers jours. <b>En veille :</b> allumée, rien parti depuis 7 jours. " +
+      "L'interrupteur éteint une campagne tout de suite : ses mails déjà préparés quittent la file, et reviennent quand vous la rallumez. " +
+      (capa("campagnes") ? "" : "Les interrupteurs des séries automatiques et les campagnes sur mesure arrivent avec la prochaine mise à jour de la base. ") +
+      "Les campagnes sans interrupteur répondent à une action du prospect : pour en arrêter une, désactivez son mail dans <a href=\"#\" data-go=\"tpl\">Modèles de mails</a>.";
     $("cpMaj").textContent = garde[jours] ? "chiffres de " + new Date(garde[jours].t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
   }
-  return { charger, periode(j){ jours = j; charger(); } };
+  // Interrupteur d'une famille automatique.
+  async function basculer(cle, on, box){
+    const f = FAMILLES.find(x => x[0] === cle);
+    if (!f) return;
+    const inter = f[3];
+    try {
+      if (inter === "@premier"){
+        if (on && !confirm("Rallumer le premier mail relance aussi la recherche de nouvelles entreprises. Continuer ?")){ box.checked = false; return; }
+        const { settings } = await api("settings.save", { autopilot: on });
+        state.settings = settings;
+        toast(on ? "Premier mail rallumé : la recherche reprend." : "Premier mail éteint : la recherche de nouvelles entreprises s'arrête.");
+      } else if (inter === "@prospecteurs"){
+        await api("revendeurs.save", { paused: !on });
+        await loadState();
+        toast(on ? "Campagne Prospecteurs rallumée." : "Campagne Prospecteurs éteinte.");
+      } else {
+        const r = await api("campagnes.interrupteur", { famille: inter, allume: on });
+        if (r.settings) state.settings = r.settings;
+        toast(on ? "« " + f[1] + " » rallumée : ses mails se préparent au prochain passage (toutes les 30 minutes)." : "« " + f[1] + " » éteinte" + (r.retirees ? " : " + fmt(r.retirees) + " mail" + (r.retirees > 1 ? "s" : "") + " retiré" + (r.retirees > 1 ? "s" : "") + " de la file." : "."), 5000);
+      }
+    } catch(e){ box.checked = !on; toast(e.message, 6000); }
+    redessiner();
+  }
+  // Pause ou reprise d'une campagne sur mesure.
+  async function basculerSm(id, on, box){
+    try {
+      const r = on ? await api("campagnes.lancer", { id }) : await api("campagnes.etat", { id, etat: "pause" });
+      toast(on ? "Campagne reprise." : "Campagne en pause" + (r.retirees ? " : " + fmt(r.retirees) + " mail" + (r.retirees > 1 ? "s" : "") + " retiré" + (r.retirees > 1 ? "s" : "") + " de la file." : "."), 5000);
+      await sur_mesure(true);
+    } catch(e){ box.checked = !on; toast(e.message, 6000); }
+    redessiner();
+  }
+  // « Régler » : les réglages propres à une campagne, enregistrés tout de suite.
+  function regler(cle){
+    const f = FAMILLES.find(x => x[0] === cle), st = state.settings || {};
+    if (!f) return;
+    const nb = (id, lab, val, min, max, unite, aide) => '<div class="fld full"><label for="' + id + '">' + lab + '</label><div class="unit"><input class="inp" type="number" id="' + id + '" min="' + min + '" max="' + max + '" step="1" value="' + esc(String(val ?? "")) + '" style="max-width:140px">' + (unite ? "<span>" + unite + "</span>" : "") + "</div>" + (aide ? '<p class="help">' + aide + "</p>" : "") + "</div>";
+    let corps = "", lire = null;
+    if (cle === "petites" || cle === "business"){
+      corps = nb("rgOuv", "Mails par jour, pour les deux séries ensemble", st.ouvreurs_max ?? 0, 0, 3000, "par jour", "Les petites entreprises et les 6 salariés et plus se partagent ce nombre. Pour n'arrêter qu'une des deux séries, utilisez son interrupteur. 10 jours séparent deux mails d'une série.");
+      lire = () => ({ ouvreurs_max: $("rgOuv").value });
+    } else if (cle === "relances"){
+      corps = nb("rgF1", "Relance 1, après", st.followup1_days || 7, 1, 90, "jours") + nb("rgF2", "Relance 2, après", st.followup2_days || 21, 2, 180, "jours") +
+        '<div class="fld full"><label class="swi"><input type="checkbox" id="rgFO"' + (st.followup_opened_only !== false ? " checked" : "") + '><i></i> Seulement si le premier mail a été ouvert</label></div>' +
+        nb("rgFP", "Relances depuis contact@ et commercial@ piloz.fr", st.relances_piloz_max ?? 0, 0, 500, "par jour", "Anciens prospects écrits depuis ces deux boîtes : ils sont relancés depuis la même boîte, en plus du reste. 0 pour arrêter.");
+      lire = () => ({ followup1_days: $("rgF1").value, followup2_days: $("rgF2").value, followup_opened_only: $("rgFO").checked, relances_piloz_max: $("rgFP").value });
+    } else if (cle === "tous"){
+      corps = nb("rgT", "Mails par jour", st.relance_tous_max ?? 0, 0, 1500, "par jour", "0 : la relance pour tous ne part pas.") + nb("rgTJ", "Délai après le premier mail", st.relance_tous_jours || 3, 1, 30, "jours");
+      lire = () => ({ relance_tous_max: $("rgT").value, relance_tous_jours: $("rgTJ").value });
+    } else if (cle === "premier"){
+      corps = nb("rgL", "Part des premiers mails en version légère", st.format_leger_part ?? 0, 0, 100, "%", "Même texte, mais deux liens seulement (inscription et désinscription), sans logo ni bouton. 0 : tout en version complète.") +
+        nb("rgC", "Réserve de prospects visée par la recherche", st.file_cible ?? 0, 0, 200000, "prospects", "La recherche tourne tant que la file est en dessous.") +
+        '<p class="note">La cible (métiers, tailles, zones) se règle dans <a href="#" data-go="target" data-fermer>Créer une liste</a>.</p>';
+      lire = () => ({ format_leger_part: $("rgL").value, file_cible: $("rgC").value });
+    } else if (cle === "prospecteurs"){
+      corps = nb("rgP", "Mails par jour", st.reseller_daily_max ?? 0, 0, 200, "par jour", "En plus des mails aux entreprises du BTP.") +
+        '<p class="note">La cible des prospecteurs et leur file sont dans <a href="#" data-go="revendeurs" data-fermer>Prospecteurs</a>.</p>';
+      lire = null;
+    }
+    openModal("Régler : " + f[1], "Appliqué dès l'enregistrement", '<div class="fields">' + corps + '</div><p class="note" id="rgMsg" style="margin-top:10px"></p>',
+      '<button type="button" class="b b-out" id="rgNon">Annuler</button><button type="button" class="b b-main" id="rgOui">Enregistrer</button>');
+    $("rgNon").onclick = closeModal;
+    $("rgOui").onclick = async ev => {
+      const btn = ev.currentTarget;
+      busy(btn, true, "Enregistrement…");
+      try {
+        if (cle === "prospecteurs"){ await api("revendeurs.save", { daily_max: $("rgP").value }); await loadState(); }
+        else { const { settings } = await api("settings.save", lire()); state.settings = settings; }
+        closeModal(); toast("Réglage enregistré."); redessiner();
+      } catch(e){ $("rgMsg").textContent = e.message; busy(btn, false); }
+    };
+  }
+  return { charger, periode(j){ jours = j; charger(); }, basculer, basculerSm, regler, rafraichir(){ perso = null; } };
 })();
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.cpSw) CAMP.basculer(t.dataset.cpSw, t.checked, t);
+  else if (t.dataset && t.dataset.cpSm) CAMP.basculerSm(t.dataset.cpSm, t.checked, t);
+});
+document.addEventListener("click", ev => {
+  const r = ev.target.closest("[data-cp-regler]");
+  if (r) return void CAMP.regler(r.dataset.cpRegler);
+  const f = ev.target.closest("[data-fermer]");
+  if (f) closeModal();
+});
+
+/* ============================================================
+   NOUVELLE INTERFACE, étape 3 : MODÈLES DE MAILS. Un mail = une étape d'une campagne.
+   À gauche les campagnes et leurs mails, au milieu le texte, à droite l'aperçu. Les modèles restent ceux
+   de la base (templates.save) : seul le rangement change.
+   ============================================================ */
+const VAR_NOMS = { bonjour: "Bonjour + prénom", prenom: "Prénom", nom: "Nom", entreprise: "Entreprise", ville: "Ville", metier: "Métier", departement: "Département", effectif: "Effectif",
+  video: "Vidéo", lien_mois_offert: "Bouton essai Business", lien_compte_gratuit: "Bouton compte gratuit", reponse_oui: "Répondez « oui »", lien_espace: "Bouton d'activation de l'espace",
+  marche: "Marché public gagné", evenement: "Annonce légale", conseil: "Conseil de prise en main", logiciels: "Logiciels repérés" };
+// Variables qui doivent être seules dans leur paragraphe pour devenir un bouton ou une image.
+const VAR_SEULES = ["video", "lien_mois_offert", "lien_compte_gratuit", "lien_espace"];
+// Pose une variable à l'endroit du curseur ; un bouton ou la vidéo se place seul dans son paragraphe.
+function poserVariable(champ, nom){
+  const debut = champ.selectionStart ?? champ.value.length, fin = champ.selectionEnd ?? champ.value.length;
+  const avant = champ.value.slice(0, debut), apres = champ.value.slice(fin);
+  let jeton = "{" + nom + "}";
+  if (VAR_SEULES.includes(nom) && champ.tagName === "TEXTAREA")
+    jeton = (avant && !/\n\n$/.test(avant) ? (/\n$/.test(avant) ? "\n" : "\n\n") : "") + jeton + (apres && !/^\n\n/.test(apres) ? (/^\n/.test(apres) ? "\n" : "\n\n") : "");
+  champ.value = avant + jeton + apres;
+  champ.focus();
+  champ.selectionStart = champ.selectionEnd = avant.length + jeton.length;
+}
+// Contrôle d'un texte de mail, comme le fait le serveur à l'enregistrement : [niveau, message] avec ok, info, alerte, erreur.
+function controleMail(objet, corps, type, propre, attendu){
+  const r = [], texte = objet + "\n" + corps, vues = new Set(), inconnues = new Set(), deplacees = new Set();
+  for (const m of texte.matchAll(/\{([a-z_]+)(?:\|[^{}]*)?\}/gi)){
+    const k = m[1].toLowerCase();
+    if (!VARS.includes(k)){ inconnues.add(m[1]); continue; }
+    vues.add(k);
+    if (["lien_mois_offert", "lien_compte_gratuit", "reponse_oui"].includes(k) && !OFFER_KINDS.includes(type)) deplacees.add(k);
+    if (k === "lien_espace" && type !== "espace" && type !== "espace_rappel") deplacees.add(k);
+  }
+  if (propre){
+    if (!objet.trim()) r.push(["erreur", "L'objet est vide."]);
+    else if (/\[\[/.test(objet)) r.push(["erreur", "Les tournures [[…|…]] ne vont que dans le message, pas dans l'objet."]);
+    else r.push(objet.length > 60 ? ["alerte", "Objet long (" + objet.length + " caractères) : sur un téléphone, il sera coupé après 40 à 60 caractères."] : ["ok", "Objet court (" + objet.length + " caractères)."]);
+  } else r.push(["info", "Ce mail part en réponse au premier mail : il reprend son objet, précédé de « Re : »."]);
+  const mots = (corps.replace(/\{[^{}]*\}/g, " ").match(/\S+/g) || []).length;
+  if (!corps.trim()) r.push(["erreur", "Le message est vide."]);
+  else r.push(mots > 220 ? ["alerte", fmt(mots) + " mots : c'est long. Un mail de prospection se lit mieux sous 150 mots."] : ["ok", fmt(mots) + " mots."]);
+  if (inconnues.size) r.push(["erreur", "Variable inconnue : {" + [...inconnues].join("}, {") + "}. Utilisez les boutons sous le message."]);
+  if (deplacees.size) r.push(["erreur", "{" + [...deplacees].join("}, {") + "} ne s'utilise pas dans ce mail."]);
+  if (badVariants(corps)) r.push(["erreur", "Tournures mal écrites : écrivez [[tournure 1|tournure 2]], avec au moins deux tournures séparées par « | »."]);
+  else if (/\[\[/.test(corps)) r.push(["ok", "Tournures au hasard : chaque mail en tire une, l'aperçu montre la première."]);
+  if (attendu && !vues.has(attendu)) r.push([type === "espace" || type === "espace_rappel" ? "erreur" : "alerte", "Pas de bouton dans ce mail : ajoutez « " + VAR_NOMS[attendu] + " », seul sur sa ligne."]);
+  if (vues.has("prenom") && !/\{prenom\|[^{}]+\}/i.test(texte) && !vues.has("bonjour")) r.push(["info", "{prenom} est vide quand le prénom manque. « Bonjour + prénom » s'adapte tout seul."]);
+  r.push(["info", "La signature, la mention d'origine des données et le lien de désinscription sont ajoutés automatiquement."]);
+  return r;
+}
+const controleHtml = liste => liste.map(([n, m]) => '<li class="ctl-' + n + '"><i></i><span>' + esc(m) + "</span></li>").join("");
+const controleBloque = liste => liste.some(x => x[0] === "erreur");
+
+const MD = (() => {
+  // Groupes de l'écran : les campagnes du suivi, puis les mails aux clients (hors prospection).
+  const GROUPES = () => FAMILLES.map(f => [f[0], f[1]]).concat([["clients", "Clients Piloz (prise en main)"]]);
+  const EXEMPLES = [["Avec le prénom du dirigeant", {}], ["Sans prénom connu", { prenom: "", nom: "" }]];
+  let fam = "petites", type = "ouvreurs1", tid = null, sale = false, exemple = 0, boite = "", minuteur = 0;
+  const emplacement = () => MAILS.find(m => m[0] === fam && m[1] === type) || MAILS[0];
+  const duMail = (f, k, archives) => (state.templates || []).filter(t => familleDe(t) === f && (t.kind || "initial") === k && Boolean(t.archived_at) === !!archives);
+  const propre = k => !/^(relance|chaude$|recontact$|rappel_inscription$)/.test(k);
+  const courant = () => (tid ? (state.templates || []).find(t => t.id === tid) : null) || null;
+  const versionNom = (t, i) => "Version " + String.fromCharCode(65 + i);
+  // Nom interne proposé pour un nouveau texte (il reste modifiable dans les options).
+  function nomPropose(){
+    const e = emplacement(), g = GROUPES().find(x => x[0] === fam);
+    const fa = g ? g[1].split(",")[0] : "Mail", base = fa.toLowerCase() === e[4].toLowerCase() ? fa : fa + " : " + e[4].toLowerCase(), pris = new Set((state.templates || []).map(t => t.name));
+    if (!pris.has(base)) return base;
+    for (let i = 2; i < 50; i++) if (!pris.has(base + " (version " + i + ")")) return base + " (version " + i + ")";
+    return base + " (" + Date.now() + ")";
+  }
+  function liste(){
+    const html = GROUPES().map(([cle, nom]) => {
+      const mails = MAILS.filter(m => m[0] === cle);
+      const actifs = mails.filter(m => duMail(cle, m[1]).some(t => t.active)).length;
+      const ouvert = cle === fam || actifs > 0;
+      return '<details class="md-g"' + (ouvert ? " open" : "") + '><summary><b>' + esc(nom) + '</b><span class="md-n' + (actifs ? " on" : "") + '">' + (actifs ? actifs + " sur " + mails.length : "à l'arrêt") + "</span></summary>" +
+        mails.map(m => {
+          const ici = duMail(cle, m[1]), on = ici.filter(t => t.active), t = on[0] || ici[0];
+          const etat = on.length > 1 ? on.length + " versions" : on.length ? "Actif" : ici.length ? "Inactif" : "Vide";
+          const sous = t ? (propre(m[1]) ? t.subject : "En réponse au premier mail") : "Aucun texte";
+          return '<button type="button" class="md-i' + (cle === fam && m[1] === type ? " on" : "") + '" data-md-mail="' + cle + ":" + m[1] + '"><span class="md-t"><b>' + esc(m[4]) + '</b><em class="' + (on.length ? "on" : "off") + '">' + etat + "</em></span><span class=\"md-s\">" + esc(sous) + "</span></button>";
+        }).join("") + "</details>";
+    }).join("");
+    $("mdListe").innerHTML = '<p class="note" style="margin:0 0 12px">Un mail est une étape d\'une campagne. Choisissez-le ici, écrivez-le au milieu, vérifiez-le à droite.</p>' + html;
+  }
+  function editeur(){
+    const e = emplacement(), ici = duMail(fam, type), archives = duMail(fam, type, true), g = GROUPES().find(x => x[0] === fam);
+    if (tid === null) tid = (ici.find(t => t.active) || ici[0] || { id: "" }).id;
+    const t = courant(), neuf = !t, own = propre(type), revendeur = e[3] === "revendeur";
+    const chips = VARS.filter(v => (revendeur ? !["marche", "conseil", "evenement"].includes(v) : v !== "logiciels") &&
+      (!["lien_mois_offert", "lien_compte_gratuit", "reponse_oui"].includes(v) || OFFER_KINDS.includes(type)) && (v !== "lien_espace" || type === "espace" || type === "espace_rappel") && (v !== "conseil" || type === "client"));
+    const rares = ["nom", "departement", "effectif", "marche", "evenement"];
+    const chip = v => '<button type="button" data-md-var="' + v + '" title="' + esc(VAR_HELP[v] || "") + '">' + esc(VAR_NOMS[v] || v) + "</button>";
+    const versions = ici.length > 1 || (ici.length === 1 && neuf)
+      ? '<div class="md-ver">' + ici.map((x, i) => '<button type="button" class="b b-xs ' + (x.id === tid ? "b-main" : "b-out") + '" data-md-ver="' + esc(x.id) + '">' + versionNom(x, i) + (x.active ? "" : " (inactive)") + "</button>").join("") +
+        (neuf ? '<span class="b b-xs b-main">Nouvelle version</span>' : "") + '<span class="note">Plusieurs versions actives : chaque envoi en tire une au hasard.</span></div>' : "";
+    $("mdEdit").innerHTML = '<div class="card"><div class="card-h"><div><div class="md-fam">' + esc(g ? g[1] : "") + '</div><h2>' + esc(e[4]) + (t && t.archived_at ? ' <span class="badge off">ancienne version</span>' : neuf ? ' <span class="badge queued">nouveau texte</span>' : "") + "</h2></div>" +
+      '<div class="right"><label class="swi" title="Inactif : ce texte ne part plus."><input type="checkbox" id="mdActif"' + (neuf || t.active ? " checked" : "") + "><i></i> Actif</label></div></div>" +
+      '<div class="card-b"><p class="md-quand"><b>Quand part ce mail :</b> ' + esc(e[5]) + "</p>" + versions +
+      (neuf && !ici.length ? '<p class="note" style="margin-bottom:12px">Ce mail n\'a pas de texte en service' + (archives.length ? " : écrivez-le ici, ou reprenez une ancienne version dans les options, plus bas." : " : écrivez-le ici.") + "</p>" : "") +
+      (t && t.archived_at ? '<p class="note" style="margin-bottom:12px">Ancienne version : laissez « Actif » coché et enregistrez pour la remettre en service.</p>' : "") +
+      '<div class="fld"><label for="mdObjet">Objet</label><input class="inp" id="mdObjet" maxlength="200"' + (own ? "" : " disabled") + ' value="' + esc(own ? (t ? t.subject : "") : "Re : objet du premier mail") + '">' +
+      (own ? "" : '<p class="help">Ce mail part en réponse au premier mail : il reprend son objet.</p>') + "</div>" +
+      '<div class="fld" style="margin-top:14px"><label for="mdCorps">Message</label><textarea class="inp" id="mdCorps" rows="14" maxlength="8000">' + esc(t ? t.body : "") + "</textarea>" +
+      '<div class="vars" id="mdVars">' + chips.filter(v => !rares.includes(v)).map(chip).join("") + "</div>" +
+      (chips.some(v => rares.includes(v)) ? '<details class="md-plus"><summary>Autres informations à insérer</summary><div class="vars">' + chips.filter(v => rares.includes(v)).map(chip).join("") + "</div></details>" : "") +
+      '<p class="help">Cliquez une information pour l\'insérer à l\'endroit du curseur. Un bouton ou la vidéo se placent seuls sur leur ligne.</p></div></div>' +
+      '<div class="run"><button type="button" class="b b-main" id="mdSave">Enregistrer</button><button type="button" class="b b-out" id="mdTest">M\'envoyer un test</button><span class="note" id="mdMsg"></span></div></div>' +
+      '<div class="card"><div class="card-h"><h2>Contrôle avant envoi</h2></div><div class="card-b"><ul class="ctl" id="mdCtl"></ul></div></div>' +
+      '<details class="card md-opt"><summary>Options avancées</summary><div class="card-b"><div class="fields">' +
+      '<div class="fld"><label for="mdNom">Nom interne</label><input class="inp" id="mdNom" maxlength="120" value="' + esc(t ? t.name : nomPropose()) + '"><p class="help">Sert dans les statistiques et dans l\'écran Envois.</p></div>' +
+      '<div class="fld"><label for="mdTestA">Adresse du test</label><input class="inp" type="email" id="mdTestA" placeholder="à moi (ou une autre adresse)"><p class="help">Vide : le test arrive sur votre adresse.</p></div>' +
+      '<div class="fld full"><label class="swi" title="Sans la mention [Test] dans l\'objet et avec le suivi, comme un vrai envoi."><input type="checkbox" id="mdReel"><i></i> Test comme un vrai envoi</label>' +
+      (type === "initial" && !revendeur ? ' &nbsp; <label class="swi" title="Deux liens seulement, sans logo ni bouton : pour l\'aperçu et le test."><input type="checkbox" id="mdLeger"><i></i> Version légère</label>' : "") + "</div></div>" +
+      '<div class="md-act">' + (neuf ? "" : '<button type="button" class="b b-out b-sm" id="mdNouv">+ Ajouter une version</button><button type="button" class="b b-out b-sm" id="mdArch">' + (t.archived_at ? "Sortir des archives" : "Archiver ce texte") + '</button><button type="button" class="b b-danger b-sm" id="mdSuppr">Supprimer</button>') + "</div>" +
+      (archives.length ? '<p class="sect-t" style="margin-top:18px">Anciennes versions (' + archives.length + ")</p>" + archives.map(x => '<button type="button" class="md-anc' + (x.id === tid ? " on" : "") + '" data-md-ver="' + esc(x.id) + '"><b>' + esc(x.name) + (x.secteur && x.secteur !== "petite" ? ' <span class="cp-tag">' + esc(x.secteur) + "</span>" : "") + "</b><span>" + esc(propre(type) ? x.subject : String(x.body || "").slice(0, 90)) + "</span></button>").join("") : "") +
+      "</div></details>";
+    sale = false;
+    controle(); apercu();
+  }
+  function donnees(){
+    const e = emplacement(), base = e[3] === "revendeur" ? RV_SAMPLE : { ...SAMPLE, effectif: fam === "petites" ? "3 à 5" : SAMPLE.effectif };
+    const d = { ...base, ...EXEMPLES[exemple][1] }, k = type;
+    if (k === "client") return { ...d, source: "client", conseil: "Premier pas conseillé : créez votre premier chantier, puis ajoutez vos salariés ; ils reçoivent leur accès sur leur téléphone." };
+    if (k === "demo" || k === "relance_demo") return { ...d, source: "demo" };
+    if (k === "transmis") return { ...d, source: "transmis" };
+    if (k === "absence") return { ...d, prenom: "", nom: "", source: "absence" };
+    if (k === "espace" || k === "espace_rappel") return { ...d, lien_espace: ESPACE_SAMPLE_LINK };
+    return d;
+  }
+  const destinataire = () => emplacement()[3] === "revendeur" ? "julien@jm-agence.fr" : type === "absence" ? "chantiers@dupont-batiment.fr" : "j.dupont@dupont-batiment.fr";
+  function apercu(){
+    if (!$("mdCorps")) return;
+    const e = emplacement(), s = state.settings, boites = sendBoxes(s), d = donnees(), to = destinataire();
+    if (type !== "client" && !d.email) d.email = to;
+    if (!boites.includes(boite)) boite = boites[0] || "";
+    const leger = !!($("mdLeger") && $("mdLeger").checked);
+    $("mdVue").innerHTML = '<div class="card"><div class="card-h"><h2>Aperçu</h2><div class="right"><select class="inp" id="mdEx" title="Exemple de destinataire">' + EXEMPLES.map((x, i) => '<option value="' + i + '"' + (i === exemple ? " selected" : "") + ">" + x[0] + "</option>").join("") + "</select></div></div>" +
+      '<div class="card-b"><div class="mail">' + mailHtml({ subject: $("mdObjet").value, body: $("mdCorps").value }, s, d, to, type, e[3], leger, boite) + "</div>" +
+      (boites.length > 1 ? '<div class="fld" style="margin-top:12px"><label for="mdBoite">Signature de la boîte</label><select class="inp" id="mdBoite">' + boites.map(b => '<option value="' + esc(b) + '"' + (b === boite ? " selected" : "") + ">" + esc(senderNameForBox(b, "Sans prénom")) + " · " + esc(b) + "</option>").join("") + "</select></div>" : "") +
+      '<p class="note" style="margin-top:12px">Exemple fictif. Chaque mail part de l\'une de vos boîtes, avec sa signature.</p></div></div>';
+  }
+  function controle(){
+    if (!$("mdCorps")) return [];
+    const r = controleMail($("mdObjet").value, $("mdCorps").value, type, propre(type), emplacement()[6]);
+    $("mdCtl").innerHTML = controleHtml(r);
+    return r;
+  }
+  function dessiner(){
+    if (!state) return;
+    if (!MAILS.some(m => m[0] === fam && m[1] === type)){ fam = MAILS[0][0]; type = MAILS[0][1]; }
+    liste(); editeur();
+  }
+  const quitter = () => !sale || confirm("Vos modifications ne sont pas enregistrées. Les abandonner ?");
+  function choisir(f, k){
+    if (f === fam && k === type) return;
+    if (!quitter()) return;
+    fam = f; type = k; tid = null;
+    dessiner();
+    window.scrollTo(0, 0);
+  }
+  async function enregistrer(btn){
+    const r = controle();
+    if (controleBloque(r)){ $("mdMsg").textContent = "Corrigez les points en rouge du contrôle, plus bas."; return; }
+    const e = emplacement(), t = courant();
+    const payload = { id: t ? t.id : undefined, name: $("mdNom").value.trim() || nomPropose(), subject: $("mdObjet").value, body: $("mdCorps").value, active: $("mdActif").checked, kind: type, campaign: e[3] };
+    // Nouveau texte de la série des petites entreprises : c'est son secteur qui le range dans cette série.
+    if (!t && e[2] && capa("modeles_secteur")) payload.secteur = e[2];
+    busy(btn, true, "Enregistrement…");
+    try {
+      const { template } = await api("templates.save", payload);
+      tid = template.id; sale = false;
+      await loadState();
+      dessiner();
+      $("mdMsg").textContent = "Enregistré." + (template.active ? "" : " Ce texte est inactif : il ne part pas.");
+      toast("Mail enregistré.");
+    } catch(err){ $("mdMsg").textContent = err.message; busy(btn, false); }
+  }
+  async function tester(btn){
+    busy(btn, true, "Envoi du test…");
+    $("mdMsg").textContent = "";
+    try {
+      const { to } = await api("test.send", { kind: type, template: { subject: $("mdObjet").value, body: $("mdCorps").value }, sample: donnees(), to: $("mdTestA").value.trim() || undefined, realistic: $("mdReel").checked, leger: !!($("mdLeger") && $("mdLeger").checked) });
+      $("mdMsg").textContent = "Test envoyé à " + to + ". Regardez aussi le dossier des indésirables.";
+    } catch(err){ $("mdMsg").textContent = "Échec : " + err.message; }
+    busy(btn, false);
+  }
+  async function archiver(btn){
+    const t = courant();
+    if (!t) return;
+    const archive = !t.archived_at;
+    if (archive && t.active && !confirm("Ce texte est actif : l'archiver le retire aussi des envois. Continuer ?")) return;
+    busy(btn, true, "…");
+    try { await api("templates.archive", { id: t.id, archived: archive }); tid = archive ? null : t.id; sale = false; await loadState(); dessiner(); toast(archive ? "Texte archivé : il reste dans les anciennes versions." : "Texte sorti des archives : il est inactif tant que vous ne l'activez pas."); }
+    catch(err){ toast(err.message, 5000); busy(btn, false); }
+  }
+  async function supprimer(btn){
+    const t = courant();
+    if (!t || !confirm("Supprimer définitivement ce texte ? Pour le garder de côté, archivez-le plutôt.")) return;
+    busy(btn, true, "…");
+    try { await api("templates.delete", { id: t.id }); tid = null; sale = false; await loadState(); dessiner(); toast("Texte supprimé."); }
+    catch(err){ toast(err.message, 5000); busy(btn, false); }
+  }
+  const ecran = $("mdEcran");
+  if (ecran){
+    ecran.addEventListener("click", ev => {
+      const m = ev.target.closest("[data-md-mail]");
+      if (m){ const [f, k] = m.dataset.mdMail.split(":"); return void choisir(f, k); }
+      const v = ev.target.closest("[data-md-ver]");
+      if (v){ if (v.dataset.mdVer !== tid && quitter()){ tid = v.dataset.mdVer; dessiner(); } return; }
+      const c = ev.target.closest("[data-md-var]");
+      if (c){ poserVariable($("mdCorps"), c.dataset.mdVar); sale = true; controle(); apercu(); return; }
+      const b = ev.target.closest("button");
+      if (!b) return;
+      if (b.id === "mdSave") enregistrer(b);
+      else if (b.id === "mdTest") tester(b);
+      else if (b.id === "mdArch") archiver(b);
+      else if (b.id === "mdSuppr") supprimer(b);
+      else if (b.id === "mdNouv" && quitter()){ tid = ""; dessiner(); $("mdCorps").focus(); }
+    });
+    ecran.addEventListener("input", ev => {
+      if (!["mdObjet", "mdCorps", "mdNom"].includes(ev.target.id)) return;
+      sale = true;
+      clearTimeout(minuteur);
+      minuteur = setTimeout(() => { controle(); apercu(); }, 250);
+    });
+    ecran.addEventListener("change", ev => {
+      const id = ev.target.id;
+      if (id === "mdEx"){ exemple = Number(ev.target.value) || 0; apercu(); }
+      else if (id === "mdBoite"){ boite = ev.target.value; apercu(); }
+      else if (id === "mdLeger") apercu();
+      else if (id === "mdActif") sale = true;
+    });
+  }
+  return {
+    ouvrir(){ if (!state){ tplPending = true; return; } if (!sale) dessiner(); },
+    aller(f, k){ if (MAILS.some(m => m[0] === f && m[1] === k) && quitter()){ fam = f; type = k; tid = null; sale = false; } showView("tpl"); }
+  };
+})();
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-md-aller]");
+  if (!a) return;
+  ev.preventDefault();
+  const [f, k] = String(a.dataset.mdAller).split(":");
+  if (f === "prospecteurs" && !EST_V2) return void showView("revendeurs");
+  MD.aller(f, k);
+});
+
+/* ============================================================
+   NOUVELLE INTERFACE, étape 3 : CONTACTS. Une ligne par contact (une adresse), par segment.
+   ============================================================ */
+const CT = (() => {
+  // [clé, nom, explication, campagne]
+  const SEGMENTS = [
+    ["tous", "Tous les contacts", "Toutes les entreprises du BTP à qui un premier mail est parti, du plus récent au plus ancien.", "btp"],
+    ["ouvert", "Ont ouvert", "Ont ouvert au moins un mail (ouvertures automatiques des antivirus écartées).", "btp"],
+    ["clic", "Ont cliqué", "Ont cliqué vers piloz.fr depuis un mail.", "btp"],
+    ["repondu", "Ont répondu", "Ont répondu à un mail : leur suite automatique est arrêtée.", "btp"],
+    ["clients", "Devenus clients", "Ont ouvert un compte Piloz après un mail : ils ne reçoivent plus de prospection.", "btp"],
+    ["file", "En attente du premier mail", "Entreprises trouvées par la recherche, pas encore contactées.", "btp"],
+    ["prospecteurs", "Prospecteurs contactés", "Commerciaux indépendants à qui un premier mail est parti.", "revendeur"]
+  ];
+  const SIGNES = { client: ["sent", "Client"], repondu: ["clic", "A répondu"], clic: ["video", "A cliqué"], ouvert: ["open", "A ouvert"] };
+  let seg = "tous", taille = "", cherche = "", page = 1, jeton = 0, minuteur = 0;
+  function menu(){
+    $("ctSeg").innerHTML = '<p class="sect-t">Segments</p>' + SEGMENTS.map(s => '<button type="button" class="ct-s' + (s[0] === seg ? " on" : "") + '" data-ct-seg="' + s[0] + '">' + esc(s[1]) + "</button>").join("") +
+      '<p class="sect-t" style="margin-top:16px">Listes à part</p><button type="button" class="ct-s" data-go="clients">Clients en place</button><button type="button" class="ct-s" data-go="supp">Exclusions</button>' +
+      '<p class="note" style="margin-top:14px">Pour trouver de nouvelles entreprises : <a href="#" data-go="target">Créer une liste</a>.</p>';
+  }
+  async function charger(){
+    const s = SEGMENTS.find(x => x[0] === seg) || SEGMENTS[0], moi = ++jeton;
+    menu();
+    $("ctTitre").textContent = s[1];
+    $("ctExpl").textContent = s[2];
+    $("ctCompte").textContent = "";
+    $("ctBody").innerHTML = '<tr><td colspan="6" class="empty">Chargement…</td></tr>';
+    $("ctPager").innerHTML = "";
+    if (!capa("contacts") && state){ $("ctBody").innerHTML = '<tr><td colspan="6" class="empty"><b>Liste indisponible</b>Le serveur de la prospection n\'est pas à jour.</td></tr>'; return; }
+    let d;
+    try { d = await api("contacts.list", { segment: seg === "prospecteurs" ? "tous" : seg, taille: taille || undefined, search: cherche || undefined, page, campaign: s[3] }); }
+    catch(e){ if (moi === jeton && e.code !== "session") $("ctBody").innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message || "Liste indisponible pour l'instant.") + "</td></tr>"; return; }
+    if (moi !== jeton) return;
+    const items = d.items || [];
+    // Le total est une estimation de la base : juste sans filtre, trompeuse avec une recherche ou une taille.
+    $("ctCompte").textContent = !taille && !cherche && d.total ? "environ " + fmt(d.total) : "";
+    $("ctBody").innerHTML = items.map(m => {
+      const x = m.data || {}, sg = SIGNES[m.signe];
+      const lieu = [x.ville ? capitalName(x.ville) : "", x.metier || ""].filter(Boolean).join(" · ");
+      return '<tr class="ct-l" data-ct-id="' + esc(m.id) + '"><td><div class="cp-nom">' + esc(niceCompany(m.company) || m.email) + '</div><div class="meta">' + esc(lieu) + "</div></td>" +
+        "<td>" + esc(m.email) + (m.exclu ? ' <span class="badge unsub">exclu</span>' : "") + "</td>" +
+        "<td>" + esc(x.effectif || "—") + "</td>" +
+        '<td class="num">' + (m.status === "sent" ? fmt(m.mails) : "—") + (m.en_file ? ' <span class="badge queued">un mail en file</span>' : "") + "</td>" +
+        "<td>" + (m.dernier_mail ? esc(dateFr(m.dernier_mail)) : m.status === "sent" ? "—" : '<span class="meta">pas encore écrit</span>') + "</td>" +
+        "<td>" + (sg ? '<span class="badge ' + sg[0] + '">' + sg[1] + "</span>" : '<span class="meta">aucun</span>') + "</td></tr>";
+    }).join("") || '<tr><td colspan="6" class="empty"><b>Aucun contact</b>' + (cherche || taille ? "Rien ne correspond à ce filtre dans ce segment." : "Ce segment est vide pour l'instant.") + "</td></tr>";
+    $("ctPager").innerHTML = (page > 1 || items.length === d.size) ? "<span>Page " + fmt(page) + '</span><button type="button" class="b b-out b-sm" data-ct-page="' + (page - 1) + '"' + (page > 1 ? "" : " disabled") + '>Précédent</button><button type="button" class="b b-out b-sm" data-ct-page="' + (page + 1) + '"' + (items.length === d.size ? "" : " disabled") + ">Suivant</button>" : "";
+  }
+  const ecran = $("v-contacts");
+  if (ecran){
+    ecran.addEventListener("click", ev => {
+      const s = ev.target.closest("[data-ct-seg]");
+      if (s){ seg = s.dataset.ctSeg; page = 1; return void charger(); }
+      const p = ev.target.closest("[data-ct-page]");
+      if (p && !p.disabled){ page = Math.max(1, Number(p.dataset.ctPage) || 1); charger(); window.scrollTo(0, 0); return; }
+      const l = ev.target.closest("[data-ct-id]");
+      if (l && !ev.target.closest("a,button")) openMessage(l.dataset.ctId);
+    });
+    $("ctTaille").addEventListener("change", ev => { taille = ev.target.value; page = 1; charger(); });
+    $("ctCherche").addEventListener("input", ev => { clearTimeout(minuteur); minuteur = setTimeout(() => { cherche = ev.target.value.trim(); page = 1; charger(); }, 500); });
+  }
+  return { charger };
+})();
+
+/* ============================================================
+   NOUVELLE INTERFACE, étape 3 : RÉGLAGES par rubriques. Les champs existants sont déplacés tels quels
+   (mêmes identifiants, même enregistrement) ; ce qui ne concerne qu'une campagne se règle dans le suivi
+   des campagnes, bouton « Régler ».
+   ============================================================ */
+// Réglages propres à une campagne : dans la nouvelle interface, le formulaire général ne les envoie plus.
+const CLES_CAMPAGNES = ["followup1_days", "followup2_days", "followup_opened_only", "relances_piloz_max", "relance_tous_max", "ouvreurs_max", "format_leger_part", "file_cible", "followup_since"];
+const RG = (() => {
+  const form = $("setForm");
+  if (!EST_V2 || !form) return { remplir(){} };
+  const RUBRIQUES = [["profil", "Profil"], ["rythme", "Rythme d'envoi"], ["garde", "Garde-fous"], ["campagnes", "Dans les campagnes"], ["connexions", "Connexions"], ["acces", "Accès et outils"]];
+  let rubrique = "profil";
+  const champ = id => { const e = $(id); return e ? e.closest(".fld") : null; };
+  const anciennes = [...form.querySelectorAll(":scope > .card")], barre = anciennes[anciennes.length - 1];
+  const carte = (cle, titre, sous) => {
+    const c = document.createElement("div");
+    c.className = "card rg-sec"; c.dataset.rg = cle;
+    c.innerHTML = '<div class="card-h"><h2>' + titre + "</h2>" + (sous ? '<span class="sub">' + sous + "</span>" : "") + '</div><div class="card-b"><div class="fields"></div></div>';
+    return c;
+  };
+  const poser = (c, ids) => { const f = c.querySelector(".fields"); ids.forEach(id => { const x = champ(id) || $(id); if (x) f.appendChild(x); }); };
+  const cadenas = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+  const profil = carte("profil", "Profil", "ce que le destinataire voit de vous");
+  if ($("boxesNote")) profil.querySelector(".card-b").insertBefore($("boxesNote"), profil.querySelector(".fields"));
+  poser(profil, ["sName", "sEmail", "sReply", "sEmail2", "sSig", "sVideo", "sFooter"]);
+
+  const rythme = carte("rythme", "Rythme d'envoi", "régulier, aux heures de bureau : c'est ce qui protège la réputation de vos boîtes");
+  poser(rythme, ["sCap", "sWinStart", "dayChips", "sGapMin"]);
+  const fins = document.createElement("details");
+  fins.className = "rg-fins";
+  fins.innerHTML = '<summary>Réglages fins</summary><div class="fields" style="margin-top:14px"></div>';
+  ["sWarm", "sPiloz", "sResend", "sProv", "sErr"].forEach(id => { const x = champ(id); if (x) fins.querySelector(".fields").appendChild(x); });
+  rythme.querySelector(".card-b").appendChild(fins);
+  if ($("capNote")) rythme.querySelector(".card-b").appendChild($("capNote"));
+
+  const garde = carte("garde", "Garde-fous", "ce que l'outil s'interdit, quoi que vous régliez ailleurs");
+  // Repérés avant le déplacement : une carte pas encore posée dans la page ne se retrouve pas par identifiant.
+  const fu = champ("sFuEnabled"), al = champ("sAlertes");
+  poser(garde, ["sFuEnabled", "sAlertes"]);
+  if (fu){
+    fu.classList.add("full");
+    const lab = fu.querySelector("label.swi");
+    if (lab) lab.lastChild.textContent = " Campagnes de suivi (séries, relances, rappels)";
+    const aide = fu.querySelector(".help");
+    if (aide) aide.textContent = "Coupé : seuls les premiers mails partent, plus aucune suite. Chaque campagne a aussi son propre interrupteur dans le suivi des campagnes.";
+  }
+  if (al) al.classList.add("full");
+  garde.querySelector(".card-b").insertAdjacentHTML("beforeend", '<p class="sect-t" style="margin-top:20px">Toujours actifs</p><ul class="rg-verrou">' + [
+    ["Les clients Piloz ne reçoivent aucun mail de prospection", "Un compte reconnu par son adresse, son SIREN ou son nom sort de toutes les campagnes."],
+    ["Une réponse arrête la suite", "Dès qu'un contact répond, plus aucun mail automatique ne lui est envoyé."],
+    ["Une désinscription est définitive", "L'adresse rejoint les exclusions et n'en sort plus."],
+    ["Un seul premier mail par entreprise", "Même si elle réapparaît dans une recherche."],
+    ["Une seule série à la fois", "Un contact qui suit une série n'entre pas dans une autre avant la fin."],
+    ["Mails limités par heure chez Orange, Gmail et les autres", "Les limites se règlent dans Rythme d'envoi, Réglages fins."],
+    ["Pause automatique si une boîte refuse les envois", "Vous recevez une alerte par mail et rien ne part tant que ce n'est pas réglé."]
+  ].map(x => "<li>" + cadenas + "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div></li>").join("") + "</ul>");
+
+  const camp = carte("campagnes", "Dans les campagnes", "ces réglages ont rejoint la campagne qu'ils concernent");
+  camp.querySelector(".card-b").innerHTML = '<p class="note" style="margin-bottom:14px">Dans le suivi des campagnes, chaque ligne a son interrupteur et son bouton « Régler ».</p><ul class="rg-liens">' + [
+    ["Petites entreprises et 6 salariés et plus", "mails par jour des deux séries", "petites"],
+    ["Relances 1 et 2", "délais, condition d'ouverture, relances depuis piloz.fr", "relances"],
+    ["Relance pour tous", "mails par jour et délai", "tous"],
+    ["Premier mail", "version légère et réserve de prospects", "premier"],
+    ["Prospecteurs", "mails par jour", "prospecteurs"]
+  ].map(x => '<li><div><b>' + x[0] + "</b><span>" + x[1] + '</span></div><button type="button" class="b b-out b-xs" data-rg-regler="' + x[2] + '">Régler</button></li>').join("") + '</ul><p style="margin-top:14px"><button type="button" class="b b-main b-sm" data-go="camp">Ouvrir le suivi des campagnes</button></p>';
+
+  const connexions = carte("connexions", "Connexions", "ce qui est branché sur l'outil");
+  connexions.querySelector(".card-b").innerHTML = '<ul class="rg-liens" id="rgConn"></ul><div id="rgSmtp" style="margin-top:16px"></div>';
+  const acces = carte("acces", "Accès et outils");
+  acces.querySelector(".card-b").innerHTML = '<p class="note">Connecté en tant que <b id="rgMoi">—</b>.</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="b b-out b-sm" id="rgSortir">Se déconnecter</button><a class="b b-out b-sm" href="?v1">Revenir à l\'ancienne interface</a></p>' +
+    '<p class="sect-t" style="margin-top:20px">Boîte à outils</p><div class="v2-choix">' +
+    '<button type="button" class="v2-carte" data-go="seq"><b>Qui reçoit quoi</b><span>L\'ordre des envois et les limites en service.</span></button>' +
+    '<button type="button" class="v2-carte" data-go="tests"><b>Tests sur les mails</b><span>Objets, mail court, heure d\'envoi.</span></button>' +
+    '<button type="button" class="v2-carte" data-go="supp"><b>Exclusions</b><span>Les adresses qui ne recevront plus rien.</span></button>' +
+    '<button type="button" class="v2-carte" id="rgAide"><b>Comment ça marche</b><span>Sources, cadence et cadre légal.</span></button></div>';
+
+  // L'ancienne carte « Boîte d'envoi » passe dans Connexions ; les autres restent, cachées, avec les champs partis dans les campagnes.
+  const smtp = $("smtpSt") ? $("smtpSt").closest(".card") : null;
+  anciennes.forEach(c => { if (c !== barre) c.classList.add("v2-cache"); });
+  if (smtp){ smtp.classList.remove("v2-cache"); smtp.classList.add("rg-sec"); smtp.dataset.rg = "connexions"; }
+  const nav = document.createElement("div");
+  nav.className = "rg-nav";
+  const corps = document.createElement("div");
+  corps.className = "rg-corps";
+  [profil, rythme, garde, camp, connexions].forEach(c => corps.appendChild(c));
+  if (smtp) corps.appendChild(smtp);
+  corps.appendChild(acces);
+  corps.appendChild(barre);
+  const cadre = document.createElement("div");
+  cadre.className = "rg";
+  cadre.appendChild(nav); cadre.appendChild(corps);
+  form.appendChild(cadre);
+  form.style.maxWidth = "1180px";
+  function montrer(){
+    nav.innerHTML = RUBRIQUES.map(([k, l]) => '<button type="button" class="ct-s' + (k === rubrique ? " on" : "") + '" data-rg-rub="' + k + '">' + l + "</button>").join("");
+    corps.querySelectorAll(".rg-sec").forEach(c => { c.hidden = c.dataset.rg !== rubrique; });
+    barre.hidden = !["profil", "rythme", "garde"].includes(rubrique);
+  }
+  form.addEventListener("click", ev => {
+    const r = ev.target.closest("[data-rg-rub]");
+    if (r){ rubrique = r.dataset.rgRub; montrer(); window.scrollTo(0, 0); return; }
+    const g = ev.target.closest("[data-rg-regler]");
+    if (g){ if (state) CAMP.regler(g.dataset.rgRegler); return; }
+    if (ev.target.closest("#rgSortir")) $("bLogout").click();
+    else if (ev.target.closest("#rgAide")) $("bHelp").click();
+  });
+  montrer();
+  return {
+    remplir(){
+      if (!state) return;
+      const s = state.settings || {}, smtpEtat = state.smtp || {}, boites = smtpEtat.boites || [];
+      $("rgMoi").textContent = state.adminEmail || "—";
+      const ligne = (nom, detail, ok, bouton) => "<li><div><b>" + esc(nom) + "</b><span>" + esc(detail) + '</span></div><span class="badge ' + (ok === null ? "queued" : ok ? "sent" : "failed") + '">' + (ok === null ? "Bientôt" : ok ? "Branché" : "À vérifier") + "</span>" + (bouton || "") + "</li>";
+      const pretes = boites.filter(b => b.password).length, lues = boites.filter(b => b.token).length;
+      $("rgConn").innerHTML =
+        ligne("Boîtes d'envoi", boites.length ? pretes + " boîte" + (pretes > 1 ? "s" : "") + " sur " + boites.length + " prête" + (pretes > 1 ? "s" : "") + " à envoyer" : (s.sender_email || "aucune adresse d'envoi"), boites.length ? pretes === boites.length : !!smtpEtat.configured, ' <button type="button" class="b b-out b-xs" data-go="boites">Expéditeurs</button>') +
+        ligne("Lecture des réponses", boites.length ? lues + " boîte" + (lues > 1 ? "s" : "") + " lue" + (lues > 1 ? "s" : "") + " toutes les 10 minutes" : "réponses lues dans la boîte d'envoi", boites.length ? lues === boites.length : true, ' <button type="button" class="b b-out b-xs" data-go="rep">Réponses</button>') +
+        (s.resend_from ? ligne("Resend", "envois en plus depuis " + s.resend_from, true) : "") +
+        ligne("Comptes Piloz", "un prospect qui ouvre un compte sort des campagnes tout seul", true) +
+        ligne("Claude", "piloter l'outil en une phrase", null) +
+        ligne("LinkedIn", "publication des posts depuis l'outil", null);
+    }
+  };
+})();
+
+/* ============================================================
+   NOUVELLE INTERFACE, étape 3 : NOUVELLE CAMPAGNE. Une campagne sur mesure = une liste de contacts déjà
+   écrits, 1 à 5 mails espacés, un rythme par jour. Quatre étapes : mails, contacts, aperçu, lancement.
+   ============================================================ */
+const NV = (() => {
+  const ETAPES = ["Mails", "Contacts", "Aperçu", "Lancement"];
+  const SIGNES = [["tous", "Tous ceux à qui on a déjà écrit"], ["ouvert", "Ont ouvert un mail"], ["clic", "Ont cliqué vers piloz.fr"], ["jamais", "N'ont jamais ouvert"]];
+  const TAILLES = [["toutes", "Toutes les tailles"], ["petites", "5 salariés et moins"], ["grandes", "6 salariés et plus"]];
+  const ETATS = { brouillon: ["queued", "Brouillon"], active: ["sent", "En marche"], pause: ["off", "En pause"], terminee: ["off", "Terminée"] };
+  const CHIPS = ["bonjour", "prenom", "entreprise", "ville", "metier", "lien_mois_offert", "lien_compte_gratuit", "reponse_oui", "video"];
+  let c = null, pas = 0, rang = 0, sale = false, compte = null, liste = null, dernier = "nvCorps", exemple = 0, minuteur = 0, attente = false;
+  const vide = () => ({ id: null, nom: "", etat: "brouillon", etapes: [{ objet: "", corps: "", delai: 0 }], audience: { signe: "ouvert", taille: "toutes", departements: [], max: 2000 }, max_jour: 100, arret_clic: true, contacts: 0 });
+  const lancee = () => !!c && c.etat !== "brouillon";
+  const figee = () => !!c && c.etat === "terminee";
+  const pluriel = (n, mot) => fmt(n) + " " + mot + (Number(n) > 1 ? "s" : "");
+  // Texte d'un mail en service, pour partir d'un mail qui existe déjà.
+  const enService = (f, k) => (state.templates || []).find(t => t.active && !t.archived_at && familleDe(t) === f && (t.kind || "initial") === k);
+  const EXEMPLES = [
+    ["Écrire à ceux qui ont cliqué", "Ils sont allés sur piloz.fr sans créer de compte. La liste est réglée, il reste à écrire le mail.", { nom: "Ceux qui ont cliqué", audience: { signe: "clic", taille: "toutes", departements: [], max: 2000 } }],
+    ["Écrire aux petites entreprises qui ont ouvert", "5 salariés et moins qui ont ouvert un mail. La liste est réglée, il reste à écrire le mail.", { nom: "Petites entreprises qui ont ouvert", audience: { signe: "ouvert", taille: "petites", departements: [], max: 2000 } }],
+    ["Écrire à ceux qui n'ont jamais ouvert", "Un dernier message à ceux qui n'ont ouvert aucun mail. La liste est réglée, il reste à écrire le mail.", { nom: "Ceux qui n'ont jamais ouvert", audience: { signe: "jamais", taille: "toutes", departements: [], max: 2000 }, arret_clic: false }]
+  ];
+  const phraseListe = a => { a = a || {}; return (SIGNES.find(x => x[0] === a.signe) || SIGNES[0])[1].toLowerCase() + ", " + (TAILLES.find(x => x[0] === a.taille) || TAILLES[0])[1].toLowerCase() + ((a.departements || []).length ? ", départements " + a.departements.join(", ") : "") + ", " + fmt(a.max || 2000) + " contacts au plus"; };
+
+  /* ----- Accueil : mes campagnes, puis trois façons de commencer ----- */
+  async function accueil(force){
+    const hote = $("nvEcran");
+    if (!state){ hote.innerHTML = '<p class="note">Chargement…</p>'; try { await loadState(); } catch(e){ return; } }
+    const pret = capa("campagnes");
+    if (pret && (!liste || force)){ try { liste = await api("campagnes.list"); } catch(e){ if (e.code === "session") return; liste = { campagnes: [] }; } }
+    if (c) return;
+    const mes = (liste && liste.campagnes) || [];
+    hote.innerHTML = (pret ? "" : '<div class="banner info"><div class="grow"><b>Les campagnes sur mesure arrivent avec la prochaine mise à jour de la base.</b> Vous pouvez déjà préparer une campagne pour voir comment elle se construit ; elle ne peut pas encore être enregistrée ni lancée.</div></div>') +
+      (mes.length ? '<div class="card"><div class="card-h"><h2>Mes campagnes</h2><span class="sub">celles que vous avez créées ici</span></div><div class="tscroll"><table><thead><tr><th style="min-width:230px">Campagne</th><th style="width:130px">État</th><th class="num" style="width:90px">Contacts</th><th class="num" style="width:90px">Envoyés</th><th class="num" style="width:80px">Clics</th><th class="num" style="width:90px">Réponses</th><th style="width:90px"></th></tr></thead><tbody>' +
+        mes.map(x => { const z = x.stats || {}, e = ETATS[x.etat] || ETATS.brouillon; return '<tr><td><div class="cp-nom">' + esc(x.nom) + '</div><div class="meta">' + pluriel((x.etapes || []).length, "mail") + " · " + esc(phraseListe(x.audience)) + '</div></td><td><span class="badge ' + e[0] + '">' + e[1] + '</span></td><td class="num">' + (x.etat === "brouillon" ? "—" : fmt(x.contacts)) + '</td><td class="num">' + fmt(z.envoyes || 0) + '</td><td class="num">' + fmt(z.clics || 0) + '</td><td class="num">' + fmt(z.reponses || 0) + '</td><td><button type="button" class="b b-out b-xs" data-nv-ouvrir="' + esc(x.id) + '">Ouvrir</button></td></tr>'; }).join("") +
+        "</tbody></table></div></div>" : "") +
+      '<div class="card"' + (mes.length ? ' style="margin-top:16px"' : "") + '><div class="card-h"><h2>Créer une campagne</h2><span class="sub">pour des contacts à qui un premier mail est déjà parti</span></div><div class="card-b v2-choix">' +
+      '<button type="button" class="v2-carte" data-nv-neuf="serie"><b>Une série de mails</b><span>Jusqu\'à 5 mails espacés de quelques jours, qui s\'arrêtent dès que le contact répond.</span></button>' +
+      '<button type="button" class="v2-carte" data-nv-neuf="un"><b>Un seul mail à une liste</b><span>Une annonce ou une offre, envoyée une fois.</span></button>' +
+      '<button type="button" class="v2-carte" disabled><b>Avec l\'assistant <span class="badge queued">Bientôt</span></b><span>Décrire la campagne en une phrase et la laisser se préparer.</span></button></div></div>' +
+      '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Partir d\'une liste toute prête</h2><span class="sub">la liste est réglée, vous écrivez le mail</span></div><div class="card-b v2-choix">' +
+      EXEMPLES.map((x, i) => '<button type="button" class="v2-carte" data-nv-ex="' + i + '"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></button>").join("") + "</div></div>" +
+      '<p class="note" style="margin-top:14px">Pour changer une campagne automatique déjà en service : <a href="#" data-go="camp">Suivi des campagnes</a> pour son rythme et son interrupteur, <a href="#" data-go="tpl">Modèles de mails</a> pour ses textes.</p>';
+  }
+
+  /* ----- Constructeur ----- */
+  function lire(){
+    if (!c) return;
+    const n = $("nvNom"); if (n) c.nom = n.value;
+    const e = c.etapes[rang];
+    if (e && $("nvObjet")){ e.objet = $("nvObjet").value; e.corps = $("nvCorps").value; if ($("nvDelai")) e.delai = Math.min(60, Math.max(2, Number($("nvDelai").value) || 5)); }
+    if ($("nvArret")) c.arret_clic = $("nvArret").checked;
+    if ($("nvMaxJour")) c.max_jour = Math.min(2000, Math.max(1, Number($("nvMaxJour").value) || 100));
+    if ($("nvMax") && !lancee()){
+      const s = document.querySelector('input[name="nvSigne"]:checked'), t = document.querySelector('input[name="nvTaille"]:checked');
+      c.audience = { signe: s ? s.value : "tous", taille: t ? t.value : "toutes", max: Math.min(5000, Math.max(1, Number($("nvMax").value) || 2000)),
+        departements: [...new Set($("nvDeps").value.split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(x => /^(\d{2,3}|2[AB])$/.test(x)))] };
+    }
+  }
+  const controles = () => c.etapes.map(e => controleMail(e.objet, e.corps, "ouvreurs1", true, ""));
+  function pasMails(){
+    const e = c.etapes[rang], fige = figee();
+    const mails = MAILS.filter(m => m[3] === "btp" && enService(m[0], m[1])).map(m => [m[0] + ":" + m[1], (FAMILLES.find(f => f[0] === m[0]) || ["", ""])[1].split(",")[0] + " · " + m[4]]);
+    return '<div class="nv-mails">' + c.etapes.map((x, i) => '<button type="button" class="b b-sm ' + (i === rang ? "b-main" : "b-out") + '" data-nv-rang="' + i + '">Mail ' + (i + 1) + "</button>").join("") +
+      (!lancee() && c.etapes.length < 5 ? '<button type="button" class="b b-sm b-out" data-nv-plus>+ Ajouter un mail</button>' : "") + "</div>" +
+      '<p class="md-quand"><b>Mail ' + (rang + 1) + " :</b> " + (rang ? "part quelques jours après le mail " + rang + ", seulement si le contact n'a pas répondu." : "part dès le lancement, au rythme par jour que vous choisissez.") + " Chaque mail est une nouvelle conversation, avec son propre objet.</p>" +
+      '<div class="fields">' + (rang ? '<div class="fld"><label for="nvDelai">Délai après le mail ' + rang + '</label><div class="unit"><input class="inp" type="number" id="nvDelai" min="2" max="60" step="1" value="' + esc(String(e.delai || 5)) + '"' + (fige ? " disabled" : "") + ' style="max-width:120px"><span>jours</span></div></div>' : "") +
+      (mails.length && !fige ? '<div class="fld"><label for="nvCopie">Partir d\'un mail existant</label><select class="inp" id="nvCopie"><option value="">Choisir un mail en service…</option>' + mails.map(m => '<option value="' + m[0] + '">' + esc(m[1]) + "</option>").join("") + "</select></div>" : "") +
+      '<div class="fld full"><label for="nvObjet">Objet</label><input class="inp" id="nvObjet" maxlength="200" value="' + esc(e.objet) + '"' + (fige ? " disabled" : "") + "></div>" +
+      '<div class="fld full"><label for="nvCorps">Message</label><textarea class="inp" id="nvCorps" rows="12" maxlength="8000"' + (fige ? " disabled" : "") + ">" + esc(e.corps) + "</textarea>" +
+      '<div class="vars">' + CHIPS.map(v => '<button type="button" data-nv-var="' + v + '" title="' + esc(VAR_HELP[v] || "") + '">' + esc(VAR_NOMS[v]) + "</button>").join("") + "</div>" +
+      '<p class="help">Cliquez une information pour l\'insérer. Un bouton ou la vidéo se placent seuls sur leur ligne. La signature et le lien de désinscription sont ajoutés automatiquement.</p></div></div>' +
+      '<ul class="ctl" id="nvCtl" style="margin-top:14px">' + controleHtml(controleMail(e.objet, e.corps, "ouvreurs1", true, "")) + "</ul>" +
+      '<div class="nv-bas"><label class="swi"><input type="checkbox" id="nvArret"' + (c.arret_clic ? " checked" : "") + (fige ? " disabled" : "") + "><i></i> Arrêter la suite dès que le contact clique vers piloz.fr</label>" +
+      (!lancee() && c.etapes.length > 1 ? '<button type="button" class="b b-danger b-xs" data-nv-moins>Retirer le mail ' + (rang + 1) + "</button>" : "") + "</div>";
+  }
+  function pasContacts(){
+    const a = c.audience || {};
+    if (lancee()) return '<p class="md-quand"><b>Liste figée au lancement :</b> ' + pluriel(c.contacts, "contact") + " (" + esc(phraseListe(a)) + "). Une campagne lancée garde ses contacts.</p>" +
+      '<div class="fields"><div class="fld"><label for="nvMaxJour">Mails par jour</label><div class="unit"><input class="inp" type="number" id="nvMaxJour" min="1" max="2000" step="10" value="' + esc(String(c.max_jour)) + '"' + (figee() ? " disabled" : "") + ' style="max-width:140px"><span>par jour</span></div></div></div>';
+    const radios = (nom, opts, val) => '<div class="seg">' + opts.map(o => '<label><input type="radio" name="' + nom + '" value="' + o[0] + '"' + (o[0] === val ? " checked" : "") + "> " + o[1] + "</label>").join("") + "</div>";
+    return '<div class="fields"><div class="fld full"><label>Qui reçoit la campagne</label>' + radios("nvSigne", SIGNES, a.signe || "tous") + "</div>" +
+      '<div class="fld full"><label>Taille de l\'entreprise</label>' + radios("nvTaille", TAILLES, a.taille || "toutes") + "</div>" +
+      '<div class="fld"><label for="nvDeps">Départements</label><input class="inp" id="nvDeps" placeholder="tous, ou par exemple 35, 44, 2A" value="' + esc((a.departements || []).join(", ")) + '"><p class="help">Vide : toute la France.</p></div>' +
+      '<div class="fld"><label for="nvMax">Nombre de contacts, au plus</label><input class="inp" type="number" id="nvMax" min="1" max="5000" step="100" value="' + esc(String(a.max || 2000)) + '"><p class="help">Les plus intéressés d\'abord. 5 000 au plus par campagne.</p></div>' +
+      '<div class="fld"><label for="nvMaxJour">Mails par jour</label><div class="unit"><input class="inp" type="number" id="nvMaxJour" min="1" max="2000" step="10" value="' + esc(String(c.max_jour)) + '"><span>par jour</span></div><p class="help">Ils comptent dans le quota du jour, avec les autres campagnes.</p></div></div>' +
+      '<div class="nv-bas"><button type="button" class="b b-out" data-nv-compter>Compter les contacts</button><span class="note" id="nvCompte">' + (compte ? "" : "La liste est figée au lancement, pas avant.") + "</span></div>" +
+      '<div id="nvExemples">' + (compte ? compteHtml() : "") + "</div>" +
+      '<p class="note" style="margin-top:14px"><b>Jamais dans la liste :</b> les clients Piloz, les désinscrits, ceux qui ont répondu, ceux qui suivent déjà une série automatique ou une autre campagne sur mesure, et les entreprises jamais contactées (elles reçoivent d\'abord le premier mail).</p>';
+  }
+  const compteHtml = () => '<p class="md-quand"><b>' + pluriel(compte.total, "contact") + "</b> " + (compte.total > 1 ? "correspondent" : "correspond") + " aujourd'hui" + (compte.total >= (c.audience.max || 2000) ? " (le plus que vous avez demandé)" : "") + ".</p>" +
+    ((compte.exemples || []).length ? '<div class="tscroll"><table><thead><tr><th>Exemples</th><th>Contact</th><th>Taille</th></tr></thead><tbody>' + compte.exemples.map(m => { const x = m.data || {}; return "<tr><td><div class=\"cp-nom\">" + esc(niceCompany(m.company) || m.email) + '</div><div class="meta">' + esc([x.ville ? capitalName(x.ville) : "", x.metier || ""].filter(Boolean).join(" · ")) + "</div></td><td>" + esc(m.email) + "</td><td>" + esc(x.effectif || "—") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "");
+  function pasApercu(){
+    const e = c.etapes[rang], s = state.settings, d = { ...SAMPLE, effectif: (c.audience || {}).taille === "petites" ? "3 à 5" : SAMPLE.effectif, ...(exemple ? { prenom: "", nom: "" } : {}), email: "j.dupont@dupont-batiment.fr" };
+    return '<div class="nv-mails">' + c.etapes.map((x, i) => '<button type="button" class="b b-sm ' + (i === rang ? "b-main" : "b-out") + '" data-nv-rang="' + i + '">Mail ' + (i + 1) + "</button>").join("") +
+      '<select class="inp" id="nvEx" style="max-width:260px;margin-left:auto"><option value="0"' + (exemple ? "" : " selected") + '>Avec le prénom du dirigeant</option><option value="1"' + (exemple ? " selected" : "") + ">Sans prénom connu</option></select></div>" +
+      '<div class="mail">' + mailHtml({ subject: e.objet, body: e.corps }, s, d, d.email, "ouvreurs1", "btp", false, sendBoxes(s)[0]) + "</div>" +
+      '<div class="nv-bas"><button type="button" class="b b-out" data-nv-test>M\'envoyer ce mail en test</button><span class="note" id="nvTestMsg">Exemple fictif. Le test arrive sur votre adresse, avec [Test] dans l\'objet.</span></div>';
+  }
+  function pasLancement(){
+    const ctl = controles(), bloque = ctl.some(controleBloque), e = ETATS[c.etat] || ETATS.brouillon;
+    const jours = c.etapes.reduce((n, x, i) => n + (i ? Number(x.delai || 5) : 0), 0);
+    const resume = '<ul class="rg-liens"><li><div><b>Mails</b><span>' + c.etapes.map((x, i) => "Mail " + (i + 1) + (i ? " (" + x.delai + " jours après)" : "") + " : " + (x.objet || "sans objet")).map(esc).join("<br>") + "</span></div></li>" +
+      "<li><div><b>Contacts</b><span>" + (lancee() ? pluriel(c.contacts, "contact") + ", liste figée au lancement" : esc(phraseListe(c.audience)) + (compte ? " : " + pluriel(compte.total, "contact") + " aujourd'hui" : "")) + "</span></div></li>" +
+      "<li><div><b>Rythme</b><span>" + fmt(c.max_jour) + " mails par jour au plus, aux heures d'envoi de l'outil" + (jours ? " ; la série dure " + jours + " jours pour un contact" : "") + "</span></div></li>" +
+      "<li><div><b>Arrêt</b><span>Dès qu'un contact répond, se désinscrit ou devient client" + (c.arret_clic ? ", et dès qu'il clique vers piloz.fr" : "") + ".</span></div></li></ul>";
+    let stats = "";
+    if (lancee()){
+      const x = ((liste && liste.campagnes) || []).find(y => y.id === c.id) || {}, par = x.par_etape || {};
+      stats = '<div class="tscroll" style="margin-top:14px"><table><thead><tr><th>Mail</th><th class="num">Envoyés</th><th class="num">En file</th><th class="num">Ouverts</th><th class="num">Clics</th><th class="num">Réponses</th><th class="num">Comptes</th></tr></thead><tbody>' +
+        c.etapes.map((_, i) => { const z = par[i + 1] || {}; return "<tr><td>Mail " + (i + 1) + '</td><td class="num">' + fmt(z.envoyes || 0) + '</td><td class="num">' + fmt(z.en_file || 0) + '</td><td class="num">' + v2Part(Number(z.ouverts || 0), Number(z.envoyes || 0)) + '</td><td class="num">' + fmt(z.clics || 0) + '</td><td class="num">' + fmt(z.reponses || 0) + '</td><td class="num">' + fmt(z.comptes || 0) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    }
+    const actions = c.etat === "brouillon"
+      ? '<label class="swi"><input type="checkbox" id="nvRelu"><i></i> J\'ai relu les mails et la liste</label><div class="nv-bas"><button type="button" class="b b-main" data-nv-lancer disabled>Lancer la campagne</button><button type="button" class="b b-out" data-nv-save>Enregistrer le brouillon</button>' + (c.id ? '<button type="button" class="b b-danger" data-nv-suppr>Supprimer le brouillon</button>' : "") + "</div>"
+      : c.etat === "active" ? '<div class="nv-bas"><button type="button" class="b b-out" data-nv-save>Enregistrer les textes</button><button type="button" class="b b-out" data-nv-etat="pause">Mettre en pause</button><button type="button" class="b b-danger" data-nv-etat="terminee">Terminer la campagne</button></div>'
+      : c.etat === "pause" ? '<div class="nv-bas"><button type="button" class="b b-main" data-nv-lancer>Reprendre la campagne</button><button type="button" class="b b-out" data-nv-save>Enregistrer les textes</button><button type="button" class="b b-danger" data-nv-etat="terminee">Terminer la campagne</button></div>'
+      : '<p class="note">Cette campagne est terminée : elle ne se modifie plus et n\'envoie plus rien.</p>';
+    return '<p class="md-quand"><b>État :</b> <span class="badge ' + e[0] + '">' + e[1] + "</span>" + (c.etat === "active" ? " Les mails se préparent toutes les 30 minutes pendant les heures d'envoi." : "") + "</p>" + resume + stats +
+      (bloque ? '<p class="note" style="margin-top:14px;color:var(--danger)"><b>À corriger avant de lancer :</b> ' + ctl.map((l, i) => l.filter(x => x[0] === "erreur").map(x => "mail " + (i + 1) + ", " + x[1].toLowerCase())).flat().map(esc).join(" ; ") + "</p>" : "") +
+      '<div style="margin-top:16px">' + actions + '</div><p class="note" id="nvMsg" style="margin-top:10px"></p>';
+  }
+  function dessiner(){
+    const hote = $("nvEcran");
+    if (!c) return void accueil();
+    const e = ETATS[c.etat] || ETATS.brouillon;
+    rang = Math.min(rang, c.etapes.length - 1);
+    hote.innerHTML = '<div class="nv-tete"><button type="button" class="b b-out b-sm" data-nv-retour>‹ Toutes les campagnes</button><input class="inp nv-nom" id="nvNom" maxlength="120" placeholder="Nom de la campagne" value="' + esc(c.nom) + '"' + (figee() ? " disabled" : "") + '><span class="badge ' + e[0] + '">' + e[1] + "</span></div>" +
+      (capa("campagnes") ? "" : '<div class="banner info"><div class="grow">Aperçu de l\'écran : l\'enregistrement et le lancement arrivent avec la prochaine mise à jour de la base.</div></div>') +
+      '<div class="nv-pas">' + ETAPES.map((l, i) => '<button type="button" class="nv-p' + (i === pas ? " on" : "") + '" data-nv-pas="' + i + '"><i>' + (i + 1) + "</i>" + l + "</button>").join("") + "</div>" +
+      '<div class="card"><div class="card-b">' + [pasMails, pasContacts, pasApercu, pasLancement][pas]() + "</div>" +
+      '<div class="run">' + (pas ? '<button type="button" class="b b-out" data-nv-pas="' + (pas - 1) + '">Précédent</button>' : "") + (pas < 3 ? '<button type="button" class="b b-main" data-nv-pas="' + (pas + 1) + '">Suivant : ' + ETAPES[pas + 1].toLowerCase() + "</button>" : "") +
+      (pas < 3 && !figee() ? '<button type="button" class="b b-out" data-nv-save>' + (lancee() ? "Enregistrer les textes" : "Enregistrer le brouillon") + "</button>" : "") + '<span class="note" id="nvMsgBas"></span></div></div>';
+  }
+  const message = t => { const m = $("nvMsg") || $("nvMsgBas"); if (m) m.textContent = t; };
+  function nouvelle(depuis){
+    c = { ...vide(), ...(depuis || {}) };
+    if (!c.etapes.length) c.etapes = vide().etapes;
+    pas = 0; rang = 0; sale = !!depuis; compte = null;
+    dessiner();
+    window.scrollTo(0, 0);
+  }
+  async function enregistrer(btn, silence){
+    lire();
+    if (!c.nom.trim()){ pas = 0; dessiner(); message("Donnez un nom à la campagne, en haut de l'écran."); $("nvNom").focus(); return false; }
+    const k = controles().findIndex(controleBloque);
+    if (k >= 0){ pas = 0; rang = k; dessiner(); message("Mail " + (k + 1) + " : corrigez les points en rouge du contrôle."); return false; }
+    if (btn) busy(btn, true, "Enregistrement…");
+    try {
+      const { campagne } = await api("campagnes.save", { id: c.id || undefined, nom: c.nom, etapes: c.etapes, audience: c.audience, max_jour: c.max_jour, arret_clic: c.arret_clic });
+      c = { ...c, ...campagne }; sale = false; liste = null; CAMP.rafraichir();
+      if (!silence){ dessiner(); message("Enregistré."); toast("Campagne enregistrée."); }
+      return true;
+    } catch(err){ if (btn) busy(btn, false); message(err.message); return false; }
+  }
+  async function lancer(btn){
+    const reprise = c.etat === "pause";
+    if (!reprise && !confirm("Lancer « " + c.nom + " » ? Les premiers mails partent au prochain passage, pendant les heures d'envoi. La liste de contacts est figée maintenant.")) return;
+    busy(btn, true, reprise ? "Reprise…" : "Lancement…");
+    if (!(await enregistrer(null, true))){ busy(btn, false); return; }
+    try {
+      const r = await api("campagnes.lancer", { id: c.id });
+      c.etat = "active"; if (r.contacts != null) c.contacts = r.contacts;
+      liste = null; CAMP.rafraichir();
+      try { liste = await api("campagnes.list"); } catch(e){}
+      dessiner();
+      toast(reprise ? "Campagne reprise." : "Campagne lancée : " + pluriel(c.contacts, "contact") + ". Les premiers mails partent au prochain passage.", 6000);
+    } catch(err){ busy(btn, false); message(err.message); }
+  }
+  async function changerEtat(btn, etat){
+    if (etat === "terminee" && !confirm("Terminer « " + c.nom + " » ? Elle n'enverra plus rien et ne pourra pas être relancée.")) return;
+    busy(btn, true, "…");
+    try {
+      const r = await api("campagnes.etat", { id: c.id, etat });
+      c.etat = etat; liste = null; CAMP.rafraichir();
+      dessiner();
+      toast((etat === "pause" ? "Campagne en pause" : "Campagne terminée") + (r.retirees ? " : " + pluriel(r.retirees, "mail") + " retiré" + (r.retirees > 1 ? "s" : "") + " de la file." : "."), 5000);
+    } catch(err){ busy(btn, false); message(err.message); }
+  }
+  async function compter(btn){
+    lire();
+    busy(btn, true, "Calcul…");
+    try { compte = await api("campagnes.audience", { audience: c.audience }); $("nvExemples").innerHTML = compteHtml(); $("nvCompte").textContent = ""; }
+    catch(err){ $("nvCompte").textContent = err.message; }
+    busy(btn, false);
+  }
+  async function tester(btn){
+    const e = c.etapes[rang];
+    busy(btn, true, "Envoi du test…");
+    try { const { to } = await api("test.send", { kind: "ouvreurs1", template: { subject: e.objet, body: e.corps }, sample: { ...SAMPLE, ...(exemple ? { prenom: "", nom: "" } : {}) } }); $("nvTestMsg").textContent = "Test envoyé à " + to + ". Regardez aussi le dossier des indésirables."; }
+    catch(err){ $("nvTestMsg").textContent = "Échec : " + err.message; }
+    busy(btn, false);
+  }
+  const quitter = () => !sale || confirm("Cette campagne a des modifications non enregistrées. Les abandonner ?");
+  const hote = $("nvEcran");
+  if (hote){
+    hote.addEventListener("click", async ev => {
+      const t = ev.target.closest("button,[data-nv-ouvrir]");
+      if (!t || t.disabled) return;
+      const d = t.dataset;
+      if (d.nvNeuf) return void nouvelle(d.nvNeuf === "un" ? { arret_clic: false } : null);
+      if (d.nvEx != null) return void nouvelle(JSON.parse(JSON.stringify(EXEMPLES[Number(d.nvEx)][2])));
+      if (!c) return;
+      if (d.nvRetour != null){ if (quitter()){ c = null; sale = false; accueil(true); } return; }
+      if (d.nvPas != null){ lire(); pas = Number(d.nvPas); dessiner(); window.scrollTo(0, 0); return; }
+      if (d.nvRang != null){ lire(); rang = Number(d.nvRang); dessiner(); return; }
+      if (d.nvPlus != null){ lire(); c.etapes.push({ objet: "", corps: "", delai: 5 }); rang = c.etapes.length - 1; sale = true; dessiner(); return; }
+      if (d.nvMoins != null){ if (confirm("Retirer le mail " + (rang + 1) + " de la campagne ?")){ c.etapes.splice(rang, 1); c.etapes[0].delai = 0; rang = Math.max(0, rang - 1); sale = true; dessiner(); } return; }
+      if (d.nvVar){ const champ = $(dernier) || $("nvCorps"); poserVariable(champ, d.nvVar); sale = true; lire(); $("nvCtl").innerHTML = controleHtml(controleMail(c.etapes[rang].objet, c.etapes[rang].corps, "ouvreurs1", true, "")); return; }
+      if (d.nvCompter != null) return void compter(t);
+      if (d.nvTest != null) return void tester(t);
+      if (d.nvSave != null) return void enregistrer(t);
+      if (d.nvLancer != null) return void lancer(t);
+      if (d.nvEtat) return void changerEtat(t, d.nvEtat);
+      if (d.nvSuppr != null){
+        if (!confirm("Supprimer ce brouillon ?")) return;
+        try { await api("campagnes.supprimer", { id: c.id }); c = null; sale = false; liste = null; CAMP.rafraichir(); accueil(true); toast("Brouillon supprimé."); } catch(err){ message(err.message); }
+      }
+    });
+    hote.addEventListener("focusin", ev => { if (ev.target.id === "nvObjet" || ev.target.id === "nvCorps") dernier = ev.target.id; });
+    hote.addEventListener("input", ev => {
+      if (["nvEx", "nvRelu", "nvCopie"].includes(ev.target.id)) return;
+      sale = true;
+      if (ev.target.id !== "nvObjet" && ev.target.id !== "nvCorps") return;
+      clearTimeout(minuteur);
+      minuteur = setTimeout(() => { if ($("nvCtl")) $("nvCtl").innerHTML = controleHtml(controleMail($("nvObjet").value, $("nvCorps").value, "ouvreurs1", true, "")); }, 250);
+    });
+    hote.addEventListener("change", ev => {
+      const id = ev.target.id;
+      if (id === "nvEx"){ exemple = Number(ev.target.value) || 0; dessiner(); }
+      else if (id === "nvRelu"){ const b = hote.querySelector("[data-nv-lancer]"); if (b) b.disabled = !ev.target.checked; }
+      else if (id === "nvCopie" && ev.target.value){
+        const [f, k] = ev.target.value.split(":"), t = enService(f, k), e = c.etapes[rang];
+        if (t && (!(e.objet || e.corps) || confirm("Remplacer le texte du mail " + (rang + 1) + " par celui-ci ?"))){ lire(); e.objet = /^Re\s*:/i.test(t.subject) ? "" : t.subject; e.corps = t.body; sale = true; dessiner(); }
+        else ev.target.value = "";
+      }
+      else if (ev.target.name === "nvSigne" || ev.target.name === "nvTaille" || id === "nvDeps" || id === "nvMax"){ compte = null; const x = $("nvExemples"); if (x) x.innerHTML = ""; }
+    });
+  }
+  return {
+    charger(){ if (attente) return; if (c) dessiner(); else accueil(true); },
+    async ouvrir(id){
+      if (!quitter()) return;
+      attente = true; showView("nouvelle"); attente = false;
+      $("nvEcran").innerHTML = '<p class="note">Chargement…</p>';
+      try { if (!liste) liste = await api("campagnes.list"); } catch(e){ toast(e.message, 5000); return; }
+      const x = (liste.campagnes || []).find(y => y.id === id);
+      if (!x) return void toast("Campagne introuvable.", 4000);
+      c = { ...vide(), ...x, etapes: (x.etapes || []).map(e => ({ objet: e.objet || "", corps: e.corps || "", delai: Number(e.delai || 0) })) };
+      pas = c.etat === "brouillon" ? 0 : 3; rang = 0; sale = false; compte = null;
+      dessiner();
+    }
+  };
+})();
+document.addEventListener("click", ev => {
+  const o = ev.target.closest("[data-nv-ouvrir]");
+  if (o) NV.ouvrir(o.dataset.nvOuvrir);
+});
+
+// Après chaque chargement de l'état : la pastille « Bientôt » suit ce que la base sait faire.
+function v2ApresEtat(){
+  if (!EST_V2) return;
+  const p = $("pillNouvelle");
+  if (p) p.hidden = capa("campagnes");
+  RG.remplir();
+}
 
 /* ---------- Suivi des leads ---------- */
 const LEADS = (() => {
@@ -3637,9 +4581,9 @@ document.addEventListener("mouseover", ev => { const t = ev.target.closest("[dat
   // Onglets : [écran, nom] sous l'entrée du menu qui porte la clé.
   const ONGLETS = {
     camp: [["camp", "Campagnes"], ["log", "Envois"], ["seq", "Qui reçoit quoi"], ["revendeurs", "Prospecteurs"], ["tests", "Tests"]],
-    clients: [["clients", "Clients en place"], ["negoces", "Négoces"], ["supp", "Exclusions"]]
+    contacts: [["contacts", "Tous les contacts"], ["clients", "Clients en place"], ["supp", "Exclusions"]]
   };
-  VIEWS.target.t = "Créer une liste"; VIEWS.tpl.t = "Modèles de mails"; VIEWS.boites.t = "Expéditeurs"; VIEWS.clients.t = "Contacts";
+  VIEWS.target.t = "Créer une liste"; VIEWS.tpl.t = "Modèles de mails"; VIEWS.boites.t = "Expéditeurs"; VIEWS.clients.t = "Clients en place"; VIEWS.camp.s = "Toutes vos campagnes : interrupteur, réglage et résultats."; VIEWS.tpl.s = "Les mails de chaque campagne : quand ils partent, leur texte et leur aperçu."; VIEWS.settings.s = "Profil, rythme d'envoi, garde-fous et connexions.";
   const boutons = {};
   nav.querySelectorAll(".nav-b").forEach(b => { boutons[b.dataset.view] = b; });
   const suite = document.createDocumentFragment();
@@ -3654,7 +4598,7 @@ document.addEventListener("mouseover", ev => { const t = ev.target.closest("[dat
     }
     const nom = b.querySelector(".t");
     if (nom && NOMS[v]) nom.textContent = NOMS[v];
-    if (v === "clients"){ const p = b.querySelector(".pill"); if (p) p.style.display = "none"; }
+    if (v === "clients"){ const p = b.querySelector(".pill"); if (p) p.style.display = "none"; b.dataset.view = "contacts"; }
     suite.appendChild(b);
   };
   PLAN.forEach(([titre, vues]) => {
@@ -3754,7 +4698,7 @@ async function renderSeq(){
   const negBoxes = (s.negoces_auto_boites || []).join(", ");
   $("seqOther").innerHTML =
     '<p class="note"><b>Prospecteurs</b> : ' + (s.reseller_paused ? "campagne en pause." : "jusqu'à " + fmt(s.reseller_daily_max) + " mails par jour (premiers mails et relances), dans les mêmes créneaux, hors plafond BTP. Modèles : " + seqTpl(["initial", "relance1", "relance2"], "revendeur") + ".") + "</p>" +
-    '<p class="note"><b>Négoces</b> : ' + (s.negoces_auto_actif ? "jusqu'à " + fmt(s.negoces_auto_par_jour) + " par jour, " + esc(daysFr(s.negoces_auto_jours)) + " de " + esc(hmFr(s.negoces_auto_debut)) + " à " + esc(hmFr(s.negoces_auto_fin)) + ", depuis " + esc(negBoxes) + " (" + fmt(s.negoces_plafond_boite) + " par boîte au plus)." : "envoi automatique coupé.") + "</p>" +
+    '<p class="note v2-cache"><b>Négoces</b> : ' + (s.negoces_auto_actif ? "jusqu'à " + fmt(s.negoces_auto_par_jour) + " par jour, " + esc(daysFr(s.negoces_auto_jours)) + " de " + esc(hmFr(s.negoces_auto_debut)) + " à " + esc(hmFr(s.negoces_auto_fin)) + ", depuis " + esc(negBoxes) + " (" + fmt(s.negoces_plafond_boite) + " par boîte au plus)." : "envoi automatique coupé.") + "</p>" +
     '<p class="note"><b>Réponses</b> : lues toutes les 10 minutes. « Oui », « ok » ou une question : une alerte part aussitôt, vous créez le compte vous-même depuis Piloz Admin (« Offrir 7 jours d’essai »). « Stop » : désinscription immédiate. Le reste attend dans <a href="#" data-go="rep">Réponses</a>.</p>' +
     "<p class=\"note\"><b>Piloz (noreply@piloz.fr), à toute heure</b> : le lien de création à chaque demande d'inscription (valable 24 heures) ; la fin d'essai, 3 jours avant puis à la fin. Les mails aux clients selon l'usage et leur récapitulatif du lundi sont coupés depuis le 27/10.</p>" +
     '<p class="note"><b>Pour vous (' + esc(s.reply_to || s.sender_email || "contact@piloz.fr") + ")</b> : le récapitulatif de la prospection le lundi à 6 h 30, « Nouveau compte Piloz » à chaque création d'espace, et une alerte si l'automate se met en pause.</p>";
@@ -5037,7 +5981,8 @@ function renderState(){
 
   // Campagne revendeurs : carte du tableau de bord et écran dédié.
   renderRevendeurs();
-  if (tplPending) renderTemplates();
+  if (tplPending){ renderTemplates(); if (EST_V2) MD.ouvrir(); }
+  v2ApresEtat();
 }
 
 async function runAction(kind, btn){
@@ -6002,7 +6947,7 @@ function renderLog(){
   logSel();
 }
 // Seuls les premiers mails pas encore partis se retirent ou se relancent.
-const SEND_TYPE = { premier: "Premier mail", relance1: "Relance 1", relance2: "Relance 2", relance3: "Relance démo", chaude: "Relance chaude", espace: "Espace prêt", rappel_espace: "Rappel espace prêt", recontact: "Recontact (3 mois)", rappel_inscription: "Rappel d'inscription", relance_tous: "Relance pour tous", hesitation: "Question « hésitation »", relance11: "Ouvreurs 1", relance12: "Ouvreurs 2", relance13: "Ouvreurs 3", negoce: "Mail négoce" };
+const SEND_TYPE = { premier: "Premier mail", relance1: "Relance 1", relance2: "Relance 2", relance3: "Relance démo", chaude: "Relance chaude", espace: "Espace prêt", rappel_espace: "Rappel espace prêt", recontact: "Recontact (3 mois)", rappel_inscription: "Rappel d'inscription", relance_tous: "Relance pour tous", hesitation: "Question « hésitation »", relance11: "Ouvreurs 1", relance12: "Ouvreurs 2", relance13: "Ouvreurs 3", negoce: "Mail négoce", campagne: "Campagne sur mesure" };
 // Rang 3 : relance des visiteurs de la démo ; rang 4 : relance chaude (prospect intéressé mais silencieux) ;
 // rang 5 : mail « Espace prêt » (comptes prêts) ; rang 6 : son rappel.
 // Rang d'une relance → type de modèle tiré par l'automate (aperçu d'une relance en attente).
@@ -6542,6 +7487,8 @@ $("setForm").addEventListener("submit", async ev => {
   };
   // Date vide : la date actuelle est conservée (jamais « tout l'historique »).
   if ($("sFuSince").value) payload.followup_since = $("sFuSince").value;
+  // Nouvelle interface : ce qui ne concerne qu'une campagne se règle dans le suivi des campagnes.
+  if (EST_V2) CLES_CAMPAGNES.forEach(k => { delete payload[k]; });
   const btn = $("bSetSave");
   busy(btn, true, "Enregistrement…");
   try {
