@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <!-- Mode clair / sombre, appliqué avant le premier affichage (clair par défaut). -->
-<script>(function(){var t="light";try{if(localStorage.getItem("piloz_theme")==="dark")t="dark"}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t})();</script>
+<script>(function(){var t="light",u="";try{var q=location.search;if(/[?&]v2\b/.test(q))localStorage.setItem("piloz_ui","v2");if(/[?&]v1\b/.test(q))localStorage.removeItem("piloz_ui");u=localStorage.getItem("piloz_ui")||"";if(localStorage.getItem("piloz_theme")==="dark")t="dark"}catch(e){}if(u==="v2"){t="dark";document.documentElement.dataset.ui="v2"}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t})();</script>
 <title>Piloz Prospection</title>
 <link rel="icon" type="image/png" href="https://piloz.fr/assets/icons/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -640,6 +640,50 @@
   @media (max-width:1000px){.tt-grid{grid-template-columns:1fr}.tt-biblio,.tt-apercu{grid-column:auto;grid-row:auto}}
   html[data-theme="dark"] .nav-more .menu{box-shadow:0 18px 40px rgba(0,0,0,.55)}
   html[data-theme="dark"] .offre .tag{background:#6d5ef8}
+
+  /* ================= NOUVELLE INTERFACE (21/12/2026) : <html data-ui="v2"> =================
+     Activée par ?v2 (gardé dans localStorage « piloz_ui »), retirée par ?v1. Sans ce choix, rien ne change.
+     Fond sombre, violet, menu à gauche par groupes : la maquette validée le 21/12. */
+  html[data-ui="v2"]{
+    --ink:#f4f4f7; --ink-2:#d6d6e0; --ink-3:#2c2c36;
+    --paper:#1f1f26; --panel:#18181d;
+    --violet:#b3aaff; --violet-2:#8b7cfb; --violet-soft:#272344; --violet-dark:#b3aaff;
+    --muted:#a3a3b2; --line:#2c2c36; --line-2:#24242c;
+    --ok:#3ecf8e; --ok-soft:#14302a;
+    --warn:#f0a63a; --warn-soft:#352812;
+    --danger:#ff8a8a; --danger-soft:#3a1c21;
+    --blue:#6aadff; --blue-soft:#17273f;
+    --r:14px; --r-sm:10px;
+  }
+  html[data-ui="v2"] body{background:#101014}
+  html[data-ui="v2"] .theme-b{display:none}
+  html[data-ui="v2"] .side{background:#18181d}
+  html[data-ui="v2"] .mark-sub{color:#b3aaff}
+  html[data-ui="v2"] .nav-more{display:none}
+  html[data-ui="v2"] .nav-b{border-bottom:0;border-radius:12px;min-height:44px;padding:0 12px;gap:11px;font-size:.94rem;font-weight:500;color:#a3a3b2}
+  html[data-ui="v2"] .nav-b svg{display:block;flex:none}
+  html[data-ui="v2"] .nav-b:hover{background:#1f1f26;color:#f4f4f7}
+  html[data-ui="v2"] .nav-b.on{background:#272344;color:#b3aaff;font-weight:600}
+  html[data-ui="v2"] .nav-b .pill{margin-left:auto;background:#272344;color:#b3aaff;font-size:.8rem;padding:1px 9px}
+  html[data-ui="v2"] .nav-b .pill.hot{background:#6d5ef8;color:#fff}
+  html[data-ui="v2"] .nav-g{flex:none;font-size:.8rem;color:#a3a3b2;padding:14px 12px 4px;white-space:nowrap}
+  @media(min-width:861px){
+    html[data-ui="v2"] #app{display:flex;align-items:flex-start}
+    html[data-ui="v2"] .side{position:sticky;top:0;height:100vh;width:248px;flex:none;flex-direction:column;align-items:stretch;gap:0;padding:14px 12px 12px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
+    html[data-ui="v2"] .side-top{padding:4px 8px 12px}
+    html[data-ui="v2"] nav.side-nav{flex-direction:column;flex:1 0 auto;gap:3px;overflow:visible}
+    html[data-ui="v2"] .nav-b{width:100%}
+    html[data-ui="v2"] main{flex:1;min-height:100vh}
+    html[data-ui="v2"] .side-foot{flex-direction:column;align-items:flex-start;gap:4px;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:14px}
+    html[data-ui="v2"] .side-foot .lbl,html[data-ui="v2"] .side-foot b{display:block}
+    html[data-ui="v2"] .side-foot b{max-width:100%}
+    html[data-ui="v2"] .side-foot button{min-height:32px}
+  }
+  @media(max-width:860px){
+    html[data-ui="v2"] .nav-g{display:none}
+    html[data-ui="v2"] .nav-b{min-height:40px;margin:6px 0}
+    html[data-ui="v2"] nav.side-nav{gap:4px}
+  }
 </style>
 </head>
 <body>
@@ -1773,6 +1817,7 @@ const root = document.documentElement;
 const MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 const SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 function applyTheme(theme, remember){
+  if (root.dataset.ui === "v2"){ theme = "dark"; remember = false; }
   root.dataset.theme = theme;
   root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -3146,6 +3191,56 @@ if (navMore){
   navMore.querySelectorAll(".nav-b").forEach(b => b.addEventListener("click", () => { navMore.open = false; }));
   document.addEventListener("click", ev => { if (navMore.open && !navMore.contains(ev.target)) navMore.open = false; });
 }
+// Nouvelle interface (21/12/2026) : menu à gauche par groupes. Les boutons existants sont déplacés tels quels,
+// donc leurs clics et leurs compteurs continuent de marcher. Un écran oublié dans le plan reste affiché à la fin.
+(function navV2(){
+  if (document.documentElement.dataset.ui !== "v2") return;
+  const nav = document.querySelector("nav.side-nav");
+  if (!nav) return;
+  const ICO = {
+    auto: "M4 4v16h16M9 16v-5M13 16V8M17 16v-3",
+    target: "M15 20a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6",
+    negoces: "M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M2 21h20",
+    supp: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M6 6l12 12",
+    clients: "M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3",
+    tpl: "M3 5h18v14H3zM3 7l9 6 9-6",
+    seq: "M12 21v-8L5 6M12 13l7-7M5 11V6h5M14 6h5v5",
+    boites: "M16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5",
+    log: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2",
+    rep: "M9 7l-5 5 5 5M4 12h10a6 6 0 0 1 6 6v1",
+    revendeurs: "M15 20a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6",
+    tests: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9",
+    reseaux: "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6M8.6 13.5l6.8 4M15.4 6.5l-6.8 4",
+    settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4M8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"
+  };
+  const PLAN = [
+    [null, ["auto"]],
+    ["Trouver", ["target", "negoces", "supp", "clients"]],
+    ["Écrire et envoyer", ["tpl", "seq", "boites", "log"]],
+    ["Suivre", ["rep", "revendeurs", "tests"]],
+    ["Compte", ["reseaux", "settings"]]
+  ];
+  const boutons = {};
+  nav.querySelectorAll(".nav-b").forEach(b => { boutons[b.dataset.view] = b; });
+  const suite = document.createDocumentFragment();
+  const poser = (v) => {
+    const b = boutons[v];
+    if (!b) return;
+    delete boutons[v];
+    if (ICO[v]){
+      const ancien = b.querySelector("svg");
+      if (ancien) ancien.remove();
+      b.insertAdjacentHTML("afterbegin", '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICO[v] + '"/></svg>');
+    }
+    suite.appendChild(b);
+  };
+  PLAN.forEach(([titre, vues]) => {
+    if (titre){ const g = document.createElement("span"); g.className = "nav-g"; g.textContent = titre; suite.appendChild(g); }
+    vues.forEach(poser);
+  });
+  Object.keys(boutons).forEach(poser);
+  nav.insertBefore(suite, nav.firstChild);
+})();
 document.addEventListener("click", ev => {
   const g = ev.target.closest("[data-go]");
   if (g){ ev.preventDefault(); showView(g.getAttribute("data-go")); }
