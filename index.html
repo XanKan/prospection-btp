@@ -712,6 +712,81 @@
   .as-idees button:hover{border-color:#6d5ef8;color:var(--ink)}
   .as-rep{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
   .as-rep .md-quand{margin-bottom:10px}
+  /* Ciblage de la recherche (22/12/2026) : cartes numérotées, résumé et enregistrement à droite */
+  .cb{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start;max-width:1320px}
+  .cb-col{display:grid;gap:16px;min-width:0}
+  .cb .card{margin-top:0}
+  .cb-h{display:flex;gap:12px;align-items:flex-start;padding:16px 20px 0}
+  .cb-h>div{min-width:0}
+  .cb-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--violet-soft);color:var(--violet-dark);font-size:.8rem;font-weight:800}
+  .cb-h h3{font-size:1rem;font-weight:800;line-height:1.3}
+  .cb-h p{font-size:.83rem;color:var(--muted);margin-top:2px}
+  .cb-res{margin-left:auto;flex:none;max-width:44%;font-size:.78rem;font-weight:700;color:var(--violet-dark);background:var(--violet-soft);border-radius:99px;padding:4px 11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cb-res:empty{display:none}
+  .cb-b{padding:14px 20px 18px;display:grid;gap:14px}
+  .cb-bloc{display:grid;gap:9px}
+  .cb-detail{display:grid;gap:16px}
+  .cb-sous{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .cb-sous span{text-transform:none;letter-spacing:0;font-weight:500;font-size:.8rem}
+  .cb-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .cb-opt{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;font:inherit}
+  .cb-opt b{font-size:.9rem}
+  .cb-opt span{font-size:.79rem;color:var(--muted);line-height:1.4;font-weight:500}
+  .cb-opt input{position:absolute;opacity:0;width:0;height:0}
+  .cb-opt:hover{border-color:var(--violet)}
+  .cb-opt.on,.cb-opt:has(input:checked){border-color:var(--violet);background:var(--violet-soft);box-shadow:inset 0 0 0 1px var(--violet)}
+  .cb-opt:has(input:focus-visible){outline:2px solid var(--violet);outline-offset:2px}
+  .cb-outils{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .cb-outils .inp{flex:1;min-width:200px;max-width:420px}
+  .cb-groupe{display:grid;gap:8px;margin-top:12px}
+  .cb-groupe-t{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:800;color:var(--ink-2)}
+  .cb-groupe-t button{border:0;background:none;color:var(--violet);font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;padding:0}
+  .cb-plus{border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  #metChips>.cb-plus{margin-top:14px}
+  .cb-plus>summary{cursor:pointer;padding:10px 14px;font-size:.84rem;font-weight:700;color:var(--ink-2);list-style:none;display:flex;gap:8px;align-items:center}
+  .cb-plus>summary::-webkit-details-marker{display:none}
+  .cb-plus>summary::before{content:"+";font-weight:800;color:var(--violet);width:10px;flex:none}
+  .cb-plus[open]>summary::before{content:"–"}
+  .cb-plus>div{padding:0 14px 14px}
+  .cb-plus p{font-size:.82rem;color:var(--muted);line-height:1.55}
+  .cb-plus p + p{margin-top:8px}
+  .cb-raccourcis{display:flex;flex-wrap:wrap;gap:7px}
+  .cb-rac{border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink-2);font:inherit;font-size:.82rem;font-weight:600;padding:5px 12px;cursor:pointer}
+  .cb-rac:hover{border-color:var(--violet)}
+  .cb-rac.on{background:var(--violet-soft);border-color:var(--violet);color:var(--violet-dark)}
+  .swi.cb-sw{display:flex;align-items:flex-start;gap:12px}
+  .swi.cb-sw i{margin-top:1px}
+  .cb-sw b{display:block;font-size:.88rem;font-weight:700}
+  .cb-d{display:block;font-size:.81rem;color:var(--muted);line-height:1.45;margin-top:2px;font-weight:500}
+  .cb-err{font-size:.82rem;font-weight:700;color:var(--danger)}
+  .cb-inactif{opacity:.45}
+  .cb-alerte{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:1320px;margin-bottom:16px;padding:12px 16px;border:1px solid var(--warn);border-radius:12px;background:var(--warn-soft);font-size:.86rem;line-height:1.5}
+  .cb-alerte>div{flex:1;min-width:240px}
+  .cb-cote{position:sticky;top:12px;display:grid;gap:14px;min-width:0}
+  .cb-total{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .cb-liste{display:grid;gap:9px;margin:0;padding-top:12px;border-top:1px solid var(--line-2)}
+  .cb-liste div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;font-size:.83rem}
+  .cb-liste dt{color:var(--muted)}
+  .cb-liste dd{margin:0;font-weight:600}
+  .cb-etat{font-size:.8rem;font-weight:700;color:var(--ok)}
+  .cb-etat:empty{display:none}
+  .cb-etat.sale{color:var(--warn)}
+  .cb-boutons{display:grid;gap:8px}
+  @media (max-width:1100px){
+    .cb{grid-template-columns:minmax(0,1fr)}
+    .cb-cote{top:auto;bottom:10px;z-index:5}
+    .cb-cote>.card{box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .cb-cote .cb-liste,.cb-cote .cb-fin,.cb-cote #bTargetMax,.cb-cote .cb-sous{display:none}
+    .cb-cote .cb-b{gap:9px;padding:12px 16px 14px}
+    .cb-total{font-size:1.4rem}
+  }
+  @media (max-width:560px){.cb-h{flex-wrap:wrap}.cb-res{margin-left:38px;max-width:100%}}
+  /* Page PILOZ sur LinkedIn : état de la connexion officielle */
+  .lip{display:grid;gap:12px}
+  .lip>p{font-size:.88rem;line-height:1.55}
+  .lip-msg{padding:9px 13px;border-radius:10px;font-weight:600}
+  .lip-msg.ok{background:var(--ok-soft);color:var(--ok)}
+  .lip-msg.err{background:var(--danger-soft);color:var(--danger)}
   /* Créer une liste : étapes et cartes de sources */
   .ls-etapes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:12px}
   .ls-etapes span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--paper);color:var(--ink-2)}
@@ -1197,6 +1272,20 @@
       <section class="view" id="v-linkedin">
         <div class="rs-tabs" role="tablist"><button type="button" class="on" data-go="linkedin">LinkedIn</button><button type="button" class="" data-go="tiktok">TikTok</button><button type="button" class="" data-go="instagram">Instagram</button></div>
         <div class="card" style="margin-bottom:16px">
+          <div class="card-h"><h2>Page PILOZ sur LinkedIn</h2><div class="right"><span class="badge off" id="lipBadge">…</span></div></div>
+          <div class="card-b lip">
+            <p class="lip-msg" id="lipRetour" hidden></p>
+            <p id="lipTexte">Lecture de l'état de la connexion…</p>
+            <div class="li-row" id="lipActions"></div>
+            <p class="note" id="lipAuto"></p>
+            <details class="cb-plus"><summary>Ce que cette connexion fait, et ce qu'elle ne fait pas</summary><div>
+              <p><b>Elle publie vos posts au nom de la page PILOZ</b>, jamais de votre profil personnel. C'est la connexion officielle de LinkedIn : vous l'autorisez avec votre compte, qui doit être administrateur de la page. Elle dure environ 60 jours, puis se refait ici.</p>
+              <p><b>Elle n'écrit à personne.</b> LinkedIn ne laisse pas une page chercher des membres ni leur envoyer le premier message : cette connexion publie, rien d'autre.</p>
+              <p><b>Image jointe au post :</b> pour l'instant l'image Piloz standard (« Le BTP, piloté »), pas encore le visuel dessiné ici.</p>
+            </div></details>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
           <div class="card-h"><h2>Générer des posts</h2></div>
           <div class="card-b">
             <div class="li-row" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
@@ -1227,7 +1316,7 @@
                 <div class="li-textcol">
                   <label class="fl" for="liText">Texte du post</label>
                   <textarea class="inp" id="liText" rows="20"></textarea>
-                  <div class="li-row"><button type="button" class="b b-main b-sm" id="liCopyText">Copier le texte</button><button type="button" class="b b-out b-sm" id="liSave">Enregistrer</button><button type="button" class="b b-out b-sm" id="liDone">Marquer comme publié</button><button type="button" class="b b-out b-sm" id="liInsta">Publier sur Instagram</button></div>
+                  <div class="li-row"><button type="button" class="b b-main b-sm" id="liCopyText">Copier le texte</button><button type="button" class="b b-out b-sm" id="liSave">Enregistrer</button><button type="button" class="b b-out b-sm" id="liDone">Marquer comme publié</button><button type="button" class="b b-out b-sm" id="lipPublier" hidden>Publier sur la page PILOZ</button><button type="button" class="b b-out b-sm" id="liInsta">Publier sur Instagram</button></div>
                   <p class="help">Sur LinkedIn : « Commencer un post », collez le texte, puis collez le visuel (ou ajoutez l'image téléchargée). Pour une nouvelle série : « Générer des posts », en haut. Pour Instagram : « Publier sur Instagram ».</p>
                 </div>
               </div>
@@ -1368,79 +1457,141 @@
       </section>
 
       <section class="view" id="v-target">
-        <form class="card" id="targetForm" style="max-width:1080px">
-          <div class="fset">
-            <div class="fset-h"><h3>Zone</h3><span class="sub">numéros de départements séparés par des virgules — vide = toute la France</span></div>
-            <input class="inp" id="deps" placeholder="ex. 69, 01, 38, 42" style="max-width:420px" autocomplete="off">
-          </div>
-          <div class="fset">
-            <div class="fset-h"><h3>Source des adresses e-mail</h3><span class="sub">seules les entreprises qualifiées RGE publient leurs coordonnées en open data</span></div>
-            <div class="seg">
-              <label><input type="radio" name="src" value="actifs"> RGE actuels — adresses récentes</label>
-              <label><input type="radio" name="src" value="tous" checked> + anciens RGE — trois fois plus d'entreprises</label>
+        <div class="cb-alerte" id="cbAlerte" hidden></div>
+        <form class="cb" id="targetForm">
+          <div class="cb-col">
+            <div class="card">
+              <div class="cb-h"><span class="cb-n">1</span><div><h3>Quels métiers ?</h3><p>Tout le BTP d'un coup, ou seulement les métiers que vous choisissez.</p></div><span class="cb-res" id="cbResMet"></span></div>
+              <div class="cb-b">
+                <div class="cb-choix">
+                  <button type="button" class="cb-opt" data-cb-met="tout"><b>Tout le BTP</b><span>Bâtiment, génie civil et travaux spécialisés.</span></button>
+                  <button type="button" class="cb-opt" data-cb-met="voisins"><b>BTP et métiers voisins</b><span>Avec les paysagistes, le nettoyage, la maintenance, l'agencement…</span></button>
+                  <button type="button" class="cb-opt" data-cb-met="top"><b>Métiers à fort potentiel</b><span>Ceux où l'on coordonne le plus d'équipes et de chantiers.</span></button>
+                  <button type="button" class="cb-opt" data-cb-met="choix"><b>Je choisis</b><span>Un grand secteur ou des métiers précis, un par un.</span></button>
+                </div>
+                <div class="cb-detail" id="cbMetDetail" hidden>
+                  <div class="cb-bloc">
+                    <div class="cb-sous">Grands secteurs</div>
+                    <div class="chips" id="cbSect">
+                      <label class="chip"><input type="checkbox" name="secteur" value="41" checked> Construction de bâtiments</label>
+                      <label class="chip"><input type="checkbox" name="secteur" value="42" checked> Génie civil</label>
+                      <label class="chip"><input type="checkbox" name="secteur" value="43" checked> Travaux spécialisés</label>
+                    </div>
+                  </div>
+                  <div class="cb-bloc">
+                    <div class="cb-sous">Métiers précis <span>· dès qu'un métier est coché, il remplace les grands secteurs</span></div>
+                    <div class="cb-outils">
+                      <input class="inp" id="cbMetQ" type="search" placeholder="Chercher un métier : plomberie, couverture, paysagiste…" autocomplete="off" aria-label="Chercher un métier">
+                      <button type="button" class="b b-out b-xs" id="cbMetNone">Tout décocher</button>
+                    </div>
+                    <div id="metChips"></div>
+                    <p class="note" id="cbMetVide" hidden>Aucun métier ne correspond à cette recherche.</p>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p class="note" style="margin-top:10px" id="srcNote"></p>
-            <label class="swi" style="margin-top:14px"><input type="checkbox" id="tWeb" checked><i></i><span>Chercher aussi les entreprises <b>non RGE</b> sur leur site internet : domaine deviné depuis le nom, site vérifié par le SIREN ou le nom et la ville, adresse lue sur le site</span></label>
-            <p class="note" style="margin-top:8px" id="webNote">Pour chaque entreprise du ciblage sans adresse RGE, l'automate essaie dupont-batiment.fr, dupontbatiment.com… et ne retient un site que s'il porte le SIREN (mentions légales) ou le nom avec la ville. Comptez environ une adresse pour quatre à six entreprises de plus de 10 salariés. Les entreprises examinées sont mémorisées 180 jours. La recherche tourne en tâche dédiée toutes les deux minutes quand la réserve baisse.</p>
-          </div>
-          <div class="fset">
-            <div class="fset-h"><h3>Signal d'intention : marchés publics gagnés</h3><span class="sub">un marché de travaux notifié, c'est un chantier qui démarre dans les semaines qui viennent</span></div>
-            <label class="swi"><input type="checkbox" id="tMarches"><i></i> Chercher aussi les entreprises qui viennent de remporter un marché public de travaux (données essentielles de la commande publique, 60 derniers jours)</label>
-            <p class="note" style="margin-top:10px">Source ouverte, sans clé ni inscription : environ 1 000 entreprises par mois en France, avec leur SIRET. Les marchés paraissent en open data une à plusieurs semaines après leur notification : à chaque passage, les derniers parus sont pris en premier, puis l'arriéré page par page, même quand la file est pleine. Chaque titulaire passe par le même entonnoir (tranche d'effectif du ciblage, adresse RGE, prénom, score), gagne 15 points et reçoit le modèle « Chantier public » grâce à la variable <code class="k">{marche}</code>.</p>
-            <label class="swi" style="margin-top:14px"><input type="checkbox" id="tBodacc" checked><i></i> Chercher aussi les entreprises qui viennent de changer de dirigeant ou d'être reprises (annonces légales du BODACC, 14 derniers jours puis chaque jour)</label>
-            <p class="note" style="margin-top:10px">Source ouverte, sans clé ni inscription. Un changement de direction ou une reprise, c'est le moment où l'on revoit son organisation. Environ 5 entreprises de la cible par jour de parution, qui passent par le même entonnoir (code NAF et tranche d'effectif du ciblage, adresse RGE ou site internet, prénom, score), gagnent 10 points et partent en tête de file. Une reprise reçoit le modèle « Reprise d'entreprise » grâce à <code class="k">{evenement}</code> ; un changement de dirigeant n'est jamais cité dans le mail, car l'annonce ne dit pas ce qui a changé.</p>
-          </div>
-          <div class="fset">
-            <div class="fset-h"><h3>Secteur</h3><span class="sub">codes NAF de la construction</span></div>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="secteur" value="41" checked> Construction de bâtiments</label>
-              <label class="chip"><input type="checkbox" name="secteur" value="42" checked> Génie civil</label>
-              <label class="chip"><input type="checkbox" name="secteur" value="43" checked> Travaux spécialisés</label>
+            <div class="card">
+              <div class="cb-h"><span class="cb-n">2</span><div><h3>Quelle taille d'entreprise ?</h3><p>En nombre de salariés.</p></div><span class="cb-res" id="cbResEff"></span></div>
+              <div class="cb-b">
+                <div class="cb-raccourcis">
+                  <button type="button" class="cb-rac" data-cb-eff="01,02">Artisans, 1 à 5</button>
+                  <button type="button" class="cb-rac" data-cb-eff="03,11">Petites équipes, 6 à 19</button>
+                  <button type="button" class="cb-rac" data-cb-eff="12,21,22">PME, 20 à 199</button>
+                  <button type="button" class="cb-rac" data-cb-eff="01,02,03,11,12,21,22">Tout de 1 à 199</button>
+                </div>
+                <div class="cb-bloc">
+                  <div class="cb-sous">Tranches de l'INSEE <span>· près d'une entreprise sur trois n'a pas d'effectif renseigné</span></div>
+                  <div class="chips">
+                    <label class="chip"><input type="checkbox" name="eff" value="NN"> Non renseigné</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="00"> 0 salarié</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="01"> 1 à 2</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="02"> 3 à 5</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="03"> 6 à 9</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="11"> 10 à 19</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="12"> 20 à 49</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="21"> 50 à 99</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="22"> 100 à 199</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="31,32"> 200 à 499</label>
+                    <label class="chip"><input type="checkbox" name="eff" value="41,42,51,52,53"> 500 et +</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cb-h"><span class="cb-n">3</span><div><h3>Où ?</h3><p>Toute la France, des régions entières ou quelques départements.</p></div><span class="cb-res" id="cbResZone"></span></div>
+              <div class="cb-b">
+                <div class="cb-raccourcis" id="cbRegions"></div>
+                <div class="cb-bloc">
+                  <label class="cb-sous" for="deps">Départements <span>· numéros séparés par des virgules, vide = toute la France</span></label>
+                  <input class="inp" id="deps" placeholder="ex. 69, 01, 38, 42" style="max-width:520px" autocomplete="off">
+                  <p class="cb-err" id="cbZoneErr" hidden></p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cb-h"><span class="cb-n">4</span><div><h3>Où trouver les adresses e-mail ?</h3><p>Seules les entreprises qualifiées RGE publient leurs coordonnées en open data.</p></div><span class="cb-res" id="cbResSrc"></span></div>
+              <div class="cb-b">
+                <div class="cb-choix">
+                  <label class="cb-opt"><input type="radio" name="src" value="actifs"><b>RGE actuels</b><span>Moins d'entreprises, des adresses récentes.</span></label>
+                  <label class="cb-opt"><input type="radio" name="src" value="tous" checked><b>RGE actuels et anciens</b><span>Trois fois plus d'entreprises.</span></label>
+                </div>
+                <p class="note" id="srcNote"></p>
+                <label class="swi cb-sw"><input type="checkbox" id="tWeb" checked><i></i><span><b>Chercher aussi sur le site internet des entreprises non RGE</b><span class="cb-d">Le site est deviné depuis le nom, vérifié par le SIREN ou le nom et la ville, puis l'adresse est lue dessus.</span></span></label>
+                <details class="cb-plus"><summary>Comment marche la recherche sur les sites</summary><div>
+                  <p id="webNote">Pour chaque entreprise du ciblage sans adresse RGE, l'automate essaie dupont-batiment.fr, dupontbatiment.com… et ne retient un site que s'il porte le SIREN (mentions légales) ou le nom avec la ville. Comptez environ une adresse pour quatre à six entreprises de plus de 10 salariés. Les entreprises examinées sont mémorisées 180 jours. La recherche tourne en tâche dédiée toutes les deux minutes quand la réserve baisse.</p>
+                </div></details>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cb-h"><span class="cb-n">5</span><div><h3>Signaux d'activité</h3><p>Des entreprises repérées au bon moment, en plus de la recherche.</p></div><span class="cb-res" id="cbResSig"></span></div>
+              <div class="cb-b">
+                <label class="swi cb-sw"><input type="checkbox" id="tMarches"><i></i><span><b>Marchés publics de travaux gagnés</b><span class="cb-d">Un marché notifié, c'est un chantier qui démarre dans les semaines qui viennent. Données de la commande publique, 60 derniers jours.</span></span></label>
+                <label class="swi cb-sw"><input type="checkbox" id="tBodacc" checked><i></i><span><b>Changements de dirigeant et reprises</b><span class="cb-d">Le moment où l'on revoit son organisation. Annonces légales du BODACC, 14 derniers jours puis chaque jour.</span></span></label>
+                <details class="cb-plus"><summary>Détail des deux signaux</summary><div>
+                  <p><b>Marchés publics.</b> Source ouverte, sans clé ni inscription : environ 1 000 entreprises par mois en France, avec leur SIRET. Les marchés paraissent en open data une à plusieurs semaines après leur notification : à chaque passage, les derniers parus sont pris en premier, puis l'arriéré page par page, même quand la file est pleine. Chaque titulaire passe par le même entonnoir (tranche d'effectif du ciblage, adresse RGE, prénom, score), et gagne 15 points.</p>
+                  <p><b>BODACC.</b> Source ouverte, sans clé ni inscription. Environ 5 entreprises de la cible par jour de parution, qui passent par le même entonnoir (code NAF et tranche d'effectif du ciblage, adresse RGE ou site internet, prénom, score), gagnent 10 points et partent en tête de file.</p>
+                  <p>Les deux modèles de mail propres à ces signaux (« Chantier public », « Reprise d'entreprise ») sont archivés.</p>
+                </div></details>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cb-h"><span class="cb-n">6</span><div><h3>Quelle exigence ?</h3><p>Le niveau minimum pour qu'une entreprise soit contactée.</p></div><span class="cb-res" id="cbResQual"></span></div>
+              <div class="cb-b">
+                <div class="cb-bloc">
+                  <div class="cb-sous">Profil minimum <span>· score Piloz calculé sur l'effectif, les établissements, le chiffre d'affaires, la croissance, l'ancienneté et le RGE</span></div>
+                  <div class="seg">
+                    <label><input type="radio" name="minscore" value="0" checked> Toutes les entreprises</label>
+                    <label><input type="radio" name="minscore" value="40"> Bons profils (40 et +)</label>
+                    <label><input type="radio" name="minscore" value="65"> Prioritaires (65 et +)</label>
+                  </div>
+                </div>
+                <label class="swi cb-sw"><input type="checkbox" id="tReqFirst" checked><i></i><span><b>Prénom du dirigeant connu</b><span class="cb-d">Contacter uniquement les entreprises dont le prénom du dirigeant est connu, pour toujours écrire « Bonjour Prénom ».</span></span></label>
+              </div>
             </div>
           </div>
-          <div class="fset">
-            <div class="fset-h">
-              <h3>Métier précis</h3><span class="sub">optionnel — remplace le secteur ci-dessus</span><span class="spacer"></span>
-              <button type="button" class="b b-out b-xs" id="bMetAll">Tout sélectionner</button>
-              <button type="button" class="b b-out b-xs" id="bMetTop">Métiers à fort potentiel</button>
+          <aside class="cb-cote">
+            <div class="card">
+              <div class="cb-b">
+                <div class="cb-sous">Votre cible</div>
+                <div>
+                  <div class="cb-total" id="cbTotal">…</div>
+                  <p class="note" id="targetEstimate"></p>
+                </div>
+                <dl class="cb-liste" id="cbListe"></dl>
+                <p class="cb-etat" id="cbEtat"></p>
+                <div class="cb-boutons">
+                  <button type="submit" class="b b-main" id="bTargetSave">Enregistrer le ciblage</button>
+                  <button type="button" class="b b-out" id="cbAnnuler" hidden>Annuler mes changements</button>
+                  <button type="button" class="b b-out" id="bTargetMax" title="Tout le BTP, toutes tailles, RGE actuels et anciens">Volume maximum</button>
+                </div>
+                <p class="note cb-fin">Quand vous enregistrez, les entreprises en réserve qui n'ont pas encore été contactées sont remplacées par celles du nouveau ciblage.</p>
+              </div>
             </div>
-            <div class="chips" id="metChips"></div>
-          </div>
-          <div class="fset">
-            <div class="fset-h"><h3>Effectif salarié</h3><span class="sub">tranches INSEE — près d'une entreprise sur trois n'a pas d'effectif renseigné</span></div>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="eff" value="NN"> Non renseigné</label>
-              <label class="chip"><input type="checkbox" name="eff" value="00"> 0 salarié</label>
-              <label class="chip"><input type="checkbox" name="eff" value="01"> 1 à 2</label>
-              <label class="chip"><input type="checkbox" name="eff" value="02"> 3 à 5</label>
-              <label class="chip"><input type="checkbox" name="eff" value="03"> 6 à 9</label>
-              <label class="chip"><input type="checkbox" name="eff" value="11"> 10 à 19</label>
-              <label class="chip"><input type="checkbox" name="eff" value="12"> 20 à 49</label>
-              <label class="chip"><input type="checkbox" name="eff" value="21"> 50 à 99</label>
-              <label class="chip"><input type="checkbox" name="eff" value="22"> 100 à 199</label>
-              <label class="chip"><input type="checkbox" name="eff" value="31,32"> 200 à 499</label>
-              <label class="chip"><input type="checkbox" name="eff" value="41,42,51,52,53"> 500 et +</label>
-            </div>
-          </div>
-          <div class="fset">
-            <div class="fset-h"><h3>Profil minimum</h3><span class="sub">score Piloz calculé sur l'effectif, les établissements, le chiffre d'affaires, la croissance, l'ancienneté et le RGE</span></div>
-            <div class="seg">
-              <label><input type="radio" name="minscore" value="0" checked> Toutes les entreprises</label>
-              <label><input type="radio" name="minscore" value="40"> Bons profils (40 et +)</label>
-              <label><input type="radio" name="minscore" value="65"> Prioritaires (65 et +)</label>
-            </div>
-          </div>
-          <div class="fset">
-            <div class="fset-h"><h3>Personnalisation</h3></div>
-            <label class="swi"><input type="checkbox" id="tReqFirst" checked><i></i> Contacter uniquement les entreprises dont le prénom du dirigeant est connu, pour toujours écrire « Bonjour Prénom »</label>
-          </div>
-          <div class="run">
-            <button type="submit" class="b b-main" id="bTargetSave">Enregistrer le ciblage</button>
-            <button type="button" class="b b-out" id="bTargetMax" title="Tout le BTP, toutes tailles, RGE actuels et anciens">Volume maximum</button>
-            <span class="note" id="targetEstimate"></span>
-          </div>
+            <details class="cb-plus cb-fin"><summary>Comment l'automate s'en sert</summary><div>
+              <p>L'automate parcourt ces entreprises département par département, à tour de rôle, et en garde toujours une réserve d'avance. Chacune ne reçoit qu'un seul message.</p>
+            </div></details>
+          </aside>
         </form>
-        <p class="note" style="max-width:80ch;margin-top:14px">L'automate parcourt ces entreprises département par département, à tour de rôle, et en garde toujours une réserve d'avance. Chacune ne reçoit qu'un seul message. Quand vous changez le ciblage, les entreprises en réserve qui n'ont pas encore été contactées sont remplacées par celles du nouveau ciblage.</p>
       </section>
 
       <!-- ==================== REVENDEURS ==================== -->
@@ -2214,7 +2365,7 @@ async function enterOnce(){
   try { localStorage.setItem("piloz-prospection-vu", "1"); } catch(e){}
   $("login").hidden = true;
   $("app").hidden = false;
-  if (!booted){ booted = true; startPolling(); loadNegoces(true); TKPUB.retour(); }
+  if (!booted){ booted = true; startPolling(); loadNegoces(true); TKPUB.retour(); LIP.retour(); }
 }
 
 async function boot(){
@@ -2367,6 +2518,7 @@ async function loadLinkedin(){
     LI.posts = (r.posts || []).filter(liIsNew).sort((a, b) =>
       (a.status === "publie") - (b.status === "publie") || (a.status === "publie" ? String(b.published_at || "").localeCompare(String(a.published_at || "")) : a.position - b.position));
     LI.loaded = true;
+    LIP.recevoir(r);
   } catch(e){ if (e.code !== "session") toast(e.message || "Chargement impossible"); return; }
   if (LI.idx >= LI.posts.length) LI.idx = 0;
   const ready = LI.posts.filter((p) => p.status !== "publie").length;
@@ -2387,6 +2539,7 @@ function renderLinkedinList(){
 async function renderLinkedinPost(){
   const p = LI.posts[LI.idx];
   $("liEmpty").hidden = Boolean(p); $("liPost").hidden = !p;
+  LIP.majBouton();
   if (!p) return;
   $("liText").value = p.texte || "";
   $("liTitre").value = (p.visuel_spec || {}).titre || "";
@@ -2396,6 +2549,105 @@ async function renderLinkedinPost(){
   $("liPos").textContent = (LI.idx + 1) + " / " + LI.posts.length;
   await drawLinkedin(p);
 }
+
+/* Page entreprise sur LinkedIn (22/12/2026) : connexion officielle de la page, pour y publier les posts.
+   Rien d'autre : LinkedIn ne laisse pas une page chercher des membres ni leur écrire en premier. */
+const LIP = (() => {
+  let etat = null, retourMsg = null;
+  const jour = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); };
+  // attente, serveur (application pas configurée), jamais, expiree, sanspage (connecté sans page reliée), reliee.
+  function situation(){
+    if (!etat) return "attente";
+    const li = etat.linkedin || {};
+    if (!li.connected) return !etat.oauthReady ? "serveur" : li.expires_at ? "expiree" : "jamais";
+    return li.org_id ? "reliee" : "sanspage";
+  }
+  const CONDITIONS = "Deux conditions côté LinkedIn : l'application LinkedIn de Piloz doit avoir l'accès « Community Management API », et votre compte doit être administrateur de la page PILOZ.";
+  function dessiner(){
+    if (!$("lipTexte")) return;
+    const s = situation(), li = (etat && etat.linkedin) || {}, reglages = (etat && etat.settings) || {};
+    const badge = { attente: ["off", "…"], serveur: ["off", "Non configurée"], jamais: ["off", "Non connectée"], expiree: ["failed", "Connexion expirée"], sanspage: ["queued", "Aucune page reliée"], reliee: ["sent", "Page reliée"] }[s];
+    $("lipBadge").className = "badge " + badge[0];
+    $("lipBadge").textContent = badge[1];
+    $("lipTexte").innerHTML = {
+      attente: "Lecture de l'état de la connexion…",
+      serveur: "L'application LinkedIn de Piloz n'est pas configurée côté serveur : la connexion de la page n'est pas possible pour l'instant.",
+      jamais: "La page PILOZ n'est pas reliée à l'outil. Connectez-la avec votre compte LinkedIn : vos posts pourront partir sur la page depuis cet écran, sans copier-coller.",
+      expiree: "La connexion a expiré le <b>" + esc(jour(li.expires_at)) + "</b>. Reconnectez la page avec votre compte LinkedIn : vos posts pourront partir sur la page depuis cet écran, sans copier-coller." +
+        (li.org_id ? "" : " La dernière fois, LinkedIn n'avait relié aucune page. " + CONDITIONS),
+      sanspage: "Votre compte est connecté, mais LinkedIn n'a relié aucune page entreprise : rien ne peut être publié. " + CONDITIONS + " Ensuite, reconnectez.",
+      reliee: "Page <b>« " + esc(li.org_name || "PILOZ") + " »</b> reliée jusqu'au " + esc(jour(li.expires_at)) + ". Les posts partent au nom de la page, jamais de votre profil : bouton « Publier sur la page PILOZ », sous le texte du post."
+    }[s];
+    const b = (id, texte, plein) => '<button type="button" class="b ' + (plein ? "b-main" : "b-out") + ' b-sm" data-lip="' + id + '">' + texte + "</button>";
+    $("lipActions").innerHTML = s === "attente" || s === "serveur" ? "" :
+      b("connecter", s === "jamais" ? "Connecter la page LinkedIn" : "Reconnecter la page LinkedIn", s !== "reliee") + (s === "reliee" || s === "sanspage" ? b("deconnecter", "Déconnecter") : "");
+    $("lipAuto").innerHTML = !etat ? "" : reglages.enabled
+      ? "<b>Publication automatique allumée</b> (" + esc(String(reglages.post_time || "").slice(0, 5)) + "). Elle prend aussi d'anciens posts qui ne sont plus affichés ici : mieux vaut l'éteindre. " + b("auto-off", "Éteindre la publication automatique")
+      : "Publication automatique : éteinte. Elle sera proposée ici dans une prochaine étape (un post par jour à l'heure choisie, pris dans cette liste, avec son visuel).";
+    $("lipRetour").hidden = !retourMsg;
+    if (retourMsg){ $("lipRetour").className = "lip-msg " + (retourMsg.ok ? "ok" : "err"); $("lipRetour").textContent = retourMsg.texte; }
+    majBouton();
+  }
+  // Le bouton de publication suit le post affiché : visible seulement quand une page est reliée.
+  function majBouton(){
+    const btn = $("lipPublier"), p = LI.posts[LI.idx];
+    if (!btn) return;
+    btn.hidden = situation() !== "reliee" || !p;
+    btn.disabled = Boolean(p && p.status === "publie");
+  }
+  async function connecter(btn){
+    busy(btn, true, "Ouverture de LinkedIn…");
+    try {
+      const r = await api("reseau.connect.start", {});
+      if (!r || !r.url) throw new Error("Adresse de connexion absente.");
+      location.href = r.url;
+    } catch(e){ busy(btn, false); toast(e.message || "Connexion impossible.", 7000); }
+  }
+  async function deconnecter(){
+    if (!confirm("Déconnecter la page LinkedIn de l'outil ? Plus rien ne pourra y être publié depuis cet écran.")) return;
+    try {
+      if (etat && etat.settings && etat.settings.enabled) await api("reseau.settings.save", { enabled: false });
+      await api("reseau.disconnect", {});
+      retourMsg = null;
+      toast("Page LinkedIn déconnectée.");
+      await loadLinkedin();
+    } catch(e){ toast(e.message || "Déconnexion impossible.", 6000); }
+  }
+  async function eteindre(){
+    try { await api("reseau.settings.save", { enabled: false }); toast("Publication automatique éteinte."); await loadLinkedin(); }
+    catch(e){ toast(e.message || "Enregistrement impossible.", 6000); }
+  }
+  async function publier(btn){
+    const p = LI.posts[LI.idx];
+    if (!p || p.status === "publie" || situation() !== "reliee") return;
+    if ($("liText").value !== (p.texte || "")) return toast("Ce post a des changements non enregistrés : cliquez « Enregistrer » avant de publier.", 6000);
+    if (!confirm("Publier ce post maintenant sur la page PILOZ ?\n\nIl sera visible de tous sur LinkedIn, avec l'image Piloz standard (pas encore le visuel affiché ici). Une publication ne se retire que depuis LinkedIn.")) return;
+    busy(btn, true, "Publication…");
+    try {
+      await api("reseau.publish", { id: p.id });
+      toast("Post publié sur la page PILOZ.", 6000);
+      await loadLinkedin();
+    } catch(e){ toast(e.message || "Publication refusée par LinkedIn.", 9000); }
+    busy(btn, false);
+  }
+  // Retour de LinkedIn après l'autorisation : l'adresse porte #li=ok.message ou #li=err.message.
+  function retour(){
+    const m = /^#li=(ok|err)\.(.*)$/.exec(location.hash || "");
+    if (!m) return;
+    let texte = m[2];
+    try { texte = decodeURIComponent(m[2]); } catch(e){}
+    retourMsg = { ok: m[1] === "ok", texte };
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+    showView("linkedin");
+    toast(texte, 9000);
+  }
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest("[data-lip]");
+    if (a) return ({ connecter, deconnecter, "auto-off": eteindre })[a.dataset.lip](a);
+    if (ev.target.closest("#lipPublier")) publier($("lipPublier"));
+  });
+  return { recevoir(r){ etat = r; dessiner(); }, majBouton, retour, situation };
+})();
 
 /* ---------- Dessin des visuels ---------- */
 function liRound(ctx, x, y, w, h, r){
@@ -3408,7 +3660,7 @@ const VIEWS = {
   negoces:  { t:"Négoces", s:"Les négoces partenaires de l'offre comptoir : mail de proposition, flyers au comptoir et classement du petit-déjeuner." },
   boites:   { t:"Boîtes d'envoi", s:"Chaque boîte et chaque domaine : quotas, montée progressive, résultats et santé." },
   rep:      { t:"Réponses", s:"Les réponses des boîtes d'envoi, réunies et classées automatiquement." },
-  linkedin: { t:"LinkedIn", s:"Posts prêts à publier : copiez le texte, copiez ou téléchargez le visuel, collez sur LinkedIn." },
+  linkedin: { t:"LinkedIn", s:"Posts prêts à publier : sur la page PILOZ une fois reliée, ou en copiant le texte et le visuel." },
   reseaux:  { t:"Réseaux sociaux", s:"LinkedIn, TikTok et Instagram." },
   instagram: { t:"Instagram", s:"Reels et posts publiés sur @piloz_btp par l'API : tout de suite ou programmés, avec leurs statistiques." },
   tiktok:   { t:"TikTok", s:"Vidéos verticales avec voix off : Claude écrit, Claire ou Sarah lit, la vidéo se monte ici. Téléchargez le MP4 et publiez-le vous-même." },
@@ -5011,7 +5263,7 @@ const LS = (() => {
         ["Choix des colonnes", "Doublons et exclusions retirés", "Pas encore en service"], "") +
       src("linkedin", "LinkedIn", "Posts prêts à publier", ["off", "Sans robot"],
         "LinkedIn interdit les logiciels qui pilotent un compte et restreint ceux qu'il repère. Une page ne peut pas écrire en premier.",
-        ["Posts rédigés et visuels prêts", "Prises de contact à la main, depuis votre profil"], vers("reseaux", "Réseaux sociaux")) +
+        ["Posts rédigés et visuels prêts", "Connexion officielle de la page, pour publier", "Prises de contact à la main, depuis votre profil"], vers("reseaux", "Réseaux sociaux")) +
       src("maps", "Google Maps", "Non branché", ["off", "Non retenu"],
         "L'accès aux données de Google Maps est payant. L'annuaire officiel couvre déjà toutes les entreprises du BTP, avec leur commune.", [], "");
     if ($("lsNb")) $("lsNb").textContent = "3 sources en service";
@@ -6756,10 +7008,24 @@ for (const m of METIERS) for (const code of m.c.split(",")) NAF_NAME[code] = m.n
 const SECT_NAME = { "41":"construction de bâtiments", "42":"génie civil", "43":"travaux spécialisés" };
 const DEFAULT_EFFS = ["03", "11", "12", "21", "22"];
 
-$("metChips").innerHTML = METIERS.map((m, i) =>
-  (m.voisin && !(METIERS[i - 1] || {}).voisin ? '<span class="chips-sep">Métiers voisins du BTP et métiers d’intervention (paysagistes, nettoyage et interventions reçoivent leur propre mail)</span>' : "") +
-  '<label class="chip"><input type="checkbox" name="metier" value="' + m.c + '"' + (m.top ? ' data-top="1"' : "") + "> " + esc(m.n) + "</label>"
-).join("");
+// Métiers rangés par famille (22/12/2026) : le BTP d'abord, les métiers voisins dans un bloc replié.
+const CB_FAMILLES = ["Gros œuvre et structure", "Second œuvre et finitions", "Travaux publics et réseaux",
+  "Extérieur et nettoyage", "Fabrication et agencement", "Installation, maintenance et sécurité", "Études, environnement et divers"];
+const CB_GROS = ["41.20A", "41.20B", "43.99C", "43.91A", "43.91B", "43.99A", "43.99B", "43.11Z", "43.12A", "43.13Z"];
+const cbCle = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function cbFamille(m){
+  const code = m.c.split(",")[0], p = code.slice(0, 2);
+  if (!m.voisin) return CB_FAMILLES[p === "42" ? 2 : CB_GROS.includes(code) ? 0 : 1];
+  return CB_FAMILLES[["81", "01", "02"].includes(p) ? 3 : ["16", "25", "31", "47", "23"].includes(p) ? 4 : ["33", "95", "80", "35"].includes(p) ? 5 : 6];
+}
+(() => {
+  const puce = m => '<label class="chip" data-cb-nom="' + esc(cbCle(m.n + " " + m.c)) + '"><input type="checkbox" name="metier" value="' + m.c + '"' + (m.top ? ' data-top="1"' : "") + "> " + esc(m.n) + "</label>";
+  const groupes = liste => CB_FAMILLES.map(f => [f, liste.filter(m => cbFamille(m) === f)]).filter(g => g[1].length).map(([f, l]) =>
+    '<div class="cb-groupe"><div class="cb-groupe-t"><span>' + f + '</span><button type="button" data-cb-groupe>Tout cocher</button></div><div class="chips">' + l.map(puce).join("") + "</div></div>").join("");
+  $("metChips").innerHTML = groupes(METIERS.filter(m => !m.voisin)) +
+    '<details class="cb-plus" id="cbVoisins"><summary>Métiers voisins du BTP et métiers d\'intervention<span class="cb-res" id="cbResVoisins"></span></summary><div>' +
+    groupes(METIERS.filter(m => m.voisin)) + "</div></details>";
+})();
 
 function targetSummary(t){
   t = t || {};
@@ -6779,16 +7045,154 @@ function parseDeps(text){
   return [...new Set(list)];
 }
 const metBoxes = () => [...document.querySelectorAll("input[name=metier]")];
-$("bMetAll").addEventListener("click", () => {
-  const all = metBoxes().every(c => c.checked);
-  metBoxes().forEach(c => { c.checked = !all; });
-  $("bMetAll").textContent = all ? "Tout sélectionner" : "Tout désélectionner";
-  targetChanged();
+/* Ciblage refait le 22/12/2026 : cartes numérotées, raccourcis, résumé à droite. Les champs gardent leurs noms,
+   donc readTarget, fillTarget et l'enregistrement ne changent pas. */
+const CB = { ouvert: false };
+// Tranches dans l'ordre de l'écran : [valeur de la case, borne basse, borne haute].
+const CB_EFF = [["NN"], ["00", 0, 0], ["01", 1, 2], ["02", 3, 5], ["03", 6, 9], ["11", 10, 19], ["12", 20, 49], ["21", 50, 99], ["22", 100, 199], ["31,32", 200, 499], ["41,42,51,52,53", 500, null]];
+const CB_REGIONS = [["Île-de-France", "ile de france"], ["Auvergne-Rhône-Alpes", "auvergne rhone alpes"], ["Bourgogne-Franche-Comté", "bourgogne franche comte"],
+  ["Bretagne", "bretagne"], ["Centre-Val de Loire", "centre val de loire"], ["Corse", "corse"], ["Grand Est", "grand est"], ["Hauts-de-France", "hauts de france"],
+  ["Normandie", "normandie"], ["Nouvelle-Aquitaine", "nouvelle aquitaine"], ["Occitanie", "occitanie"], ["Pays de la Loire", "pays de la loire"], ["Provence-Alpes-Côte d'Azur", "paca"]];
+const cbBoites = nom => [...document.querySelectorAll("input[name=" + nom + "]")];
+$("cbRegions").innerHTML = '<button type="button" class="cb-rac" data-cb-reg="">Toute la France</button>' +
+  CB_REGIONS.map(([n, k]) => '<button type="button" class="cb-rac" data-cb-reg="' + k + '">' + esc(n) + "</button>").join("");
+
+// tout = les trois secteurs sans métier précis ; voisins = tous les métiers de l'écran ; top = les métiers à fort potentiel ; sinon choix.
+function cbModeMetiers(){
+  const tous = metBoxes(), coches = tous.filter(c => c.checked);
+  if (!coches.length) return cbBoites("secteur").every(c => c.checked) ? "tout" : "choix";
+  if (coches.length === tous.length) return "voisins";
+  return coches.every(c => c.dataset.top === "1") && coches.length === tous.filter(c => c.dataset.top === "1").length ? "top" : "choix";
+}
+// Départements saisis, sans jamais bloquer l'affichage : { liste, inconnus }.
+function cbDeps(){
+  const brut = String($("deps").value || "").toUpperCase().split(/[\s,;]+/).filter(Boolean).map(d => /^\d$/.test(d) ? "0" + d : d);
+  return { liste: [...new Set(brut.filter(d => DEPS.includes(d)))], inconnus: brut.filter(d => !DEPS.includes(d)) };
+}
+function cbTexteEff(){
+  const coches = cbBoites("eff").filter(c => c.checked).map(c => c.value);
+  if (!coches.length) return "À choisir";
+  const rangs = coches.filter(v => v !== "NN").map(v => CB_EFF.findIndex(e => e[0] === v)).sort((a, b) => a - b);
+  let txt = "";
+  if (rangs.length){
+    const suite = rangs.every((r, i) => !i || r === rangs[i - 1] + 1), a = CB_EFF[rangs[0]], b = CB_EFF[rangs[rangs.length - 1]];
+    txt = !suite ? rangs.map(r => { const e = CB_EFF[r]; return e[2] == null ? e[1] + " et plus" : e[1] === e[2] ? String(e[1]) : e[1] + " à " + e[2]; }).join(", ") + " salariés"
+      : b[2] == null ? (a[1] ? a[1] + " salariés et plus" : "Toutes les tailles") : a[1] === b[2] ? "0 salarié" : a[1] + " à " + b[2] + " salariés";
+  }
+  return coches.includes("NN") ? (txt ? txt + ", et effectif non renseigné" : "Effectif non renseigné") : txt;
+}
+function cbTexteZone(d){
+  if (!d.liste.length) return "Toute la France";
+  const dedans = CB_REGIONS.filter(([, k]) => AS_REGIONS[k].every(x => d.liste.includes(x)));
+  const couverts = new Set(dedans.flatMap(([, k]) => AS_REGIONS[k]));
+  if (dedans.length && dedans.length <= 3 && d.liste.every(x => couverts.has(x))) return dedans.map(r => r[0]).join(", ");
+  return d.liste.length === 1 ? "Département " + d.liste[0] : d.liste.length <= 6 ? "Départements " + d.liste.join(", ") : d.liste.length + " départements";
+}
+// Remet à jour tout ce qui se déduit des cases : choix mis en avant, pastilles des cartes, résumé, état d'enregistrement.
+function cbMaj(){
+  if (!$("cbListe")) return;
+  const maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const coches = metBoxes().filter(c => c.checked), mode = cbModeMetiers(), vue = CB.ouvert ? "choix" : mode;
+  const sect = cbBoites("secteur").filter(c => c.checked).map(c => c.value);
+  document.querySelectorAll("[data-cb-met]").forEach(b => { const on = b.dataset.cbMet === vue; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  $("cbMetDetail").hidden = vue !== "choix";
+  $("cbSect").classList.toggle("cb-inactif", coches.length > 0);
+  const noms = coches.map(c => c.parentNode.textContent.trim());
+  const met = mode === "tout" ? "Tout le BTP" : mode === "voisins" ? "BTP et métiers voisins" : mode === "top" ? "Métiers à fort potentiel (" + coches.length + ")"
+    : coches.length ? (coches.length <= 3 ? noms.join(", ") : coches.length + " métiers (" + noms.slice(0, 2).join(", ") + "…)")
+    : sect.length ? sect.map(s => maj(SECT_NAME[s] || s)).join(", ") : "À choisir";
+  $("cbResMet").textContent = mode === "choix" && coches.length > 1 ? coches.length + " métiers" : met;
+  document.querySelectorAll("#metChips .cb-groupe").forEach(g => {
+    g.querySelector("[data-cb-groupe]").textContent = [...g.querySelectorAll("input")].every(c => c.checked) ? "Tout décocher" : "Tout cocher";
+  });
+  const nv = document.querySelectorAll("#cbVoisins input:checked").length;
+  $("cbResVoisins").textContent = nv ? nv + (nv > 1 ? " cochés" : " coché") : "";
+
+  const effs = cbBoites("eff").filter(c => c.checked).map(c => c.value).join(","), taille = cbTexteEff();
+  $("cbResEff").textContent = taille;
+  document.querySelectorAll("[data-cb-eff]").forEach(b => b.classList.toggle("on", b.dataset.cbEff === effs));
+
+  const d = cbDeps(), zone = cbTexteZone(d);
+  $("cbResZone").textContent = zone;
+  document.querySelectorAll("[data-cb-reg]").forEach(b => {
+    const k = b.dataset.cbReg;
+    b.classList.toggle("on", k ? AS_REGIONS[k].every(x => d.liste.includes(x)) : !d.liste.length && !d.inconnus.length);
+  });
+  $("cbZoneErr").hidden = !d.inconnus.length;
+  $("cbZoneErr").textContent = d.inconnus.length ? "Département inconnu : " + d.inconnus.join(", ") + "." : "";
+
+  const tousRge = document.querySelector("input[name=src]:checked").value === "tous";
+  $("cbResSrc").textContent = (tousRge ? "RGE actuels et anciens" : "RGE actuels") + ($("tWeb").checked ? " + sites" : "");
+  const sig = [$("tMarches").checked ? "Marchés publics" : "", $("tBodacc").checked ? "BODACC" : ""].filter(Boolean);
+  $("cbResSig").textContent = sig.length ? sig.length + (sig.length > 1 ? " allumés" : " allumé") : "Éteints";
+  const score = document.querySelector("input[name=minscore]:checked").value, prenom = $("tReqFirst").checked;
+  const qual = (score === "65" ? "Profils prioritaires" : score === "40" ? "Bons profils" : "Toutes les entreprises") + (prenom ? ", prénom connu" : "");
+  $("cbResQual").textContent = score === "0" && !prenom ? "Aucune" : qual;
+
+  $("cbListe").innerHTML = [["Métiers", met], ["Taille", taille], ["Zone", zone],
+    ["Adresses", (tousRge ? "RGE actuels et anciens" : "RGE actuels") + ($("tWeb").checked ? ", plus les sites internet" : "")],
+    ["Signaux", sig.length ? sig.join(", ") : "Aucun"], ["Exigence", qual]]
+    .map(([a, b]) => "<div><dt>" + a + "</dt><dd>" + esc(b) + "</dd></div>").join("");
+  $("cbEtat").className = "cb-etat" + (targetDirty ? " sale" : "");
+  $("cbEtat").textContent = targetDirty ? "Changements non enregistrés" : state ? "Ciblage enregistré" : "";
+  $("cbAnnuler").hidden = !targetDirty;
+  // La recherche de nouvelles entreprises suit la campagne « Premier mail » : éteinte, ce ciblage ne sert pas.
+  const arret = Boolean(state && state.settings && !state.settings.autopilot);
+  $("cbAlerte").hidden = !arret;
+  if (arret && !$("cbAlerte").firstChild) $("cbAlerte").innerHTML = "<div><b>La recherche de nouvelles entreprises est à l'arrêt.</b> La campagne « Premier mail » est éteinte : ce ciblage est gardé et servira dès qu'elle sera rallumée.</div>" +
+    '<button type="button" class="b b-out b-sm" data-go="camp">Suivi des campagnes</button>';
+}
+document.addEventListener("click", ev => {
+  const m = ev.target.closest("[data-cb-met]"), e = ev.target.closest("[data-cb-eff]"), r = ev.target.closest("[data-cb-reg]"), g = ev.target.closest("[data-cb-groupe]");
+  if (m){
+    const quoi = m.dataset.cbMet;
+    CB.ouvert = quoi === "choix";
+    if (quoi === "choix") return cbMaj();
+    if (quoi === "tout") cbBoites("secteur").forEach(c => { c.checked = true; });
+    metBoxes().forEach(c => { c.checked = quoi === "voisins" || (quoi === "top" && c.dataset.top === "1"); });
+    return targetChanged();
+  }
+  if (e){
+    const v = e.dataset.cbEff.split(",");
+    cbBoites("eff").forEach(c => { c.checked = v.includes(c.value); });
+    return targetChanged();
+  }
+  if (r){
+    const k = r.dataset.cbReg, d = cbDeps();
+    let liste = [];
+    if (k){
+      const reg = AS_REGIONS[k];
+      liste = reg.every(x => d.liste.includes(x)) ? d.liste.filter(x => !reg.includes(x)) : [...new Set(d.liste.concat(reg))];
+      liste.sort((a, b) => DEPS.indexOf(a) - DEPS.indexOf(b));
+    }
+    $("deps").value = liste.join(", ");
+    return targetChanged();
+  }
+  if (g){
+    const b = [...g.closest(".cb-groupe").querySelectorAll("input")], plein = b.every(c => c.checked);
+    b.forEach(c => { c.checked = !plein; });
+    return targetChanged();
+  }
 });
-$("bMetTop").addEventListener("click", () => {
-  metBoxes().forEach(c => { c.checked = c.dataset.top === "1"; });
-  $("bMetAll").textContent = "Tout sélectionner";
-  targetChanged();
+$("cbMetNone").addEventListener("click", () => { metBoxes().forEach(c => { c.checked = false; }); targetChanged(); });
+// La recherche d'un métier filtre l'affichage, sans toucher au ciblage (elle ne remonte pas au formulaire).
+["input", "change", "search"].forEach(t => $("cbMetQ").addEventListener(t, ev => {
+  ev.stopPropagation();
+  const q = cbCle($("cbMetQ").value.trim());
+  let vus = 0;
+  document.querySelectorAll("#metChips .chip").forEach(l => { const ok = !q || l.dataset.cbNom.includes(q); l.hidden = !ok; if (ok) vus++; });
+  document.querySelectorAll("#metChips .cb-groupe").forEach(gr => { gr.hidden = !gr.querySelector(".chip:not([hidden])"); });
+  const v = $("cbVoisins");
+  v.hidden = !v.querySelector(".chip:not([hidden])");
+  if (q) v.open = !v.hidden;
+  $("cbMetVide").hidden = vus > 0;
+}));
+$("cbMetQ").addEventListener("keydown", ev => { if (ev.key === "Enter") ev.preventDefault(); });
+$("cbAnnuler").addEventListener("click", () => {
+  if (!state) return;
+  targetDirty = false;
+  fillTarget();
+  toast("Changements annulés : le ciblage enregistré est de retour.", 4000);
 });
 function srcNote(){
   const tous = document.querySelector("input[name=src]:checked").value === "tous";
@@ -6836,17 +7240,19 @@ function fillTarget(){
   const scoreValue = score >= 65 ? "65" : score >= 40 ? "40" : "0";
   document.querySelectorAll("input[name=minscore]").forEach(r => { r.checked = r.value === scoreValue; });
   srcNote();
+  CB.ouvert = false;
+  cbMaj();
   estimate();
 }
 
 // Estimation du stock : une requête par département (ou une seule pour la
 // France entière) avec per_page=1, juste pour lire le total.
 let estimateT = null, estimateRun = 0;
-function targetChanged(){ targetDirty = true; srcNote(); clearTimeout(estimateT); estimateT = setTimeout(estimate, 500); }
+function targetChanged(){ targetDirty = true; srcNote(); cbMaj(); clearTimeout(estimateT); estimateT = setTimeout(estimate, 500); }
 async function estimate(){
   const run = ++estimateRun;
   let t;
-  try { t = readTarget().target; } catch(e){ $("targetEstimate").textContent = e.message; return; }
+  try { t = readTarget().target; } catch(e){ $("cbTotal").textContent = "—"; $("targetEstimate").textContent = e.message; return; }
   const base = {};
   if (t.metiers.length) base.activite_principale = t.metiers.join(",");
   else if (t.sect.length === 3) base.section_activite_principale = "F";
@@ -6858,6 +7264,7 @@ async function estimate(){
   const zones = t.deps.length ? t.deps : DEPS;
   let total = 0, capped = false, done = 0, failed = false;
   const queue = zones.slice();
+  $("cbTotal").textContent = "…";
   $("targetEstimate").textContent = "Estimation du nombre d'entreprises…";
   async function worker(){
     while (queue.length && run === estimateRun){
@@ -6876,11 +7283,12 @@ async function estimate(){
   }
   await Promise.all([worker(), worker(), worker()]);
   if (run !== estimateRun) return;
-  if (failed && !total){ $("targetEstimate").textContent = ""; return; }
+  if (failed && !total){ $("cbTotal").textContent = "—"; $("targetEstimate").textContent = "L'annuaire officiel n'a pas répondu : pas d'estimation pour l'instant."; return; }
   const perDay = state ? Math.max(1, state.settings.daily_cap) : 200;
-  $("targetEstimate").innerHTML = t.tousRge
-    ? (capped ? "Au moins " : "≈ ") + "<b>" + fmt(total) + "</b> entreprises du BTP correspondent ; celles passées par la qualification RGE (≈ 173 000 en France, actuelles et anciennes) ont une adresse publiée" + (t.web ? ", les autres sont cherchées sur leur site internet (environ une adresse sur cinq)." : ".")
-    : (capped ? "Au moins " : "≈ ") + "<b>" + fmt(total) + "</b> entreprises correspondent, soit environ " + fmt(Math.ceil(total / perDay)) + " jours d'envoi au quota maximum.";
+  $("cbTotal").textContent = (capped ? "Au moins " : "≈ ") + fmt(total);
+  $("targetEstimate").textContent = "entreprises correspondent dans l'annuaire officiel. " + (t.tousRge
+    ? "Celles passées par la qualification RGE (≈ 173 000 en France, actuelles et anciennes) ont une adresse publiée" + (t.web ? " ; les autres sont cherchées sur leur site internet (environ une adresse sur cinq)." : ".")
+    : "Soit environ " + fmt(Math.ceil(total / perDay)) + (Math.ceil(total / perDay) > 1 ? " jours" : " jour") + " d'envoi au quota maximum.");
 }
 $("bTargetMax").addEventListener("click", () => {
   document.querySelectorAll("input[name=secteur]").forEach(c => { c.checked = true; });
@@ -6895,6 +7303,7 @@ $("bTargetMax").addEventListener("click", () => {
 });
 $("targetForm").addEventListener("input", targetChanged);
 $("targetForm").addEventListener("change", targetChanged);
+cbMaj();
 $("targetForm").addEventListener("submit", async ev => {
   ev.preventDefault();
   let t;
@@ -6906,6 +7315,7 @@ $("targetForm").addEventListener("submit", async ev => {
     state.settings = settings;
     targetDirty = false;
     await loadState();
+    cbMaj();
     toast("Ciblage enregistré" + (replaced ? " : " + fmt(replaced) + " entreprise(s) en réserve remplacée(s) par le nouveau ciblage." : "."), 5000);
   } catch(e){ toast(e.message, 6000); }
   busy(btn, false);
