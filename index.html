@@ -704,6 +704,14 @@
   .v2-carte{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
   .v2-carte:hover{border-color:#6d5ef8}
   .v2-carte span{font-size:.84rem;color:var(--muted)}
+  /* Assistant : la demande en une phrase, ses exemples et sa réponse. */
+  .as-saisie{display:flex;gap:10px;flex-wrap:wrap}
+  .as-saisie .inp{flex:1;min-width:240px}
+  .as-idees{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .as-idees button{font-size:.8rem;padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink-2);text-align:left}
+  .as-idees button:hover{border-color:#6d5ef8;color:var(--ink)}
+  .as-rep{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .as-rep .md-quand{margin-bottom:10px}
   .cp-nom{font-weight:700}
   /* Nouvelle interface, étape 3 : interrupteurs, modèles par campagne, contacts, réglages par rubriques, nouvelle campagne. */
   html[data-ui="v2"] .unit{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted)}
@@ -777,7 +785,7 @@
   .nv-bas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
   @media (max-width:1250px){.md{grid-template-columns:250px minmax(0,1fr)}.md-vue{grid-column:1/-1;position:static}}
   @media (max-width:860px){.md,.ct,.rg{grid-template-columns:minmax(0,1fr)}.ct>.card,.rg-corps{min-width:0}.md-liste,.rg-nav{position:static;max-height:none}}
-  .kb{display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px}
+  .kb:not(.kpi){display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px}
   .kb-col{flex:1 1 0;min-width:156px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px}
   .kb-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
   .kb-n{border-radius:99px;padding:1px 9px;font-size:.8rem;font-weight:800}
@@ -891,7 +899,7 @@
       <button class="nav-b" data-view="target"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="t">Ciblage</span></button>
       <button class="nav-b" data-view="boites"><span class="t">Boîtes d'envoi</span><span class="pill num" id="pillBoites" hidden>0</span></button>
       <button class="nav-b" data-view="settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="t">Réglages</span></button>
-      <button class="nav-b v2-only" data-view="assistant"><span class="t">Assistant</span><span class="pill tot">Bientôt</span></button>
+      <button class="nav-b v2-only" data-view="assistant"><span class="t">Assistant</span></button>
       <button class="nav-b v2-only" data-view="nouvelle"><span class="t">Nouvelle campagne</span><span class="pill tot" id="pillNouvelle">Bientôt</span></button>
       <button class="nav-b v2-only" data-view="camp"><span class="t">Suivi des campagnes</span></button>
       <button class="nav-b v2-only" data-view="leads"><span class="t">Suivi des leads</span></button>
@@ -951,11 +959,12 @@
           <div class="offre">
             <span class="tag">Prospection en cours</span>
             <div>
-              <h2>Depuis le 19/12/2026, on n'écrit plus qu'aux prospects qui ont déjà ouvert, et aux prospecteurs.</h2>
-              <p><b>Séquence Ouvreurs</b> : 3 mails (situation de travaux, quitter EBP ou Sage, dernier message) aux 9 675 prospects BTP qui avaient ouvert ou cliqué, 10 jours d'écart, au plus 1 200 par jour (Réglages). <b>Prospecteurs</b> : des commerciaux indépendants (agents commerciaux, téléprospection, vente directe) recrutés à 40 % de chaque abonnement ; quand l'un répond « partenaire », créez-le comme revendeur dans l'admin avec 40 %. Plus de nouveaux prospects BTP ni de négoces. L'offre reste 7 jours de Business offerts (149 € HT par mois ensuite) et la <b>reprise des données sous 48 h</b>, à faire à la main dès qu'un prospect envoie ses exports.</p>
-              <div class="pts"><span>Ouvreurs : 3 mails</span><span>Prospecteurs à 40 %</span><span>Réponses automatiques</span><span>Essai Business 7 jours</span><span>Reprise de données 48 h</span></div>
+              <h2>Depuis le 21/12/2026, deux séries selon la taille de l'entreprise, pour les prospects qui ont déjà ouvert, et les prospecteurs.</h2>
+              <p><b>5 salariés et moins</b> : 3 mails « compte gratuit » (3 devis ou factures par mois, sans carte bancaire, puis l'offre Artisan à 19,99 €). <b>6 salariés et plus</b> : 3 mails « essai Business » (7 jours offerts, 149 € HT par mois ensuite, et la <b>reprise des données sous 48 h</b>, à faire à la main dès qu'un prospect envoie ses exports). 10 jours d'écart, au plus 1 200 mails par jour pour les deux séries (Réglages). <b>Prospecteurs</b> : des commerciaux indépendants (agents commerciaux, téléprospection, vente directe) recrutés à 40 % de chaque abonnement ; quand l'un répond « partenaire », créez-le comme revendeur dans l'admin avec 40 %. Plus de nouveaux prospects BTP ni de négoces.</p>
+              <div class="pts"><span>5 salariés et moins : compte gratuit</span><span>6 salariés et plus : essai Business 7 jours</span><span>Prospecteurs à 40 %</span><span>Réponses automatiques</span><span>Reprise de données 48 h</span></div>
               <div class="liens">
-                <a class="b b-out b-sm" href="https://piloz.fr/checkout.html?plan=business&amp;offre=mois-offert" target="_blank" rel="noopener">Page d'inscription des mails</a>
+                <a class="b b-out b-sm" href="https://piloz.fr/checkout.html?plan=basic&amp;offre=mois-offert" target="_blank" rel="noopener">Page du compte gratuit</a>
+                <a class="b b-out b-sm" href="https://piloz.fr/checkout.html?plan=business&amp;offre=mois-offert" target="_blank" rel="noopener">Page de l'essai Business</a>
                 <button type="button" class="b b-out b-sm" data-go="revendeurs">Prospecteurs</button>
                 <button type="button" class="b b-out b-sm" data-go="tpl">Voir les modèles</button>
               </div>
@@ -1878,9 +1887,22 @@
         <div id="nvEcran"><p class="note">Chargement…</p></div>
       </section>
 
-      <!-- ==================== NOUVELLE INTERFACE : ASSISTANT (orientation) ==================== -->
+      <!-- ==================== NOUVELLE INTERFACE : ASSISTANT ==================== -->
       <section class="view" id="v-assistant">
         <div class="card">
+          <div class="card-h"><h2>Demandez en une phrase</h2><span class="sub">une campagne, un chiffre, une explication ou une action</span></div>
+          <div class="card-b">
+            <form id="asForm" class="as-saisie"><input class="inp" id="asPhrase" maxlength="300" autocomplete="off" placeholder="Par exemple : écrire aux petites entreprises du 35 et du 44 qui ont cliqué"><button type="submit" class="b b-main">Demander</button></form>
+            <div class="as-idees" id="asIdees"></div>
+            <div id="asReponse"></div>
+            <p class="note" style="margin-top:14px">L'assistant reconnaît des demandes simples à leurs mots. Il prépare et il explique : rien ne part et rien ne change sans votre clic de confirmation.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-h"><h2>À voir maintenant</h2><span class="sub" id="asMaj"></span></div>
+          <div class="card-b" id="asPoints"><p class="note">Chargement…</p></div>
+        </div>
+        <div class="card" style="margin-top:16px">
           <div class="card-h"><h2>Ce qui tourne déjà tout seul</h2></div>
           <div class="card-b v2-choix">
             <button type="button" class="v2-carte" data-go="rep"><b>Tri des réponses</b><span>Lues toutes les 10 minutes et classées : intéressé, question, absence, désinscription.</span></button>
@@ -1890,8 +1912,8 @@
           </div>
         </div>
         <div class="card" style="margin-top:16px">
-          <div class="card-h"><h2>À venir</h2><span class="badge queued">Bientôt</span></div>
-          <div class="card-b"><p class="note">Poser une demande en une phrase (une liste, une analyse, un mail), régler chaque agent ici, et brancher Claude sur l'outil. Cette partie demande un travail côté serveur et arrive dans une prochaine étape.</p></div>
+          <div class="card-h"><h2>Brancher Claude sur l'outil</h2><span class="badge queued">Bientôt</span></div>
+          <div class="card-b"><p class="note">Piloter l'outil depuis Claude (lire les chiffres, préparer une campagne) demande un travail côté serveur. Cette partie n'est pas encore faite.</p></div>
         </div>
       </section>
 
@@ -3347,7 +3369,7 @@ const VIEWS = {
   rapports: { t:"Rapports", s:"Du premier mail au compte créé : ce qui part, ce qui marche, où l'on perd les gens." },
   nouvelle: { t:"Nouvelle campagne", s:"Une liste de contacts, un à cinq mails, un rythme par jour : votre campagne sur mesure." },
   contacts: { t:"Contacts", s:"Les entreprises contactées, par segment : qui a ouvert, cliqué, répondu." },
-  assistant: { t:"Assistant", s:"Ce que l'outil fait tout seul, et bientôt ce que vous pourrez lui demander." },
+  assistant: { t:"Assistant", s:"Demandez en une phrase : une campagne à préparer, un chiffre, une explication ou une action." },
   auto:     { t:"Tableau de bord", s:"Recherche d'entreprises et envoi des e-mails de prospection, en continu et sans intervention." },
   negoces:  { t:"Négoces", s:"Les négoces partenaires de l'offre comptoir : mail de proposition, flyers au comptoir et classement du petit-déjeuner." },
   boites:   { t:"Boîtes d'envoi", s:"Chaque boîte et chaque domaine : quotas, montée progressive, résultats et santé." },
@@ -3398,6 +3420,7 @@ function showView(v){
   if (v === "camp") CAMP.charger();
   if (v === "contacts") CT.charger();
   if (v === "nouvelle") NV.charger();
+  if (v === "assistant") AS.charger();
   if (v === "leads") LEADS.charger();
   if (v === "rapports") RAPPORTS.charger();
   if (window.V2) window.V2.apres(v);
@@ -4120,7 +4143,7 @@ const RG = (() => {
         ligne("Lecture des réponses", boites.length ? lues + " boîte" + (lues > 1 ? "s" : "") + " lue" + (lues > 1 ? "s" : "") + " toutes les 10 minutes" : "réponses lues dans la boîte d'envoi", boites.length ? lues === boites.length : true, ' <button type="button" class="b b-out b-xs" data-go="rep">Réponses</button>') +
         (s.resend_from ? ligne("Resend", "envois en plus depuis " + s.resend_from, true) : "") +
         ligne("Comptes Piloz", "un prospect qui ouvre un compte sort des campagnes tout seul", true) +
-        ligne("Claude", "piloter l'outil en une phrase", null) +
+        ligne("Claude", "piloter l'outil depuis Claude", null) +
         ligne("LinkedIn", "publication des posts depuis l'outil", null);
     }
   };
@@ -4165,7 +4188,7 @@ const NV = (() => {
       '<div class="card"' + (mes.length ? ' style="margin-top:16px"' : "") + '><div class="card-h"><h2>Créer une campagne</h2><span class="sub">pour des contacts à qui un premier mail est déjà parti</span></div><div class="card-b v2-choix">' +
       '<button type="button" class="v2-carte" data-nv-neuf="serie"><b>Une série de mails</b><span>Jusqu\'à 5 mails espacés de quelques jours, qui s\'arrêtent dès que le contact répond.</span></button>' +
       '<button type="button" class="v2-carte" data-nv-neuf="un"><b>Un seul mail à une liste</b><span>Une annonce ou une offre, envoyée une fois.</span></button>' +
-      '<button type="button" class="v2-carte" disabled><b>Avec l\'assistant <span class="badge queued">Bientôt</span></b><span>Décrire la campagne en une phrase et la laisser se préparer.</span></button></div></div>' +
+      '<button type="button" class="v2-carte" data-go="assistant"><b>Avec l\'assistant</b><span>Décrire la campagne en une phrase : la liste et le nombre de mails se règlent seuls.</span></button></div></div>' +
       '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Partir d\'une liste toute prête</h2><span class="sub">la liste est réglée, vous écrivez le mail</span></div><div class="card-b v2-choix">' +
       EXEMPLES.map((x, i) => '<button type="button" class="v2-carte" data-nv-ex="' + i + '"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></button>").join("") + "</div></div>" +
       '<p class="note" style="margin-top:14px">Pour changer une campagne automatique déjà en service : <a href="#" data-go="camp">Suivi des campagnes</a> pour son rythme et son interrupteur, <a href="#" data-go="tpl">Modèles de mails</a> pour ses textes.</p>';
@@ -4216,7 +4239,7 @@ const NV = (() => {
       '<div id="nvExemples">' + (compte ? compteHtml() : "") + "</div>" +
       '<p class="note" style="margin-top:14px"><b>Jamais dans la liste :</b> les clients Piloz, les désinscrits, ceux qui ont répondu, ceux qui suivent déjà une série automatique ou une autre campagne sur mesure, et les entreprises jamais contactées (elles reçoivent d\'abord le premier mail).</p>';
   }
-  const compteHtml = () => '<p class="md-quand"><b>' + pluriel(compte.total, "contact") + "</b> " + (compte.total > 1 ? "correspondent" : "correspond") + " aujourd'hui" + (compte.total >= (c.audience.max || 2000) ? " (le plus que vous avez demandé)" : "") + ".</p>" +
+  const compteHtml = () => '<p class="md-quand"><b>' + pluriel(compte.total, "contact") + "</b> " + (compte.total > 1 ? "correspondent" : "correspond") + " aujourd'hui" + "." + (compte.total > (c.audience.max || 2000) ? " La campagne prendra les " + fmt(c.audience.max || 2000) + " plus engagés." : "") + "</p>" +
     ((compte.exemples || []).length ? '<div class="tscroll"><table><thead><tr><th>Exemples</th><th>Contact</th><th>Taille</th></tr></thead><tbody>' + compte.exemples.map(m => { const x = m.data || {}; return "<tr><td><div class=\"cp-nom\">" + esc(niceCompany(m.company) || m.email) + '</div><div class="meta">' + esc([x.ville ? capitalName(x.ville) : "", x.metier || ""].filter(Boolean).join(" · ")) + "</div></td><td>" + esc(m.email) + "</td><td>" + esc(x.effectif || "—") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "");
   function pasApercu(){
     const e = c.etapes[rang], s = state.settings, d = { ...SAMPLE, effectif: (c.audience || {}).taille === "petites" ? "3 à 5" : SAMPLE.effectif, ...(exemple ? { prenom: "", nom: "" } : {}), email: "j.dupont@dupont-batiment.fr" };
@@ -4366,6 +4389,9 @@ const NV = (() => {
   }
   return {
     charger(){ if (attente) return; if (c) dessiner(); else accueil(true); },
+    phraseListe,
+    // Ouvre le constructeur sur une campagne déjà réglée (liste, nombre de mails) : l'assistant s'en sert.
+    preparer(depuis){ if (!quitter()) return false; attente = true; showView("nouvelle"); attente = false; nouvelle(depuis); return true; },
     async ouvrir(id){
       if (!quitter()) return;
       attente = true; showView("nouvelle"); attente = false;
@@ -4376,6 +4402,274 @@ const NV = (() => {
       c = { ...vide(), ...x, etapes: (x.etapes || []).map(e => ({ objet: e.objet || "", corps: e.corps || "", delai: Number(e.delai || 0) })) };
       pas = c.etat === "brouillon" ? 0 : 3; rang = 0; sale = false; compte = null;
       dessiner();
+    }
+  };
+})();
+/* ============================================================
+   NOUVELLE INTERFACE, étape 4 (21/12/2026) : ASSISTANT. Une demande en une phrase, comprise par mots-clés
+   dans le navigateur (aucun service extérieur, aucun coût) : préparer une campagne, compter une liste,
+   donner les chiffres, expliquer pourquoi rien ne part, mettre en pause ou éteindre une campagne.
+   Rien ne part et rien ne change sans un clic de confirmation.
+   ============================================================ */
+const AS_REGIONS = {
+  "ile de france": ["75", "77", "78", "91", "92", "93", "94", "95"], "hauts de france": ["02", "59", "60", "62", "80"],
+  "grand est": ["08", "10", "51", "52", "54", "55", "57", "67", "68", "88"], "pays de la loire": ["44", "49", "53", "72", "85"],
+  "centre val de loire": ["18", "28", "36", "37", "41", "45"], "bourgogne franche comte": ["21", "25", "39", "58", "70", "71", "89", "90"],
+  "nouvelle aquitaine": ["16", "17", "19", "23", "24", "33", "40", "47", "64", "79", "86", "87"],
+  "auvergne rhone alpes": ["01", "03", "07", "15", "26", "38", "42", "43", "63", "69", "73", "74"],
+  "provence alpes cote d'azur": ["04", "05", "06", "13", "83", "84"], "paca": ["04", "05", "06", "13", "83", "84"],
+  "occitanie": ["09", "11", "12", "30", "31", "32", "34", "46", "48", "65", "66", "81", "82"],
+  "bretagne": ["22", "29", "35", "56"], "normandie": ["14", "27", "50", "61", "76"], "corse": ["2A", "2B"]
+};
+// Lit une demande et dit ce qu'elle veut, sans rien exécuter : { quoi, audience, mails, delai, notes, … }.
+function asComprendre(phrase){
+  const brut = String(phrase || "").trim();
+  if (!brut) return { quoi: "vide" };
+  let t = " " + brut.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`´]/g, "'").replace(/[-_]/g, " ")
+    .replace(/\b\d{1,2} ?[h:] ?\d{0,2}\b/g, " ").replace(/\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/g, " ")
+    .replace(/(\d{1,2}) (\d{3})(?!\d)/g, "$1$2").replace(/[.,;:!?()«»"]/g, " ").replace(/\s+/g, " ") + " ";
+  // Départements : régions par leur nom, puis numéros (un nombre suivi d'une unité n'est pas un département).
+  const deps = new Set();
+  for (const nom of Object.keys(AS_REGIONS).sort((x, y) => y.length - x.length)){
+    if (t.includes(" " + nom + " ")){ AS_REGIONS[nom].forEach(x => deps.add(x)); t = t.split(" " + nom + " ").join(" "); }
+  }
+  const mots = t.trim().split(" ");
+  const UNITE = /^(%|salarie|mail|message|e?mails?$|contact|entreprise|prospect|personne|societe|jour|heure|h$|euro|€|ans?$|mois|premier|dernier|fois|semaine|minute)/;
+  let max = null;
+  mots.forEach((m, i) => {
+    if (!/^(\d+|2[ab])$/.test(m)) return;
+    const avant = mots[i - 1] || "", apres = mots[i + 1] || "";
+    if (/^\d+$/.test(m) && (/^(contact|entreprise|prospect|personne|societe|premier)/.test(apres) || /^(max|maximum|plus|limite|top)$/.test(avant))){ max = Number(m); return; }
+    if (UNITE.test(apres)) return;
+    if (/^(0[1-9]|[1-8]\d|9[0-5]|2[ab]|97[1-6])$/.test(m)) deps.add(m.toUpperCase());
+  });
+  const a = re => re.test(t);
+  const notes = [];
+  let signe = a(/(pas|rien|jamais) (encore )?(ouvert|lus?\b)|non ouvert|sans ouverture|n'ouvrent (pas|jamais)|\bmuets?\b/) ? "jamais"
+    : a(/cliqu|\bclics?\b|alle(s|es)? sur (le site|piloz)|\bvisite/) ? "clic"
+    : a(/ouvert|ouvr(ent|eurs?)|\blus?\b/) ? "ouvert" : "tous";
+  if (signe === "clic" && a(/(pas|jamais|sans|non) (encore )?(cliqu|clic)/)){
+    signe = a(/ouvert|ouvr(ent|eurs?)/) ? "ouvert" : "tous";
+    notes.push("Je ne sais pas retirer ceux qui ont cliqué : cette liste les contient aussi.");
+  }
+  const taille = a(/petit|artisan|\btpe\b|(5|cinq) salaries? et moins|(moins|max|maximum) de (5|6|cinq|six) salaries?|compte gratuit|1 a 5 salaries?/) ? "petites"
+    : a(/grand|(6|six) salaries? et plus|plus de (5|cinq) salaries?|business|\bpme\b/) ? "grandes" : "toutes";
+  const NB = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5 };
+  const nm = /\b(\d|un|une|deux|trois|quatre|cinq) (seuls? )?(mails?|messages?|e mails?|emails?|relances?)\b/.exec(t);
+  const mails = Math.min(5, Math.max(1, nm ? NB[nm[1]] || Number(nm[1]) : a(/serie|sequence|plusieurs (mails|messages)/) ? 3 : 1));
+  const dj = /tous les (\d{1,2}) jours|(\d{1,2}) jours d'ecart|espaces? de (\d{1,2}) jours|(\d{1,2}) jours d'intervalle/.exec(t);
+  const delai = Math.min(60, Math.max(2, dj ? Number(dj[1] || dj[2] || dj[3] || dj[4]) : 5));
+  if (max > 5000) notes.push("5 000 contacts au plus par campagne : j'ai retenu 5 000.");
+  const critere = signe !== "tous" || taille !== "toutes" || deps.size > 0;
+  const base = { phrase: brut, audience: { signe, taille, departements: [...deps].sort(), max: Math.min(5000, Math.max(1, max || 2000)) }, mails, delai, notes };
+
+  // 1. Un ordre : éteindre ou rallumer une campagne automatique, ou tout l'automate. Jamais sur une question.
+  const question = a(/\b(quelles?|quels?|combien|est ce que|pourquoi|ou en est|comment)\b/);
+  const net = a(/\b(etein[st]?|eteindre|eteignez|rallume[rsz]?|allume[rsz]?|coupe[rsz]?|desactive[rsz]?|reactive[rsz]?)\b/);
+  const eteint = a(/\b(etein[st]?|eteindre|eteignez|coupe[rsz]?|desactive[rsz]?|arrete[rsz]?|stoppe[rsz]?|stop|suspend(s|re|ez)?)\b|\ben pause\b|^ pause $/);
+  const allume = !eteint && a(/\b(rallume[rsz]?|allume[rsz]?|reactive[rsz]?|redemarre[rsz]?|demarre[rsz]?|reprend(s|re|ez)?|remet(s|tre|tez)? en (marche|route))\b/);
+  if (!question && (eteint || allume)){
+    const nomCamp = a(/campagne|serie|sequence/);
+    const precise = a(/prospecteur|revendeur/) ? "prospecteurs" : a(/premier mail|premiers mails|recherche d'entreprises/) ? "premier" : a(/chaude/) ? "chaude"
+      : a(/pour tous|relance tous/) ? "tous" : a(/inscription/) ? "inscription" : a(/relances? 1|relances 1 et 2|les relances/) ? "relances" : "";
+    const parTaille = taille === "petites" ? "petites" : taille === "grandes" ? "business" : "";
+    const famille = precise || ((net || nomCamp) ? parTaille : "");
+    if (famille) return { ...base, quoi: "interrupteur", famille, allume: !!allume };
+    if (nomCamp && !a(/automate|\btout\b|les envois/)) return { ...base, quoi: "laquelle", allume: !!allume };
+    if (a(/automate|les envois|l'envoi|\btout\b|la prospection|les mails/) || mots.length <= 3) return { ...base, quoi: eteint ? "pause" : "reprise" };
+  }
+  // 2. Pourquoi rien ne part.
+  if (a(/pourquoi|rien ne part|ne part(ent)? (pas|plus)|n'envoie (pas|plus|rien)|bloque|en panne|(marche|fonctionne|tourne) (pas|plus)|probleme|que se passe|ca tourne|tout va bien|etat de l'automate|ou en est l'automate|diagnostic/)) return { ...base, quoi: "diagnostic" };
+  // 3. Des chiffres : la taille d'une liste, ou le point du jour.
+  if (a(/combien|nombre de|\bcompte[rz]\b|\bcompte (les|le nombre)\b/)){
+    if (critere && !a(/aujourd'hui|\bhier\b|\bpartis?\b|\benvoyes?\b|ce matin|cette semaine/)) return { ...base, quoi: "compter" };
+    return { ...base, quoi: "chiffres" };
+  }
+  if (a(/chiffres?|bilan|\bstats?\b|statistiques?|resultats?|point du jour|ou en est on|ou en sommes/)) return { ...base, quoi: "chiffres" };
+  // 4. Aller à un écran.
+  const VUES = [[/repon(du|ses?)/, "rep"], [/\bleads?\b/, "leads"], [/rapports?/, "rapports"], [/reglages?|parametres?/, "settings"], [/expediteurs?|boites?/, "boites"],
+    [/modeles?|textes? des mails/, "tpl"], [/exclusions?|desinscri/, "supp"], [/ciblage|creer une liste/, "target"], [/\btests?\b/, "tests"], [/linkedin|instagram|tiktok|reseaux/, "reseaux"],
+    [/prospecteurs?|revendeurs?/, "revendeurs"], [/\bclients?\b/, "clients"], [/\benvois\b|file d'attente|historique/, "log"], [/campagnes/, "camp"], [/contacts?/, "contacts"], [/tableau de bord|accueil/, "auto"]];
+  // Une question sur les campagnes (lesquelles tournent, lesquelles sont en pause) : leur suivi le montre.
+  if (question && !critere && a(/campagnes?|series?/)) return { ...base, quoi: "aller", vue: "camp" };
+  if (a(/\b(montre[rsz]?|ouvre[rsz]?|ouvrir|voir|affiche[rsz]?|aller|va (a|aux|sur|dans)|ou (sont|est|trouver|voir))\b|\bqui (a|ont) repondu\b/)){
+    const v = VUES.find(x => x[0].test(t));
+    if (v) return { ...base, quoi: "aller", vue: v[1] };
+  }
+  // 5. Une campagne.
+  if (critere || a(/\becri(re|s|vez|vons)\b|relance|recontact|campagne|envoy(er|ez|ons)\b|\benvoie\b|mails? (a|aux)\b|messages? (a|aux)\b|contacter|prepare[rsz]?\b|\bcree[rsz]?\b/)) return { ...base, quoi: "campagne" };
+  return { ...base, quoi: "inconnu" };
+}
+
+const AS = (() => {
+  const IDEES = ["Écrire à ceux qui ont cliqué", "Une série de 2 mails aux petites entreprises du 35 et du 44 qui ont ouvert", "Combien ont ouvert en Bretagne ?",
+    "Combien de mails sont partis aujourd'hui ?", "Pourquoi rien ne part ?", "Qui a répondu ?", "Éteins la série petites entreprises", "Mets en pause"];
+  const COURT = { tous: "Déjà contactés", ouvert: "Ont ouvert", clic: "Ont cliqué", jamais: "Jamais ouvert" };
+  let d = null, sm = null, pret = false;
+  const pluriel = (n, mot) => fmt(n) + " " + mot + (Number(n) > 1 ? "s" : "");
+  const allumee = f => { const i = f[3], s = (state && state.settings) || {}; return i === "@premier" ? !!s.autopilot : i === "@prospecteurs" ? !s.reseller_paused : i ? !(s.campagnes_eteintes || []).includes(i) : null; };
+  const nomCampagne = x => [COURT[x.signe] || COURT.tous, x.taille === "petites" ? "5 salariés et moins" : x.taille === "grandes" ? "6 salariés et plus" : "",
+    x.departements.length ? x.departements.slice(0, 8).join(", ") + (x.departements.length > 8 ? "…" : "") : ""].filter(Boolean).join(" · ").slice(0, 120);
+  const brouillon = () => ({ nom: nomCampagne(d.audience), audience: JSON.parse(JSON.stringify(d.audience)), arret_clic: d.mails > 1,
+    etapes: Array.from({ length: d.mails }, (_, i) => ({ objet: "", corps: "", delai: i ? d.delai : 0 })) });
+  const notesHtml = () => (d.notes || []).map(n => '<p class="note" style="margin-top:8px">' + esc(n) + "</p>").join("");
+  const carte = h => { $("asReponse").innerHTML = '<div class="as-rep">' + h + "</div>"; };
+  const ligne = (titre, detail, badge, bouton) => "<li><div><b>" + esc(titre) + "</b><span>" + detail + "</span></div>" + (badge ? '<span class="badge ' + badge[0] + '">' + esc(badge[1]) + "</span>" : "") + (bouton || "") + "</li>";
+  const vers = (vue, texte) => '<button type="button" class="b b-out b-xs" data-go="' + vue + '">' + esc(texte) + "</button>";
+
+  // Ce qu'il y a à voir tout de suite, d'après l'état déjà chargé (aucune recherche lourde).
+  function points(){
+    const h = $("asPoints");
+    if (!h) return;
+    if (!state){ h.innerHTML = '<p class="note">Chargement…</p>'; return; }
+    const s = state.settings || {}, c = state.counts || {}, st = STATUS[state.status] || STATUS.paused;
+    const couleur = { ok: "sent", warn: "queued", blue: "off", "": "off" }[st.c] || "off";
+    const eteintes = FAMILLES.filter(f => allumee(f) === false).map(f => f[1]);
+    const enFile = (c.sendable ?? c.queued) || Number(c.queued_followups || 0);
+    let h2 = ligne("Automate", esc($("heroS").textContent || st.t), [state.status === "paused" ? "failed" : couleur, st.t], vers("auto", "Tableau de bord")) +
+      ligne("Aujourd'hui", pluriel(state.sentToday || 0, "mail") + " parti" + (state.sentToday > 1 ? "s" : "") + " sur " + fmt(state.capToday || 0) + " au plus, " + fmt(enFile) + " en file", null, vers("log", "Envois"));
+    if (s.paused && s.pause_reason && /automatique/i.test(s.pause_reason))
+      h2 += ligne("Arrêt automatique", esc(s.pause_reason) + (s.last_error ? " Dernière erreur : " + esc(s.last_error) : ""), ["failed", "À voir"], vers("boites", "Expéditeurs"));
+    h2 += ligne("Campagnes automatiques", eteintes.length ? "Éteintes : " + esc(eteintes.join(", ")) + "." : "Toutes allumées.", eteintes.length ? ["queued", eteintes.length + " éteinte" + (eteintes.length > 1 ? "s" : "")] : ["sent", "Allumées"], vers("camp", "Suivi des campagnes"));
+    if (capa("campagnes")){
+      const l = (sm && sm.campagnes) || [], n = e => l.filter(x => x.etat === e).length;
+      h2 += ligne("Campagnes sur mesure", sm ? (l.length ? [n("active") ? n("active") + " en marche" : "", n("pause") ? n("pause") + " en pause" : "", n("brouillon") ? pluriel(n("brouillon"), "brouillon") : "", n("terminee") ? pluriel(n("terminee"), "terminée") : ""].filter(Boolean).join(", ") + "." : "Aucune pour l'instant : décrivez-en une ci-dessus.") : "Lecture…", null, vers("nouvelle", "Nouvelle campagne"));
+    }
+    h.innerHTML = '<ul class="rg-liens">' + h2 + "</ul>";
+    $("asMaj").textContent = state.calculeLe ? "chiffres de " + new Date(state.calculeLe).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+  }
+
+  function chiffres(){
+    const c = state.counts || {}, tr = state.tracking || {}, fu = state.followups || {};
+    const clics = Number(tr.video || 0) + Number(tr.site || 0), enFile = (c.sendable ?? c.queued) || Number(c.queued_followups || 0);
+    carte('<p class="md-quand"><b>Aujourd\'hui :</b> ' + pluriel(state.sentToday || 0, "mail") + " parti" + (state.sentToday > 1 ? "s" : "") + " sur " + fmt(state.capToday || 0) + " au plus, " + fmt(enFile) + " en file.</p>" +
+      '<ul class="rg-liens">' + ligne("Depuis le début", pluriel(c.sent || 0, "mail") + " envoyé" + (c.sent > 1 ? "s" : "") + (fu.sent ? ", dont " + pluriel(fu.sent, "relance") : ""), null, vers("rapports", "Rapports")) +
+      (tr.opened ? ligne("Ouvertures et clics", pluriel(tr.opened, "contact") + " ont ouvert, " + pluriel(clics, "clic") + " humain" + (clics > 1 ? "s" : "") + " vers piloz.fr", null, vers("contacts", "Contacts")) : "") +
+      ligne("Exclus et échecs", fmt(c.suppressions || 0) + " adresses exclues, " + fmt(c.failed || 0) + " échecs d'envoi", null, vers("supp", "Exclusions")) + "</ul>" +
+      '<p class="note" style="margin-top:10px">Pour la taille d\'une liste précise, demandez par exemple « combien ont cliqué dans le 35 ? ».</p>');
+  }
+
+  function diagnostic(){
+    const s = state.settings || {}, st = STATUS[state.status] || STATUS.paused, e = state.status;
+    const eteintes = FAMILLES.filter(f => allumee(f) === false).map(f => f[1]);
+    const normal = { running: eteintes.length ? "L'automate tourne." : "Tout tourne : rien à faire.", off_hours: "C'est normal : on est hors des heures d'envoi (" + hm(s.window_start) + " à " + hm(s.window_end) + ").",
+      off_day: "C'est normal : pas d'envoi ce jour-là.", cap_reached: "C'est normal : le quota du jour est atteint.",
+      empty: "C'est normal entre deux passages : la file se remplit toutes les 30 minutes.", paused: "L'automate est en pause : rien ne part tant qu'il n'est pas redémarré.",
+      setup: "Il manque un réglage avant le premier envoi." }[e] || "";
+    carte('<p class="md-quand"><b>' + esc(st.t) + ".</b> " + esc(normal) + " " + esc($("heroS").textContent || "") + "</p>" +
+      (s.paused && s.pause_reason ? '<p class="note" style="color:var(--danger)"><b>Raison de la pause :</b> ' + esc(s.pause_reason) + (s.last_error ? " Dernière erreur : " + esc(s.last_error) : "") + "</p>" : "") +
+      (eteintes.length ? '<p class="note" style="margin-top:8px"><b>Campagnes éteintes :</b> ' + esc(eteintes.join(", ")) + ". Leurs mails ne se préparent pas.</p>" : "") +
+      '<div class="nv-bas">' + (s.paused && e !== "setup" ? '<button type="button" class="b b-ok" data-as="reprise">Démarrer l\'automate</button>' : "") + vers("camp", "Suivi des campagnes") + vers("boites", "Expéditeurs") + vers("log", "Envois") + "</div>");
+  }
+
+  function campagne(){
+    if (!capa("campagnes")) return void carte('<p class="note">Les campagnes sur mesure ne sont pas disponibles pour l\'instant sur ce serveur.</p>');
+    carte('<p class="md-quand"><b>J\'ai compris :</b> une campagne ' + (d.mails > 1 ? "de " + d.mails + " mails, " + d.delai + " jours d'écart," : "d'un seul mail") + " pour : " + esc(NV.phraseListe(d.audience)) + ".</p>" + notesHtml() +
+      '<div class="nv-bas"><button type="button" class="b b-main" data-as="preparer">Préparer la campagne</button><button type="button" class="b b-out" data-as="compter">Compter les contacts</button><span class="note" id="asCompte"></span></div>' +
+      '<p class="note" style="margin-top:12px">La campagne s\'ouvre en brouillon, la liste déjà réglée : vous écrivez ' + (d.mails > 1 ? "les mails" : "le mail") + ", vous relisez, puis vous la lancez vous-même. Jamais dans la liste : les clients Piloz, les désinscrits, ceux qui ont répondu et ceux qui suivent déjà une série.</p>");
+  }
+
+  async function compter(btn, direct){
+    if (!capa("campagnes")) return void carte('<p class="note">Le comptage d\'une liste n\'est pas disponible pour l\'instant sur ce serveur.</p>');
+    const liste = NV.phraseListe(d.audience).replace(/, [^,]+ contacts au plus$/, "");
+    if (direct) carte('<p class="md-quand">Je compte : ' + esc(liste) + "…</p>");
+    if (btn) busy(btn, true, "Calcul…");
+    const moi = d;
+    try {
+      const r = await api("campagnes.audience", { audience: d.audience });
+      if (moi !== d) return;
+      const txt = "<b>" + pluriel(r.total, "contact") + "</b> " + (r.total > 1 ? "correspondent" : "correspond") + " aujourd'hui" + "." + (r.total > d.audience.max ? " Une campagne en prendra " + fmt(d.audience.max) + " au plus, les plus engagés d'abord." : "");
+      if (direct) carte('<p class="md-quand">' + txt + " Liste : " + esc(liste) + ".</p>" + notesHtml() + (r.total ? '<div class="nv-bas"><button type="button" class="b b-main" data-as="preparer">Préparer une campagne pour eux</button></div>' : ""));
+      else if ($("asCompte")) $("asCompte").innerHTML = txt;
+    } catch(err){
+      if (err.code === "session" || moi !== d) return;
+      if (direct) carte('<p class="note" style="color:var(--danger)">' + esc(err.message) + "</p>"); else if ($("asCompte")) $("asCompte").textContent = err.message;
+    }
+    if (btn) busy(btn, false);
+  }
+
+  function interrupteur(){
+    const f = FAMILLES.find(x => x[0] === d.famille);
+    if (!f) return void inconnu();
+    const etat = allumee(f);
+    if (etat === null) return void carte('<p class="md-quand"><b>« ' + esc(f[1]) + " »</b> répond à une action du prospect et n'a pas d'interrupteur. Pour l'arrêter, désactivez son mail.</p>" + '<div class="nv-bas">' + vers("tpl", "Modèles de mails") + "</div>");
+    if (f[3][0] !== "@" && !capa("campagnes")) return void carte('<p class="note">Les interrupteurs de campagnes ne sont pas disponibles pour l\'instant sur ce serveur.</p>');
+    if (etat === d.allume) return void carte('<p class="md-quand"><b>« ' + esc(f[1]) + " »</b> est déjà " + (etat ? "allumée" : "éteinte") + ".</p>" + '<div class="nv-bas">' + vers("camp", "Suivi des campagnes") + "</div>");
+    carte('<p class="md-quand"><b>' + (d.allume ? "Rallumer" : "Éteindre") + " « " + esc(f[1]) + " » ?</b> " + esc(f[2]) + ". " +
+      (d.allume ? "Ses mails se préparent de nouveau au prochain passage." : "Ses mails déjà en file sont retirés et plus aucun ne se prépare, jusqu'à ce que vous la rallumiez.") + "</p>" +
+      '<div class="nv-bas"><button type="button" class="b ' + (d.allume ? "b-ok" : "b-danger") + '" data-as="basculer">' + (d.allume ? "Rallumer" : "Éteindre") + '</button><button type="button" class="b b-out" data-as="annuler">Annuler</button></div>');
+  }
+
+  function automate(){
+    const s = state.settings || {}, pause = d.quoi === "pause";
+    if (state.status === "setup") return void diagnostic();
+    if (!!s.paused === pause) return void carte('<p class="md-quand">L\'automate est déjà ' + (pause ? "en pause" : "en marche") + ".</p>" + '<div class="nv-bas">' + vers("auto", "Tableau de bord") + "</div>");
+    carte('<p class="md-quand"><b>' + (pause ? "Mettre tout l'automate en pause ?" : "Redémarrer l'automate ?") + "</b> " +
+      (pause ? "Plus aucun mail ne part, toutes campagnes confondues, jusqu'à ce que vous le redémarriez. Pour n'arrêter qu'une campagne, demandez par exemple « éteins la série petites entreprises »." : "Les envois reprennent dans les heures d'envoi prévues.") + "</p>" +
+      '<div class="nv-bas"><button type="button" class="b ' + (pause ? "b-danger" : "b-ok") + '" data-as="' + (pause ? "pause" : "reprise") + '">' + (pause ? "Mettre en pause" : "Démarrer l'automate") + '</button><button type="button" class="b b-out" data-as="annuler">Annuler</button></div>');
+  }
+
+  function laquelle(){
+    carte('<p class="md-quand"><b>Quelle campagne ?</b> Cliquez celle à ' + (d.allume ? "rallumer" : "éteindre") + ", ou réglez-les toutes dans le suivi.</p>" +
+      '<div class="as-idees">' + FAMILLES.filter(f => allumee(f) === !d.allume).map(f => '<button type="button" data-as-fam="' + f[0] + '">' + esc(f[1]) + "</button>").join("") + "</div>" +
+      '<div class="nv-bas">' + vers("camp", "Suivi des campagnes") + "</div>");
+  }
+
+  function inconnu(){
+    carte('<p class="md-quand"><b>Je n\'ai pas compris cette demande.</b> Je reconnais des demandes simples, par leurs mots : une campagne à préparer, une liste à compter, les chiffres du jour, pourquoi rien ne part, une campagne à éteindre, un écran à ouvrir.</p>' +
+      '<p class="note">Essayez l\'un des exemples au-dessus, ou reformulez avec des mots comme « ont cliqué », « petites entreprises », « dans le 35 ».</p>');
+  }
+
+  async function demander(phrase){
+    d = asComprendre(phrase);
+    if (d.quoi === "vide"){ $("asReponse").innerHTML = ""; return; }
+    if (d.quoi === "aller") return void showView(d.vue);
+    if (!state){ carte('<p class="note">Chargement…</p>'); try { await loadState(); } catch(e){ return; } }
+    ({ campagne, compter: () => compter(null, true), chiffres, diagnostic, interrupteur, laquelle, pause: automate, reprise: automate, inconnu })[d.quoi]();
+  }
+
+  async function agir(t){
+    const quoi = t.dataset.as;
+    if (quoi === "annuler"){ $("asReponse").innerHTML = ""; return; }
+    if (quoi === "compter") return void compter(t, false);
+    if (quoi === "preparer"){ if (d) NV.preparer(brouillon()); return; }
+    if (quoi === "pause" || quoi === "reprise"){
+      await runAction(quoi === "reprise" ? "resume" : "pause", t);
+      carte('<p class="md-quand">' + ((state.settings || {}).paused ? "L'automate est en pause : plus rien ne part." : "L'automate est en marche.") + "</p>");
+      return void points();
+    }
+    if (quoi === "basculer" && d && d.famille){
+      const f = FAMILLES.find(x => x[0] === d.famille);
+      busy(t, true, "…");
+      await CAMP.basculer(d.famille, d.allume, { checked: d.allume });
+      const fait = allumee(f) === d.allume;
+      carte('<p class="md-quand"><b>« ' + esc(f[1]) + " »</b> est " + (allumee(f) ? "allumée" : "éteinte") + (fait ? "." : " : le changement n'a pas été fait.") + "</p>" + '<div class="nv-bas">' + vers("camp", "Suivi des campagnes") + "</div>");
+      points();
+    }
+  }
+
+  function brancher(){
+    if (pret || !$("asForm")) return;
+    pret = true;
+    $("asIdees").innerHTML = IDEES.map(x => '<button type="button" data-as-idee>' + esc(x) + "</button>").join("");
+    $("asForm").addEventListener("submit", ev => { ev.preventDefault(); demander($("asPhrase").value); });
+    $("v-assistant").addEventListener("click", ev => {
+      const i = ev.target.closest("[data-as-idee]");
+      if (i){ $("asPhrase").value = i.textContent; return void demander(i.textContent); }
+      const f = ev.target.closest("[data-as-fam]");
+      if (f && d){ d = { ...d, quoi: "interrupteur", famille: f.dataset.asFam }; return void interrupteur(); }
+      const t = ev.target.closest("[data-as]");
+      if (t && !t.disabled) agir(t);
+    });
+  }
+
+  return {
+    async charger(){
+      brancher();
+      points();
+      if (!state){ try { await loadState(); } catch(e){ return; } points(); }
+      if (capa("campagnes")){ try { sm = await api("campagnes.list"); } catch(e){ if (e.code === "session") return; sm = { campagnes: [] }; } points(); }
+      if (EST_V2 && $("asPhrase") && !$("asReponse").innerHTML) $("asPhrase").focus({ preventScroll: true });
     }
   };
 })();
