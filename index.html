@@ -147,6 +147,11 @@
   .banner.info{background:var(--violet-soft);border-color:#ddd8ff;color:var(--violet-dark)}
   .banner b{color:inherit}
   .banner .grow{flex:1}
+  /* Alerte commune à tous les écrans : aucune série allumée (22/12/2026). */
+  .al-series{align-items:center;flex-wrap:wrap}
+  .al-series .grow{min-width:240px;line-height:1.5}
+  .al-series .al-act{display:flex;gap:8px;flex-wrap:wrap}
+  .content:has(#v-camp.on) .al-series [data-go="camp"]{display:none}
 
   /* ================= KPI ================= */
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:16px}
@@ -1028,6 +1033,7 @@
     </div>
 
     <div class="content">
+      <div id="alSeries" hidden></div>
       <div class="v2-tabs v2-only" id="v2Tabs" hidden></div>
 
       <!-- ==================== AUTOMATE ==================== -->
@@ -3737,6 +3743,52 @@ const v2Kpi = (lab, val, petit) => '<div class="kpi"><div class="lab">' + esc(la
 const EST_V2 = document.documentElement.dataset.ui === "v2";
 // Ce que le serveur sait faire (liste de contacts, interrupteurs et campagnes sur mesure).
 const capa = k => !!(state && state.capacites && state.capacites[k]);
+// Les deux séries automatiques. Si elles sont toutes les deux arrêtées, leurs mails ne se préparent plus :
+// une alerte le dit en haut de tous les écrans (un clic de trop les avait éteintes le 21/12/2026 sans que rien ne le signale).
+const SERIES = ["ouvreurs_petites", "ouvreurs_business"];
+function seriesArret(){
+  const s = state && state.settings;
+  if (!s || !capa("campagnes") || state.status === "setup") return null;
+  const off = s.campagnes_eteintes || [];
+  if (SERIES.every(k => off.includes(k))) return "eteintes";
+  if (!Number(s.ouvreurs_max || 0)) return "zero";
+  return null;
+}
+function majAlerteSeries(){
+  const box = $("alSeries");
+  if (!box) return;
+  const cas = seriesArret();
+  box.hidden = !cas;
+  if (!cas){ box.innerHTML = ""; return; }
+  const off = (state.settings || {}).campagnes_eteintes || [];
+  const nom = k => { const f = FAMILLES.find(x => x[3] === k); return "« " + esc(f ? f[1] : k) + " »"; };
+  const allumees = SERIES.filter(k => !off.includes(k));
+  box.innerHTML = '<div class="banner err al-series"><div class="grow">' + (cas === "eteintes"
+    ? "<b>Aucune série n'est allumée.</b><br>" + SERIES.map(nom).join(" et ") + " sont éteintes : leurs mails ne se préparent plus et ne partent plus."
+    : "<b>Les séries ne peuvent rien envoyer : leur nombre de mails par jour est à 0.</b><br>" + allumees.map(nom).join(" et ") + (allumees.length > 1 ? " sont allumées" : " est allumée") + ", mais rien ne partira tant que ce nombre reste à 0.") + "</div>" +
+    '<div class="al-act">' + (cas === "eteintes"
+      ? '<button type="button" class="b b-main b-sm" data-al-rallumer>Rallumer les deux séries</button>'
+      : '<button type="button" class="b b-main b-sm" data-cp-regler="petites">Régler le nombre par jour</button>') +
+    '<button type="button" class="b b-out b-sm v2-only" data-go="camp">Suivi des campagnes</button></div></div>';
+}
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-al-rallumer]");
+  if (!b) return;
+  busy(b, true, "Rallumage…");
+  let fait = false;
+  try {
+    for (const k of SERIES){
+      if (!((state.settings || {}).campagnes_eteintes || []).includes(k)) continue;
+      const r = await api("campagnes.interrupteur", { famille: k, allume: true });
+      if (r.settings) state.settings = r.settings;
+    }
+    fait = true;
+  } catch(e){ toast(e.message, 6000); }
+  await loadState().catch(() => {});
+  majAlerteSeries();
+  CAMP.redessiner();
+  if (fait) toast("Les deux séries sont rallumées : leurs mails se préparent au prochain passage (toutes les 30 minutes).", 6000);
+});
 // [clé, nom, à qui, interrupteur] ; interrupteur : famille du moteur, « @… » pour un réglage existant, vide s'il n'y en a pas.
 const FAMILLES = [
   ["petites", "Petites entreprises, compte gratuit", "5 salariés et moins qui ont déjà ouvert un mail : 3 mails, 10 jours d'écart", "ouvreurs_petites"],
@@ -3912,10 +3964,21 @@ const CAMP = (() => {
     $("cpMaj").textContent = garde[jours] ? "chiffres de " + new Date(garde[jours].t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
   }
   // Interrupteur d'une famille automatique.
-  async function basculer(cle, on, box){
+  // Éteindre demande toujours une confirmation : l'effet est immédiat et les mails préparés quittent la file.
+  function demanderExtinction(f){
+    const inter = f[3];
+    let suite = "Plus aucun mail de cette campagne ne partira, et ses mails déjà préparés quittent la file.";
+    if (inter === "@premier") suite = "Plus aucun premier mail ne partira, et la recherche de nouvelles entreprises s'arrête.";
+    else if (inter === "@prospecteurs") suite = "Plus aucun mail ne partira vers les prospecteurs.";
+    else if (SERIES.includes(inter)) suite = "Plus aucun mail de cette série ne partira, et ses mails déjà préparés quittent la file." +
+      (SERIES.every(k => k === inter || eteintes().includes(k)) ? "\n\nAttention : l'autre série est déjà éteinte. Après ce clic, plus aucune série n'enverra de mails." : "");
+    return confirm("Éteindre « " + f[1] + " » ?\n\n" + suite + "\n\nElle reste éteinte jusqu'à ce que vous la rallumiez.");
+  }
+  async function basculer(cle, on, box, sansDemander){
     const f = FAMILLES.find(x => x[0] === cle);
     if (!f) return;
     const inter = f[3];
+    if (!on && !sansDemander && !demanderExtinction(f)){ if (box) box.checked = true; return; }
     try {
       if (inter === "@premier"){
         if (on && !confirm("Rallumer le premier mail relance aussi la recherche de nouvelles entreprises. Continuer ?")){ box.checked = false; return; }
@@ -3932,10 +3995,11 @@ const CAMP = (() => {
         toast(on ? "« " + f[1] + " » rallumée : ses mails se préparent au prochain passage (toutes les 30 minutes)." : "« " + f[1] + " » éteinte" + (r.retirees ? " : " + fmt(r.retirees) + " mail" + (r.retirees > 1 ? "s" : "") + " retiré" + (r.retirees > 1 ? "s" : "") + " de la file." : "."), 5000);
       }
     } catch(e){ box.checked = !on; toast(e.message, 6000); }
-    redessiner();
+    redessiner(); majAlerteSeries();
   }
   // Pause ou reprise d'une campagne sur mesure.
   async function basculerSm(id, on, box){
+    if (!on && !confirm("Mettre cette campagne en pause ?\n\nSes mails déjà préparés quittent la file. Elle reprendra quand vous la rallumerez.")){ box.checked = true; return; }
     try {
       const r = on ? await api("campagnes.lancer", { id }) : await api("campagnes.etat", { id, etat: "pause" });
       toast(on ? "Campagne reprise." : "Campagne en pause" + (r.retirees ? " : " + fmt(r.retirees) + " mail" + (r.retirees > 1 ? "s" : "") + " retiré" + (r.retirees > 1 ? "s" : "") + " de la file." : "."), 5000);
@@ -3979,11 +4043,11 @@ const CAMP = (() => {
       try {
         if (cle === "prospecteurs"){ await api("revendeurs.save", { daily_max: $("rgP").value }); await loadState(); }
         else { const { settings } = await api("settings.save", lire()); state.settings = settings; }
-        closeModal(); toast("Réglage enregistré."); redessiner();
+        closeModal(); toast("Réglage enregistré."); redessiner(); majAlerteSeries();
       } catch(e){ $("rgMsg").textContent = e.message; busy(btn, false); }
     };
   }
-  return { charger, periode(j){ jours = j; charger(); }, basculer, basculerSm, regler, rafraichir(){ perso = null; } };
+  return { charger, periode(j){ jours = j; charger(); }, basculer, basculerSm, regler, redessiner, rafraichir(){ perso = null; } };
 })();
 document.addEventListener("change", ev => {
   const t = ev.target;
@@ -4928,7 +4992,7 @@ const AS = (() => {
     if (quoi === "basculer" && d && d.famille){
       const f = FAMILLES.find(x => x[0] === d.famille);
       busy(t, true, "…");
-      await CAMP.basculer(d.famille, d.allume, { checked: d.allume });
+      await CAMP.basculer(d.famille, d.allume, { checked: d.allume }, true);
       const fait = allumee(f) === d.allume;
       carte('<p class="md-quand"><b>« ' + esc(f[1]) + " »</b> est " + (allumee(f) ? "allumée" : "éteinte") + (fait ? "." : " : le changement n'a pas été fait.") + "</p>" + '<div class="nv-bas">' + vers("camp", "Suivi des campagnes") + "</div>");
       points();
@@ -6769,6 +6833,7 @@ function renderState(){
     banners.push('<div class="banner info"><div class="grow"><b>' + fmt(localHistory().length) + " entreprises déjà exportées vers Brevo</b> sont mémorisées dans ce navigateur. Importez-les dans les exclusions pour que l'automate ne les recontacte pas.</div>" +
       '<button type="button" class="b b-main b-sm" data-go="supp">Importer</button></div>');
   $("autoBanners").innerHTML = banners.join("");
+  majAlerteSeries();
 
   // Bloc principal
   const dot = $("heroDot");
@@ -6780,7 +6845,7 @@ function renderState(){
   if (state.status === "off_hours") sub = "Les envois reprennent " + nextOpening(s) + ". " + fmt(sendable) + " message(s) en attente.";
   if (state.status === "off_day") sub = "Pas d'envoi aujourd'hui. Reprise " + nextOpening(s) + ".";
   if (state.status === "cap_reached") sub = "Quota de " + fmt(s.ouvreurs_max && state.sentToday < state.capToday ? s.ouvreurs_max : state.capToday) + " messages atteint pour aujourd'hui. Reprise " + nextOpening(s) + ".";
-  if (state.status === "empty") sub = s.ouvreurs_max ? "Rien à envoyer pour l'instant : la file se remplit toutes les 30 minutes." : "La réserve est vide : l'automate cherche de nouvelles entreprises selon votre ciblage (un passage toutes les 20 minutes au plus).";
+  if (state.status === "empty") sub = seriesArret() === "eteintes" ? "Rien ne se prépare : les deux séries automatiques sont éteintes." : s.ouvreurs_max ? "Rien à envoyer pour l'instant : la file se remplit toutes les 30 minutes." : "La réserve est vide : l'automate cherche de nouvelles entreprises selon votre ciblage (un passage toutes les 20 minutes au plus).";
   if (state.status === "setup") sub = "Trois éléments sont nécessaires avant le premier envoi :";
   $("heroS").textContent = sub;
 
@@ -6907,6 +6972,8 @@ function renderState(){
   v2ApresEtat();
 }
 
+// La pause générale arrête tous les envois d'un clic : elle se confirme, comme l'extinction d'une campagne.
+function demanderPause(){ return confirm("Mettre l'automate en pause ?\n\nPlus aucun mail ne partira, toutes campagnes confondues, jusqu'à ce que vous le redémarriez."); }
 async function runAction(kind, btn){
   busy(btn, true, kind === "resume" ? "Démarrage…" : "Pause…");
   try {
@@ -6918,11 +6985,11 @@ async function runAction(kind, btn){
 }
 document.addEventListener("click", ev => {
   const r = ev.target.closest("[data-run]");
-  if (r) runAction(r.getAttribute("data-run"), r);
+  if (r && (r.getAttribute("data-run") !== "pause" || demanderPause())) runAction(r.getAttribute("data-run"), r);
   const h = ev.target.closest("[data-help]");
   if (h) openHelp(h.getAttribute("data-help"));
 });
-$("bTopToggle").addEventListener("click", ev => runAction(state && state.settings.paused ? "resume" : "pause", ev.currentTarget));
+$("bTopToggle").addEventListener("click", ev => { const pause = !(state && state.settings.paused); if (!pause || demanderPause()) runAction(pause ? "pause" : "resume", ev.currentTarget); });
 
 $("bApRun").addEventListener("click", async ev => {
   const btn = ev.currentTarget;
