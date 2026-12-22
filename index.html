@@ -813,6 +813,7 @@
   html[data-ui="v2"] .unit span{white-space:nowrap}
   html[data-ui="v2"] .unit .inp{max-width:170px}
   .cp-et{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .note.cp-vieux{color:var(--warn);font-weight:700}
   .cp-act{white-space:nowrap}
   .cp-tag{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--violet-dark);background:var(--violet-soft);border-radius:99px;padding:2px 8px;vertical-align:middle}
   .md{display:grid;grid-template-columns:270px minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -3866,13 +3867,15 @@ const CAMP = (() => {
     return capa("campagnes") ? !eteintes().includes(inter) : null;
   }
   // État d'une campagne : l'interrupteur et les réglages d'abord, puis ce qui est vraiment parti sur 7 jours.
-  function etat(cle, on, st, actifs, partis7){
+  function etat(cle, on, st, actifs, partis7, vieux){
     if (st.paused) return ["failed", "Automate en pause", 2];
     if (on === false) return ["off", "Éteinte", 2];
     if (SUIVI.includes(cle) && st.followup_enabled === false) return ["off", "Suivi coupé dans les réglages", 2];
     if ((cle === "petites" || cle === "business") && !Number(st.ouvreurs_max || 0)) return ["off", "0 mail par jour", 2];
     if (cle === "tous" && !Number(st.relance_tous_max || 0)) return ["off", "0 mail par jour", 2];
     if (!actifs) return ["off", "Aucun mail actif", 2];
+    // Chiffres trop anciens pour savoir ce qui est parti cette semaine : la page ne dit ni « En marche » ni « En veille ».
+    if (vieux) return ["queued", on === null ? "Prête" : "Allumée", 1];
     return partis7 > 0 ? ["sent", "En marche", 0] : ["queued", "En veille", 1];
   }
   function rythme(cle, st){
@@ -3892,8 +3895,9 @@ const CAMP = (() => {
   };
   async function stats(j, force){
     if (!force && garde[j] && Date.now() - garde[j].t < 5 * 60000) return garde[j].d;
-    const d = (await api("boxes.stats", { days: j })).templates || [];
-    garde[j] = { t: Date.now(), d };
+    const r = await api("boxes.stats", { days: j }), d = r.templates || [];
+    // calc : heure du calcul côté base. Ces chiffres se recalculent la nuit, pas à chaque ouverture de la page.
+    garde[j] = { t: Date.now(), d, calc: r.templates_calcule_le || null };
     return d;
   }
   // Campagnes sur mesure : leur liste et leurs chiffres (vide tant que le serveur ne les connaît pas).
@@ -3916,8 +3920,12 @@ const CAMP = (() => {
   const redessiner = () => { if (derniers) rendre(derniers[0], derniers[1], perso || { campagnes: [] }); };
   const ETATS_SM = { brouillon: ["queued", "Brouillon", 1], active: ["sent", "En marche", 0], pause: ["off", "En pause", 2], terminee: ["off", "Terminée", 3] };
   const SIGNES_SM = { tous: "tous les contacts déjà écrits", ouvert: "ont ouvert", clic: "ont cliqué", jamais: "n'ont jamais ouvert" };
+  const quandCalc = x => { const d = new Date(x); return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); };
   function rendre(per, sem, sm){
     const st = state.settings || {}, tous = state.templates || [];
+    // Chiffres de plus de 36 heures : le recalcul de nuit n'a pas tourné. La page le dit au lieu d'afficher un état faux
+    // (22/12/2026 : deux séries à 1 800 mails par jour affichées « En veille » sur des chiffres du 10/12).
+    const gj = garde[jours], vieux = [gj, garde[7]].some(g => g && g.calc && Date.now() - new Date(g.calc).getTime() > 36 * 3600000);
     const parId = {}, parNom = {};
     tous.forEach(t => { parId[t.id] = t; parNom[t.name] = t; });
     const ranger = rows => { const m = {}; rows.forEach(r => { const ref = parId[r.id] || parNom[r.name] || {}; const fam = familleDe({ ...ref, ...r, body: ref.body, secteur: ref.secteur ?? r.secteur, campaign: ref.campaign ?? r.campaign }); if (fam) (m[fam] = m[fam] || []).push(r); }); return m; };
@@ -3935,13 +3943,13 @@ const CAMP = (() => {
         (c.etat === "brouillon" ? '<td class="num" colspan="5"><span class="meta">pas encore lancée</span></td>'
           : '<td class="num">' + fmt(z.envoyes) + '</td><td class="num">' + v2Part(Number(z.ouverts || 0), Number(z.envoyes || 0)) + '</td><td class="num">' + fmt(z.clics) + '</td><td class="num">' + fmt(z.reponses) + '</td><td class="num">' + fmt(z.comptes) + "</td>") +
         '<td><button type="button" class="b b-out b-xs" data-nv-ouvrir="' + esc(c.id) + '">Ouvrir</button></td></tr>';
-      return { rang: rang - 0.5, html };
+      return { rang: rang - 0.5, html, allumee: c.etat === "active" };
     });
     const lignes = FAMILLES.map(([cle, nom, qui, interCle]) => {
       const z = somme(P[cle]), z7 = somme(S[cle]);
       const actifs = tous.filter(t => t.active && !t.archived_at && familleDe(t) === cle).length;
       const on = allumee(interCle, st);
-      const [badge, lib, rang] = etat(cle, on, st, actifs, z7.envoyes);
+      const [badge, lib, rang] = etat(cle, on, st, actifs, z7.envoyes, vieux);
       total.envoyes += z.envoyes; total.clics += z.clics; total.reponses += z.reponses; total.comptes += z.comptes;
       const r = rythme(cle, st);
       const premierMail = MAILS.find(m => m[0] === cle);
@@ -3952,16 +3960,19 @@ const CAMP = (() => {
         '<td class="num">' + fmt(z.envoyes) + '</td><td class="num">' + v2Part(z.om, z.em) + '</td><td class="num">' + fmt(z.clics) + '</td><td class="num">' + fmt(z.reponses) + '</td><td class="num">' + fmt(z.comptes) + "</td>" +
         '<td class="cp-act">' + (REGLABLE.includes(cle) ? '<button type="button" class="b b-out b-xs" data-cp-regler="' + cle + '">Régler</button> ' : "") +
         '<button type="button" class="b b-out b-xs" data-md-aller="' + (premierMail ? premierMail[0] + ":" + premierMail[1] : "") + '">Mails</button> <button type="button" class="b b-out b-xs" data-go="log">Envois</button></td></tr>';
-      return { rang, html };
+      return { rang, html, allumee: rang <= 1 };
     });
     const toutes = lignesSm.concat(lignes), marche = toutes.filter(l => l.rang <= 0).length;
     $("cpBody").innerHTML = toutes.slice().sort((a, b) => a.rang - b.rang).map(l => l.html).join("");
-    $("cpKpis").innerHTML = v2Kpi("Campagnes en marche", fmt(marche), "sur " + toutes.length) + v2Kpi("Mails envoyés", fmt(total.envoyes)) + v2Kpi("Clics", fmt(total.clics)) + v2Kpi("Réponses", fmt(total.reponses)) + v2Kpi("Comptes créés", fmt(total.comptes));
-    $("cpNote").innerHTML = "<b>En marche :</b> au moins un mail parti sur les 7 derniers jours. <b>En veille :</b> allumée, rien parti depuis 7 jours. " +
+    $("cpKpis").innerHTML = (vieux ? v2Kpi("Campagnes allumées", fmt(toutes.filter(l => l.allumee).length), "sur " + toutes.length) : v2Kpi("Campagnes en marche", fmt(marche), "sur " + toutes.length)) + v2Kpi("Mails envoyés", fmt(total.envoyes)) + v2Kpi("Clics", fmt(total.clics)) + v2Kpi("Réponses", fmt(total.reponses)) + v2Kpi("Comptes créés", fmt(total.comptes));
+    $("cpNote").innerHTML = (vieux ? "<b>Chiffres anciens.</b> Ils se recalculent chaque nuit et ce recalcul n'a pas tourné : cette page ne peut pas dire ce qui est parti cette semaine. Les envois du jour sont dans <a href=\"#\" data-go=\"log\">Envois</a>. " : "") +
+      "<b>En marche :</b> au moins un mail parti sur les 7 derniers jours. <b>En veille :</b> allumée, rien parti depuis 7 jours. " +
       "L'interrupteur éteint une campagne tout de suite : ses mails déjà préparés quittent la file, et reviennent quand vous la rallumez. " +
       (capa("campagnes") ? "" : "Les interrupteurs des séries automatiques et les campagnes sur mesure arrivent avec la prochaine mise à jour de la base. ") +
       "Les campagnes sans interrupteur répondent à une action du prospect : pour en arrêter une, désactivez son mail dans <a href=\"#\" data-go=\"tpl\">Modèles de mails</a>.";
-    $("cpMaj").textContent = garde[jours] ? "chiffres de " + new Date(garde[jours].t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+    $("cpMaj").textContent = !gj ? "" : gj.calc ? "chiffres calculés le " + quandCalc(gj.calc) + (vieux ? " : anciens, le recalcul de nuit n'a pas tourné" : "")
+      : "chiffres de " + new Date(gj.t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    $("cpMaj").classList.toggle("cp-vieux", vieux);
   }
   // Interrupteur d'une famille automatique.
   // Éteindre demande toujours une confirmation : l'effet est immédiat et les mails préparés quittent la file.
