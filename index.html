@@ -4080,10 +4080,10 @@ document.addEventListener("click", ev => {
    de la base (templates.save) : seul le rangement change.
    ============================================================ */
 const VAR_NOMS = { bonjour: "Bonjour + prénom", prenom: "Prénom", nom: "Nom", entreprise: "Entreprise", ville: "Ville", metier: "Métier", departement: "Département", effectif: "Effectif",
-  video: "Vidéo", lien_mois_offert: "Bouton essai Business", lien_compte_gratuit: "Bouton compte gratuit", lien_artisan: "Bouton essai Artisan", reponse_oui: "Répondez « oui »", lien_espace: "Bouton d'activation de l'espace",
+  video: "Vidéo", lien_mois_offert: "Bouton essai Business", lien_compte_gratuit: "Bouton compte gratuit", lien_artisan: "Bouton essai Artisan", lien_devis: "Bouton devis à son nom", reponse_oui: "Répondez « oui »", lien_espace: "Bouton d'activation de l'espace",
   marche: "Marché public gagné", evenement: "Annonce légale", conseil: "Conseil de prise en main", logiciels: "Logiciels repérés" };
 // Variables qui doivent être seules dans leur paragraphe pour devenir un bouton ou une image.
-const VAR_SEULES = ["video", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_espace"];
+const VAR_SEULES = ["video", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_espace", "lien_devis"];
 // Pose une variable à l'endroit du curseur ; un bouton ou la vidéo se place seul dans son paragraphe.
 function poserVariable(champ, nom){
   const debut = champ.selectionStart ?? champ.value.length, fin = champ.selectionEnd ?? champ.value.length;
@@ -4162,7 +4162,7 @@ const MD = (() => {
     const e = emplacement(), ici = duMail(fam, type), archives = duMail(fam, type, true), g = GROUPES().find(x => x[0] === fam);
     if (tid === null) tid = (ici.find(t => t.active) || ici[0] || { id: "" }).id;
     const t = courant(), neuf = !t, own = propre(type), revendeur = e[3] === "revendeur";
-    const chips = VARS.filter(v => (revendeur ? !["marche", "conseil", "evenement"].includes(v) : v !== "logiciels") &&
+    const chips = VARS.filter(v => (revendeur ? !["marche", "conseil", "evenement", "lien_devis"].includes(v) : v !== "logiciels") &&
       (!["lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui"].includes(v) || OFFER_KINDS.includes(type)) && (v !== "lien_espace" || type === "espace" || type === "espace_rappel") && (v !== "conseil" || type === "client"));
     const rares = ["nom", "departement", "effectif", "marche", "evenement"];
     const chip = v => '<button type="button" data-md-var="' + v + '" title="' + esc(VAR_HELP[v] || "") + '">' + esc(VAR_NOMS[v] || v) + "</button>";
@@ -4522,7 +4522,7 @@ const NV = (() => {
   const SIGNES = [["tous", "Tous ceux à qui on a déjà écrit"], ["ouvert", "Ont ouvert un mail"], ["clic", "Ont cliqué vers piloz.fr"], ["jamais", "N'ont jamais ouvert"]];
   const TAILLES = [["toutes", "Toutes les tailles"], ["petites", "5 salariés et moins"], ["grandes", "6 salariés et plus"]];
   const ETATS = { brouillon: ["queued", "Brouillon"], active: ["sent", "En marche"], pause: ["off", "En pause"], terminee: ["off", "Terminée"] };
-  const CHIPS = ["bonjour", "prenom", "entreprise", "ville", "metier", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui", "video"];
+  const CHIPS = ["bonjour", "prenom", "entreprise", "ville", "metier", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_devis", "reponse_oui", "video"];
   let c = null, pas = 0, rang = 0, sale = false, compte = null, liste = null, dernier = "nvCorps", exemple = 0, minuteur = 0, attente = false;
   const vide = () => ({ id: null, nom: "", etat: "brouillon", etapes: [{ objet: "", corps: "", delai: 0 }], audience: { signe: "ouvert", taille: "toutes", departements: [], max: 2000 }, max_jour: 100, arret_clic: true, contacts: 0 });
   const lancee = () => !!c && c.etat !== "brouillon";
@@ -6595,9 +6595,9 @@ const OFFER_KINDS = ["initial", "relance1", "relance2", "chaude", "transmis", "r
 const VARIANTS_RE = /\[\[([^[\]]*\|[^[\]]*)\]\]/g;
 const firstVariants = t => String(t || "").replace(VARIANTS_RE, (m, inner) => inner.split("|")[0]);
 const badVariants = t => /\[\[|\]\]/.test(String(t || "").replace(VARIANTS_RE, ""));
-// Version légère : paragraphes sans autre adresse web que le lien d'inscription ou d'espace.
-const lightBlocks = t => t.split(/\n{2,}/).filter(b => (b.match(/https?:\/\/\S+/g) || []).every(u => moisOffertBlock(u) || ESPACE_LINK_RE.test(u))).join("\n\n");
-const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "nom", "departement", "effectif", "marche", "evenement", "conseil", "logiciels", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui", "lien_espace"];
+// Version légère : paragraphes sans autre adresse web que le lien d'inscription, d'espace ou du devis à son nom.
+const lightBlocks = t => t.split(/\n{2,}/).filter(b => (b.match(/https?:\/\/\S+/g) || []).every(u => moisOffertBlock(u) || ESPACE_LINK_RE.test(u) || devisBlock(u))).join("\n\n");
+const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "nom", "departement", "effectif", "marche", "evenement", "conseil", "logiciels", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui", "lien_espace", "lien_devis"];
 // Lien d'exemple de l'espace préparé (aperçus et test) : le vrai lien est propre à chaque prospect.
 const ESPACE_SAMPLE_LINK = "https://app.piloz.fr/?invitation=exemple-de-lien";
 // Lien d'activation du mois offert (relance chaude), à l'adresse du prospect.
@@ -6606,8 +6606,14 @@ const MOIS_OFFERT_URL = "https://piloz.fr/checkout.html?plan=business&offre=mois
 const COMPTE_GRATUIT_URL = "https://piloz.fr/checkout.html?plan=basic&offre=mois-offert";
 // Essai Artisan de 7 jours (23/12/2026) : premier mail aux entreprises de 5 salariés au plus (miroir de prospection-core.ts).
 const ARTISAN_ESSAI_URL = "https://piloz.fr/checkout.html?plan=artisan&offre=mois-offert";
+// Devis au nom de l'entreprise (25/12/2026, miroir de prospection-core.ts) : piloz.fr/devis-pret.html?s=<SIREN>,
+// ou la page générale quand le SIREN manque (aperçu sur l'exemple, mail de test).
+const DEVIS_PRET_URL = "https://piloz.fr/devis-pret.html";
+const devisLink = siren => { const d = String(siren == null ? "" : siren).replace(/\D/g, ""); return d.length === 9 ? DEVIS_PRET_URL + "?s=" + d : DEVIS_PRET_URL; };
+const devisBlock = b => b === DEVIS_PRET_URL || /^https:\/\/piloz\.fr\/devis-pret\.html\?s=\d{9}$/.test(b);
+const devisLabel = b => b === DEVIS_PRET_URL ? "Préparer mon devis en 10 secondes" : "Voir le devis à mon nom";
 const petiteEntreprise = eff => ["0 salarié", "1 à 2", "3 à 5"].includes(String(eff || "").trim());
-const VAR_HELP = { lien_artisan:"lien de l'essai Artisan de 7 jours, sans carte bancaire (devis et factures à volonté) ; seul dans son paragraphe, il devient le bouton « Essayer Piloz Artisan »", lien_compte_gratuit:"lien d'inscription au compte gratuit (Basic : 3 devis ou factures par mois) ; seul dans son paragraphe, il devient le bouton « Créer mon compte gratuit »", lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription à l'essai Business offert (7 jours, depuis le 15/12/2026 ; l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
+const VAR_HELP = { lien_devis:"lien vers un devis du métier de l'entreprise, à son nom (piloz.fr/devis-pret.html) ; seul dans son paragraphe, il devient le bouton « Voir le devis à mon nom ». Dans l'aperçu sur l'exemple et dans le mail de test, il mène à la page générale : le vrai lien est propre à chaque entreprise", lien_artisan:"lien de l'essai Artisan de 7 jours, sans carte bancaire (devis et factures à volonté) ; seul dans son paragraphe, il devient le bouton « Essayer Piloz Artisan »", lien_compte_gratuit:"lien d'inscription au compte gratuit (Basic : 3 devis ou factures par mois) ; seul dans son paragraphe, il devient le bouton « Créer mon compte gratuit »", lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription à l'essai Business offert (7 jours, depuis le 15/12/2026 ; l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
 const UPPER_WORDS = new Set(["SARL","SAS","SASU","EURL","SA","SNC","SCI","SCOP","EI","EIRL","SC","GIE","SELARL","SCP","SCA","BTP","TP","VRD","CVC","ETS"]);
 const SMALL_WORDS = new Set(["de","du","des","la","le","les","et","en","d","l","a","au","aux","sur"]);
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max || 200);
@@ -6631,6 +6637,7 @@ function templateVars(d){
     lien_mois_offert: d.email ? MOIS_OFFERT_URL : "",
     lien_compte_gratuit: d.email ? COMPTE_GRATUIT_URL : "",
     lien_artisan: d.email ? ARTISAN_ESSAI_URL : "",
+    lien_devis: devisLink(d.siren),
     lien_espace: /^https:\/\/app\.piloz\.fr\/\?invitation=[A-Za-z0-9-]+$/.test(String(d.lien_espace || "")) ? d.lien_espace : "" };
 }
 function softwareText(raw){
@@ -6657,8 +6664,8 @@ const linkButton = (u, label) => '<table role="presentation" cellpadding="0" cel
 const moisOffertBlock = b => [MOIS_OFFERT_URL, COMPTE_GRATUIT_URL, ARTISAN_ESSAI_URL].some(u => b === u || b.startsWith(u + "&")) && !/\s/.test(b);
 const inscriptionLabel = b => b.startsWith(COMPTE_GRATUIT_URL) ? "Créer mon compte gratuit" : b.startsWith(ARTISAN_ESSAI_URL) ? "Essayer Piloz Artisan" : "Créer mon compte Piloz";
 const textToHtml = (t, leger) => String(t || "").replace(/\r\n/g, "\n").trim().split(/\n{2,}/).map(b => { const x = b.trim();
-  if (leger && (ESPACE_LINK_RE.test(x) || moisOffertBlock(x))) return '<p style="margin:0 0 14px"><a href="' + hesc(x) + '" style="color:#4f46e5">' + (ESPACE_LINK_RE.test(x) ? "Activer mon espace Piloz" : inscriptionLabel(x)) + "</a></p>";
-  return ESPACE_LINK_RE.test(x) ? linkButton(x, "Activer mon espace Piloz") : moisOffertBlock(x) ? linkButton(x, inscriptionLabel(x)) : '<p style="margin:0 0 14px">' + linkify(hesc(b)).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  if (leger && (ESPACE_LINK_RE.test(x) || moisOffertBlock(x) || devisBlock(x))) return '<p style="margin:0 0 14px"><a href="' + hesc(x) + '" style="color:#4f46e5">' + (ESPACE_LINK_RE.test(x) ? "Activer mon espace Piloz" : moisOffertBlock(x) ? inscriptionLabel(x) : devisLabel(x)) + "</a></p>";
+  return ESPACE_LINK_RE.test(x) ? linkButton(x, "Activer mon espace Piloz") : moisOffertBlock(x) ? linkButton(x, inscriptionLabel(x)) : devisBlock(x) ? linkButton(x, devisLabel(x)) : '<p style="margin:0 0 14px">' + linkify(hesc(b)).replace(/\n/g, "<br>") + "</p>"; }).join("");
 function youtubeId(url){ const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
 // Signature et nom d'expéditeur par boîte (23/11/2026) : miroir de BOX_IDENTITIES, signatureForBox
 // et senderNameForBox (prospection-core). Plus jamais « Service commercial ».
@@ -7791,7 +7798,7 @@ const tplCampaignOf = t => t.campaign || "btp";
 // {marche} et {conseil} ne concernent que le BTP, {logiciels} que les revendeurs,
 // {lien_mois_offert} que le premier mail et la relance chaude.
 function renderVarChips(){
-  const vars = VARS.filter(v => (tplCampaign === "revendeur" ? v !== "marche" && v !== "conseil" && v !== "evenement" : v !== "logiciels") && ((v !== "lien_mois_offert" && v !== "lien_compte_gratuit" && v !== "lien_artisan" && v !== "reponse_oui") || OFFER_KINDS.includes($("tKind").value))
+  const vars = VARS.filter(v => (tplCampaign === "revendeur" ? v !== "marche" && v !== "conseil" && v !== "evenement" && v !== "lien_devis" : v !== "logiciels") && ((v !== "lien_mois_offert" && v !== "lien_compte_gratuit" && v !== "lien_artisan" && v !== "reponse_oui") || OFFER_KINDS.includes($("tKind").value))
     && (v !== "lien_espace" || $("tKind").value === "espace" || $("tKind").value === "espace_rappel"));
   $("varChips").innerHTML = vars.map(v => '<button type="button" data-var="' + v + '" title="' + esc(VAR_HELP[v]) + '">{' + v + "}</button>").join("");
 }
