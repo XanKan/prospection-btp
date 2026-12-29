@@ -4080,10 +4080,10 @@ document.addEventListener("click", ev => {
    de la base (templates.save) : seul le rangement change.
    ============================================================ */
 const VAR_NOMS = { bonjour: "Bonjour + prénom", prenom: "Prénom", nom: "Nom", entreprise: "Entreprise", ville: "Ville", metier: "Métier", departement: "Département", effectif: "Effectif",
-  video: "Vidéo", lien_mois_offert: "Bouton essai Business", lien_compte_gratuit: "Bouton compte gratuit", lien_artisan: "Bouton essai Artisan", reponse_oui: "Répondez « oui »", lien_espace: "Bouton d'activation de l'espace",
+  video: "Vidéo", lien_mois_offert: "Bouton essai Business", lien_compte_gratuit: "Bouton compte gratuit", lien_artisan: "Bouton essai Artisan", lien_planning: "Bouton essai planning", capture_planning: "Capture du planning", reponse_oui: "Répondez « oui »", lien_espace: "Bouton d'activation de l'espace",
   marche: "Marché public gagné", evenement: "Annonce légale", conseil: "Conseil de prise en main", logiciels: "Logiciels repérés" };
 // Variables qui doivent être seules dans leur paragraphe pour devenir un bouton ou une image.
-const VAR_SEULES = ["video", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_espace"];
+const VAR_SEULES = ["video", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_planning", "capture_planning", "lien_espace"];
 // Pose une variable à l'endroit du curseur ; un bouton ou la vidéo se place seul dans son paragraphe.
 function poserVariable(champ, nom){
   const debut = champ.selectionStart ?? champ.value.length, fin = champ.selectionEnd ?? champ.value.length;
@@ -4102,7 +4102,7 @@ function controleMail(objet, corps, type, propre, attendu){
     const k = m[1].toLowerCase();
     if (!VARS.includes(k)){ inconnues.add(m[1]); continue; }
     vues.add(k);
-    if (["lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui"].includes(k) && !OFFER_KINDS.includes(type)) deplacees.add(k);
+    if (["lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_planning", "reponse_oui"].includes(k) && !OFFER_KINDS.includes(type)) deplacees.add(k);
     if (k === "lien_espace" && type !== "espace" && type !== "espace_rappel") deplacees.add(k);
   }
   if (propre){
@@ -4163,7 +4163,7 @@ const MD = (() => {
     if (tid === null) tid = (ici.find(t => t.active) || ici[0] || { id: "" }).id;
     const t = courant(), neuf = !t, own = propre(type), revendeur = e[3] === "revendeur";
     const chips = VARS.filter(v => (revendeur ? !["marche", "conseil", "evenement"].includes(v) : v !== "logiciels") &&
-      (!["lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui"].includes(v) || OFFER_KINDS.includes(type)) && (v !== "lien_espace" || type === "espace" || type === "espace_rappel") && (v !== "conseil" || type === "client"));
+      (!["lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_planning", "reponse_oui"].includes(v) || OFFER_KINDS.includes(type)) && (v !== "lien_espace" || type === "espace" || type === "espace_rappel") && (v !== "conseil" || type === "client"));
     const rares = ["nom", "departement", "effectif", "marche", "evenement"];
     const chip = v => '<button type="button" data-md-var="' + v + '" title="' + esc(VAR_HELP[v] || "") + '">' + esc(VAR_NOMS[v] || v) + "</button>";
     const versions = ici.length > 1 || (ici.length === 1 && neuf)
@@ -4520,11 +4520,12 @@ const RG = (() => {
 const NV = (() => {
   const ETAPES = ["Mails", "Contacts", "Aperçu", "Lancement"];
   const SIGNES = [["tous", "Tous ceux à qui on a déjà écrit"], ["ouvert", "Ont ouvert un mail"], ["clic", "Ont cliqué vers piloz.fr"], ["jamais", "N'ont jamais ouvert"]];
-  const TAILLES = [["toutes", "Toutes les tailles"], ["petites", "5 salariés et moins"], ["grandes", "6 salariés et plus"]];
+  // « moyennes » (29/12/2026) : 10 à 49 salariés, la cible du recontact sur le planning.
+  const TAILLES = [["toutes", "Toutes les tailles"], ["petites", "5 salariés et moins"], ["grandes", "6 salariés et plus"], ["moyennes", "10 à 49 salariés"]];
   const ETATS = { brouillon: ["queued", "Brouillon"], active: ["sent", "En marche"], pause: ["off", "En pause"], terminee: ["off", "Terminée"] };
-  const CHIPS = ["bonjour", "prenom", "entreprise", "ville", "metier", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui", "video"];
+  const CHIPS = ["bonjour", "prenom", "entreprise", "ville", "metier", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_planning", "capture_planning", "reponse_oui", "video"];
   let c = null, pas = 0, rang = 0, sale = false, compte = null, liste = null, dernier = "nvCorps", exemple = 0, minuteur = 0, attente = false;
-  const vide = () => ({ id: null, nom: "", etat: "brouillon", etapes: [{ objet: "", corps: "", delai: 0 }], audience: { signe: "ouvert", taille: "toutes", departements: [], max: 2000 }, max_jour: 100, arret_clic: true, contacts: 0 });
+  const vide = () => ({ id: null, nom: "", etat: "brouillon", etapes: [{ objet: "", corps: "", delai: 0 }], audience: { signe: "ouvert", taille: "toutes", departements: [], max: 2000, repos: 0 }, max_jour: 100, arret_clic: true, contacts: 0 });
   const lancee = () => !!c && c.etat !== "brouillon";
   const figee = () => !!c && c.etat === "terminee";
   const pluriel = (n, mot) => fmt(n) + " " + mot + (Number(n) > 1 ? "s" : "");
@@ -4535,7 +4536,7 @@ const NV = (() => {
     ["Écrire aux petites entreprises qui ont ouvert", "5 salariés et moins qui ont ouvert un mail. La liste est réglée, il reste à écrire le mail.", { nom: "Petites entreprises qui ont ouvert", audience: { signe: "ouvert", taille: "petites", departements: [], max: 2000 } }],
     ["Écrire à ceux qui n'ont jamais ouvert", "Un dernier message à ceux qui n'ont ouvert aucun mail. La liste est réglée, il reste à écrire le mail.", { nom: "Ceux qui n'ont jamais ouvert", audience: { signe: "jamais", taille: "toutes", departements: [], max: 2000 }, arret_clic: false }]
   ];
-  const phraseListe = a => { a = a || {}; return (SIGNES.find(x => x[0] === a.signe) || SIGNES[0])[1].toLowerCase() + ", " + (TAILLES.find(x => x[0] === a.taille) || TAILLES[0])[1].toLowerCase() + ((a.departements || []).length ? ", départements " + a.departements.join(", ") : "") + ", " + fmt(a.max || 2000) + " contacts au plus"; };
+  const phraseListe = a => { a = a || {}; return (SIGNES.find(x => x[0] === a.signe) || SIGNES[0])[1].toLowerCase() + ", " + (TAILLES.find(x => x[0] === a.taille) || TAILLES[0])[1].toLowerCase() + ((a.departements || []).length ? ", départements " + a.departements.join(", ") : "") + ", " + fmt(a.max || 2000) + " contacts au plus" + (Number(a.repos) > 3 ? ", " + a.repos + " jours sans mail avant le premier" : ""); };
 
   /* ----- Accueil : mes campagnes, puis trois façons de commencer ----- */
   async function accueil(force){
@@ -4569,6 +4570,7 @@ const NV = (() => {
     if ($("nvMax") && !lancee()){
       const s = document.querySelector('input[name="nvSigne"]:checked'), t = document.querySelector('input[name="nvTaille"]:checked');
       c.audience = { signe: s ? s.value : "tous", taille: t ? t.value : "toutes", max: Math.min(5000, Math.max(1, Number($("nvMax").value) || 2000)),
+        repos: Math.min(60, Math.max(0, Math.round(Number($("nvRepos") ? $("nvRepos").value : (c.audience || {}).repos) || 0))),
         departements: [...new Set($("nvDeps").value.split(/[\s,;]+/).map(x => x.trim().toUpperCase()).filter(x => /^(\d{2,3}|2[AB])$/.test(x)))] };
     }
   }
@@ -4598,15 +4600,16 @@ const NV = (() => {
       '<div class="fld full"><label>Taille de l\'entreprise</label>' + radios("nvTaille", TAILLES, a.taille || "toutes") + "</div>" +
       '<div class="fld"><label for="nvDeps">Départements</label><input class="inp" id="nvDeps" placeholder="tous, ou par exemple 35, 44, 2A" value="' + esc((a.departements || []).join(", ")) + '"><p class="help">Vide : toute la France.</p></div>' +
       '<div class="fld"><label for="nvMax">Nombre de contacts, au plus</label><input class="inp" type="number" id="nvMax" min="1" max="5000" step="100" value="' + esc(String(a.max || 2000)) + '"><p class="help">Les plus intéressés d\'abord. 5 000 au plus par campagne.</p></div>' +
+      '<div class="fld"><label for="nvRepos">Repos avant le premier mail</label><div class="unit"><input class="inp" type="number" id="nvRepos" min="0" max="60" step="1" value="' + esc(String(Number(a.repos) || 0)) + '" style="max-width:140px"><span>jours</span></div><p class="help">Le premier mail attend que le contact n\'ait rien reçu de nous pendant ce nombre de jours. 0 : la règle commune de 3 jours.</p></div>' +
       '<div class="fld"><label for="nvMaxJour">Mails par jour</label><div class="unit"><input class="inp" type="number" id="nvMaxJour" min="1" max="2000" step="10" value="' + esc(String(c.max_jour)) + '"><span>par jour</span></div><p class="help">Ils comptent dans le quota du jour, avec les autres campagnes.</p></div></div>' +
       '<div class="nv-bas"><button type="button" class="b b-out" data-nv-compter>Compter les contacts</button><span class="note" id="nvCompte">' + (compte ? "" : "La liste est figée au lancement, pas avant.") + "</span></div>" +
       '<div id="nvExemples">' + (compte ? compteHtml() : "") + "</div>" +
-      '<p class="note" style="margin-top:14px"><b>Jamais dans la liste :</b> les clients Piloz, les désinscrits, ceux qui ont répondu, ceux qui suivent déjà une série automatique ou une autre campagne sur mesure, et les entreprises jamais contactées (elles reçoivent d\'abord le premier mail).</p>';
+      '<p class="note" style="margin-top:14px"><b>Jamais dans la liste :</b> les clients Piloz, les désinscrits, ceux qui ont répondu, ceux qui suivent déjà une série automatique ou une autre campagne sur mesure, ceux qui ont reçu une campagne sur mesure depuis moins de six mois, et les entreprises jamais contactées (elles reçoivent d\'abord le premier mail).</p>';
   }
   const compteHtml = () => '<p class="md-quand"><b>' + pluriel(compte.total, "contact") + "</b> " + (compte.total > 1 ? "correspondent" : "correspond") + " aujourd'hui" + "." + (compte.total > (c.audience.max || 2000) ? " La campagne prendra les " + fmt(c.audience.max || 2000) + " plus engagés." : "") + "</p>" +
     ((compte.exemples || []).length ? '<div class="tscroll"><table><thead><tr><th>Exemples</th><th>Contact</th><th>Taille</th></tr></thead><tbody>' + compte.exemples.map(m => { const x = m.data || {}; return "<tr><td><div class=\"cp-nom\">" + esc(niceCompany(m.company) || m.email) + '</div><div class="meta">' + esc([x.ville ? capitalName(x.ville) : "", x.metier || ""].filter(Boolean).join(" · ")) + "</div></td><td>" + esc(m.email) + "</td><td>" + esc(x.effectif || "—") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "");
   function pasApercu(){
-    const e = c.etapes[rang], s = state.settings, d = { ...SAMPLE, effectif: (c.audience || {}).taille === "petites" ? "3 à 5" : SAMPLE.effectif, ...(exemple ? { prenom: "", nom: "" } : {}), email: "j.dupont@dupont-batiment.fr" };
+    const e = c.etapes[rang], s = state.settings, d = { ...SAMPLE, effectif: (c.audience || {}).taille === "petites" ? "3 à 5" : (c.audience || {}).taille === "moyennes" ? "20 à 49" : SAMPLE.effectif, ...(exemple ? { prenom: "", nom: "" } : {}), email: "j.dupont@dupont-batiment.fr" };
     return '<div class="nv-mails">' + c.etapes.map((x, i) => '<button type="button" class="b b-sm ' + (i === rang ? "b-main" : "b-out") + '" data-nv-rang="' + i + '">Mail ' + (i + 1) + "</button>").join("") +
       '<select class="inp" id="nvEx" style="max-width:260px;margin-left:auto"><option value="0"' + (exemple ? "" : " selected") + '>Avec le prénom du dirigeant</option><option value="1"' + (exemple ? " selected" : "") + ">Sans prénom connu</option></select></div>" +
       '<div class="mail">' + mailHtml({ subject: e.objet, body: e.corps }, s, d, d.email, "ouvreurs1", "btp", false, sendBoxes(s)[0]) + "</div>" +
@@ -4816,7 +4819,8 @@ function asComprendre(phrase){
     signe = a(/\bouvert|\bouvr(ent|eurs?)/) ? "ouvert" : "tous";
     notes.push("Je ne sais pas retirer ceux qui ont cliqué : cette liste les contient aussi.");
   }
-  const taille = a(/petit|artisan|\btpe\b|(5|cinq) salaries? et moins|(moins|max|maximum) de (5|6|cinq|six) salaries?|compte gratuit|1 a 5 salaries?/) ? "petites"
+  const taille = a(/\b10 a (49|50)\b|entre 10 et (49|50)|taille moyenne|moyennes entreprises/) ? "moyennes"
+    : a(/petit|artisan|\btpe\b|(5|cinq) salaries? et moins|(moins|max|maximum) de (5|6|cinq|six) salaries?|compte gratuit|1 a 5 salaries?/) ? "petites"
     : a(/grand|(6|six) salaries? et plus|plus de (5|cinq) salaries?|business|\bpme\b/) ? "grandes" : "toutes";
   const NB = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5 };
   const nm = /\b(\d|un|une|deux|trois|quatre|cinq) (seuls? )?(mails?|messages?|e mails?|emails?|relances?)\b/.exec(t);
@@ -4872,7 +4876,7 @@ const AS = (() => {
   let d = null, sm = null, pret = false;
   const pluriel = (n, mot) => fmt(n) + " " + mot + (Number(n) > 1 ? "s" : "");
   const allumee = f => { const i = f[3], s = (state && state.settings) || {}; return i === "@premier" ? !!s.autopilot : i === "@prospecteurs" ? !s.reseller_paused : i ? !(s.campagnes_eteintes || []).includes(i) : null; };
-  const nomCampagne = x => [COURT[x.signe] || COURT.tous, x.taille === "petites" ? "5 salariés et moins" : x.taille === "grandes" ? "6 salariés et plus" : "",
+  const nomCampagne = x => [COURT[x.signe] || COURT.tous, x.taille === "petites" ? "5 salariés et moins" : x.taille === "grandes" ? "6 salariés et plus" : x.taille === "moyennes" ? "10 à 49 salariés" : "",
     x.departements.length ? x.departements.slice(0, 8).join(", ") + (x.departements.length > 8 ? "…" : "") : ""].filter(Boolean).join(" · ").slice(0, 120);
   const brouillon = () => ({ nom: nomCampagne(d.audience), audience: JSON.parse(JSON.stringify(d.audience)), arret_clic: d.mails > 1,
     etapes: Array.from({ length: d.mails }, (_, i) => ({ objet: "", corps: "", delai: i ? d.delai : 0 })) });
@@ -5175,8 +5179,8 @@ function lsComprendre(phrase){
   const dejaEcrits = signe !== "tous" || a(/deja (contacte|ecrit|recu)|mes contacts|nos contacts|relance|recontact/);
   const zone = [...deps].sort();
   if (dejaEcrits){
-    const taille = !tailleDite ? "toutes" : max <= 5 ? "petites" : min >= 6 ? "grandes" : "toutes";
-    if (tailleDite && taille === "toutes") notes.push("Dans vos contacts, la taille se choisit entre « 5 salariés et moins » et « 6 salariés et plus » : j'ai gardé toutes les tailles.");
+    const taille = !tailleDite ? "toutes" : max <= 5 ? "petites" : min >= 10 && max <= 50 ? "moyennes" : min >= 6 ? "grandes" : "toutes";
+    if (tailleDite && taille === "toutes") notes.push("Dans vos contacts, la taille se choisit entre « 5 salariés et moins », « 6 salariés et plus » et « 10 à 49 salariés » : j'ai gardé toutes les tailles.");
     if (metiers.length) notes.push("Dans vos contacts, je ne sais pas encore trier par métier : la liste contient tous les métiers.");
     return { source: "contacts", phrase: brut, audience: { signe, taille, departements: zone, max: 2000 }, notes };
   }
@@ -6597,7 +6601,7 @@ const firstVariants = t => String(t || "").replace(VARIANTS_RE, (m, inner) => in
 const badVariants = t => /\[\[|\]\]/.test(String(t || "").replace(VARIANTS_RE, ""));
 // Version légère : paragraphes sans autre adresse web que le lien d'inscription ou d'espace.
 const lightBlocks = t => t.split(/\n{2,}/).filter(b => (b.match(/https?:\/\/\S+/g) || []).every(u => moisOffertBlock(u) || ESPACE_LINK_RE.test(u))).join("\n\n");
-const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "nom", "departement", "effectif", "marche", "evenement", "conseil", "logiciels", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "reponse_oui", "lien_espace"];
+const VARS = ["prenom", "entreprise", "ville", "metier", "video", "bonjour", "nom", "departement", "effectif", "marche", "evenement", "conseil", "logiciels", "lien_mois_offert", "lien_compte_gratuit", "lien_artisan", "lien_planning", "capture_planning", "reponse_oui", "lien_espace"];
 // Lien d'exemple de l'espace préparé (aperçus et test) : le vrai lien est propre à chaque prospect.
 const ESPACE_SAMPLE_LINK = "https://app.piloz.fr/?invitation=exemple-de-lien";
 // Lien d'activation du mois offert (relance chaude), à l'adresse du prospect.
@@ -6606,8 +6610,13 @@ const MOIS_OFFERT_URL = "https://piloz.fr/checkout.html?plan=business&offre=mois
 const COMPTE_GRATUIT_URL = "https://piloz.fr/checkout.html?plan=basic&offre=mois-offert";
 // Essai Artisan de 7 jours (23/12/2026) : premier mail aux entreprises de 5 salariés au plus (miroir de prospection-core.ts).
 const ARTISAN_ESSAI_URL = "https://piloz.fr/checkout.html?plan=artisan&offre=mois-offert";
+// Recontact « planning » (29/12/2026, miroir de prospection-core.ts) : inscription dont la page garde son texte sur le
+// planning, et capture de l'écran « Mon planning » d'un salarié sur son téléphone, seule dans son paragraphe.
+const PLANNING_URL = MOIS_OFFERT_URL + "&sujet=planning";
+const CAPTURE_PLANNING_URL = "https://piloz.fr/assets/images/email/planning-telephone.jpg";
+const CAPTURE_PLANNING = "⟦capture_planning⟧";
 const petiteEntreprise = eff => ["0 salarié", "1 à 2", "3 à 5"].includes(String(eff || "").trim());
-const VAR_HELP = { lien_artisan:"lien de l'essai Artisan de 7 jours, sans carte bancaire (devis et factures à volonté) ; seul dans son paragraphe, il devient le bouton « Essayer Piloz Artisan »", lien_compte_gratuit:"lien d'inscription au compte gratuit (Basic : 3 devis ou factures par mois) ; seul dans son paragraphe, il devient le bouton « Créer mon compte gratuit »", lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription à l'essai Business offert (7 jours, depuis le 15/12/2026 ; l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
+const VAR_HELP = { lien_planning:"lien des 30 jours offerts, vers la page d'inscription qui parle du planning ; seul dans son paragraphe, il devient le bouton « Essayer le planning, 30 jours offerts »", capture_planning:"vraie capture de l'écran d'un salarié sur son téléphone (son planning de la semaine), seule dans son paragraphe ; elle mène à l'inscription. Rien dans la version texte du mail", lien_artisan:"lien de l'essai Artisan de 7 jours, sans carte bancaire (devis et factures à volonté) ; seul dans son paragraphe, il devient le bouton « Essayer Piloz Artisan »", lien_compte_gratuit:"lien d'inscription au compte gratuit (Basic : 3 devis ou factures par mois) ; seul dans son paragraphe, il devient le bouton « Créer mon compte gratuit »", lien_espace:"lien d'activation de l'espace Piloz préparé au nom du prospect (modèles Espace prêt et Rappel espace prêt seulement)", lien_mois_offert:"lien d'inscription à l'essai Business offert (7 jours, depuis le 15/12/2026 ; l'adresse du prospect n'apparaît pas dans le mail : elle est remplie au clic) ; seul dans son paragraphe, il devient le bouton « Créer mon compte Piloz » (premier mail, relances 1 et 2, Relance chaude, Bonne personne, Recontact et Rappel d'inscription seulement)", reponse_oui:"« Répondez « oui » » : lien qui ouvre une réponse écrite d'avance (« Oui, je veux essayer Piloz. ») vers la boîte d'envoi ; la réponse reçoit son lien de création automatiquement. Version texte : « Répondez « oui » à ce message ». Mêmes types de modèles que {lien_mois_offert}", evenement:"annonce BODACC : « la reprise de l'entreprise », vide sinon (un changement de dirigeant ne se cite pas) : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", logiciels:"logiciels de gestion repérés sur le site du revendeur (« Sage et EBP »), vide sinon : {logiciels|des logiciels de gestion}", conseil:"conseil de prise en main (mail Client)", bonjour:"« Bonjour Jean »", prenom:"prénom du dirigeant", nom:"nom du dirigeant", entreprise:"nom de l'entreprise", ville:"ville du siège", metier:"métier (plomberie, couverture…)", departement:"n° de département", effectif:"tranche d'effectif", marche:"objet du marché public de travaux que l'entreprise vient de remporter (source DECP), vide sinon : un modèle qui l'utilise n'est envoyé qu'à ces entreprises", video:"emplacement de la vidéo, seul sur sa ligne" };
 const UPPER_WORDS = new Set(["SARL","SAS","SASU","EURL","SA","SNC","SCI","SCOP","EI","EIRL","SC","GIE","SELARL","SCP","SCA","BTP","TP","VRD","CVC","ETS"]);
 const SMALL_WORDS = new Set(["de","du","des","la","le","les","et","en","d","l","a","au","aux","sur"]);
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max || 200);
@@ -6631,6 +6640,7 @@ function templateVars(d){
     lien_mois_offert: d.email ? MOIS_OFFERT_URL : "",
     lien_compte_gratuit: d.email ? COMPTE_GRATUIT_URL : "",
     lien_artisan: d.email ? ARTISAN_ESSAI_URL : "",
+    lien_planning: d.email ? PLANNING_URL : "", capture_planning: CAPTURE_PLANNING,
     lien_espace: /^https:\/\/app\.piloz\.fr\/\?invitation=[A-Za-z0-9-]+$/.test(String(d.lien_espace || "")) ? d.lien_espace : "" };
 }
 function softwareText(raw){
@@ -6655,10 +6665,11 @@ const ESPACE_LINK_RE = /^https:\/\/app\.piloz\.fr\/\?invitation=[A-Za-z0-9-]+$/;
 const linkButton = (u, label) => '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 18px;border-collapse:collapse"><tr><td style="border-radius:8px;background:#6d5ef8;padding:13px 26px">' +
   '<a href="' + hesc(u) + '" style="font:bold 16px Arial,Helvetica,sans-serif;color:#ffffff;text-decoration:none">' + label + '</a></td></tr></table>';
 const moisOffertBlock = b => [MOIS_OFFERT_URL, COMPTE_GRATUIT_URL, ARTISAN_ESSAI_URL].some(u => b === u || b.startsWith(u + "&")) && !/\s/.test(b);
-const inscriptionLabel = b => b.startsWith(COMPTE_GRATUIT_URL) ? "Créer mon compte gratuit" : b.startsWith(ARTISAN_ESSAI_URL) ? "Essayer Piloz Artisan" : "Créer mon compte Piloz";
+const inscriptionLabel = b => b.startsWith(COMPTE_GRATUIT_URL) ? "Créer mon compte gratuit" : b.startsWith(ARTISAN_ESSAI_URL) ? "Essayer Piloz Artisan" : b === PLANNING_URL ? "Essayer le planning, 30 jours offerts" : "Créer mon compte Piloz";
 const textToHtml = (t, leger) => String(t || "").replace(/\r\n/g, "\n").trim().split(/\n{2,}/).map(b => { const x = b.trim();
+  if (x === CAPTURE_PLANNING) return leger ? "" : '<p style="margin:4px 0 16px"><a href="' + hesc(PLANNING_URL) + '" style="text-decoration:none"><img src="' + CAPTURE_PLANNING_URL + '" width="300" alt="Écran d\'un salarié sur son téléphone : son chantier, le lieu, l\'heure et le bouton Confirmer" style="display:block;width:100%;max-width:300px;height:auto;border:1px solid #e5e5ef;border-radius:14px"></a></p>';
   if (leger && (ESPACE_LINK_RE.test(x) || moisOffertBlock(x))) return '<p style="margin:0 0 14px"><a href="' + hesc(x) + '" style="color:#4f46e5">' + (ESPACE_LINK_RE.test(x) ? "Activer mon espace Piloz" : inscriptionLabel(x)) + "</a></p>";
-  return ESPACE_LINK_RE.test(x) ? linkButton(x, "Activer mon espace Piloz") : moisOffertBlock(x) ? linkButton(x, inscriptionLabel(x)) : '<p style="margin:0 0 14px">' + linkify(hesc(b)).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  return ESPACE_LINK_RE.test(x) ? linkButton(x, "Activer mon espace Piloz") : moisOffertBlock(x) ? linkButton(x, inscriptionLabel(x)) : '<p style="margin:0 0 14px">' + linkify(hesc(b)).replace(/\n/g, "<br>") + "</p>"; }).join("").split(CAPTURE_PLANNING).join("");
 function youtubeId(url){ const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
 // Signature et nom d'expéditeur par boîte (23/11/2026) : miroir de BOX_IDENTITIES, signatureForBox
 // et senderNameForBox (prospection-core). Plus jamais « Service commercial ».
@@ -7791,7 +7802,7 @@ const tplCampaignOf = t => t.campaign || "btp";
 // {marche} et {conseil} ne concernent que le BTP, {logiciels} que les revendeurs,
 // {lien_mois_offert} que le premier mail et la relance chaude.
 function renderVarChips(){
-  const vars = VARS.filter(v => (tplCampaign === "revendeur" ? v !== "marche" && v !== "conseil" && v !== "evenement" : v !== "logiciels") && ((v !== "lien_mois_offert" && v !== "lien_compte_gratuit" && v !== "lien_artisan" && v !== "reponse_oui") || OFFER_KINDS.includes($("tKind").value))
+  const vars = VARS.filter(v => (tplCampaign === "revendeur" ? v !== "marche" && v !== "conseil" && v !== "evenement" : v !== "logiciels") && ((v !== "lien_mois_offert" && v !== "lien_compte_gratuit" && v !== "lien_artisan" && v !== "lien_planning" && v !== "reponse_oui") || OFFER_KINDS.includes($("tKind").value))
     && (v !== "lien_espace" || $("tKind").value === "espace" || $("tKind").value === "espace_rappel"));
   $("varChips").innerHTML = vars.map(v => '<button type="button" data-var="' + v + '" title="' + esc(VAR_HELP[v]) + '">{' + v + "}</button>").join("");
 }
